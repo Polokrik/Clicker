@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { appMode } from './mode'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
@@ -16,6 +17,7 @@ declare global {
   }
 }
 document.documentElement.lang = activePack.sourceLang
+document.documentElement.dataset.mode = appMode
 document.title = STR.appName
 window.__forge = { useGame, activePack, packs }
 

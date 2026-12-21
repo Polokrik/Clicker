@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { useGame } from '../../store/gameStore'
 import { UPGRADE_COSTS, type UpgradeId } from '../../engine/economy'
 import { exportSave, resetSave } from '../../store/persist'
-import { STR } from '../../i18n/strings'
+import { STR, UI_LANG } from '../../i18n/strings'
+import { appMode, chooseMode, isStudy } from '../../mode'
 import { activePack, activePackId, packs, switchPack } from '../../content'
 import { ScreenTip } from '../components/ScreenTip'
 import { reportHref } from '../report'
@@ -60,6 +61,8 @@ export function WorkshopScreen({
   return (
     <div className="screen">
       <ScreenTip id="workshop" text={STR.tips.workshop} />
+      {!isStudy && (
+        <>
       <section className="shop-section">
         <h2>{STR.workshop.upgrades}</h2>
         {UPGRADES.map(({ id, icon }) => {
@@ -82,7 +85,7 @@ export function WorkshopScreen({
                 disabled={player.sparks < cost}
                 onClick={() => buyUpgrade(id)}
               >
-                {cost.toLocaleString('fr-FR')} ✦
+                {cost.toLocaleString(UI_LANG)} ✦
               </button>
             </div>
           )
@@ -95,6 +98,8 @@ export function WorkshopScreen({
           ⚗️ {STR.workshop.alloysSoon}
         </p>
       </section>
+        </>
+      )}
 
       <section className="shop-section">
         <h2>{STR.workshop.stats}</h2>
@@ -135,6 +140,8 @@ export function WorkshopScreen({
         </section>
       )}
 
+      {!isStudy && (
+        <>
       <section className="shop-section">
         <h2>{STR.quick.title}</h2>
         <button className="ghost-btn" onClick={onOpenQuick}>
@@ -163,6 +170,25 @@ export function WorkshopScreen({
         <button className="ghost-btn" onClick={() => onStartChallenge(challengeScope)}>
           {STR.challenge.create}
         </button>
+      </section>
+        </>
+      )}
+
+      <section className="shop-section">
+        <h2>{STR.workshop.mode}</h2>
+        <div className="mode-switch">
+          {(['game', 'study'] as const).map((m) => (
+            <button
+              key={m}
+              className={appMode === m ? 'active' : ''}
+              aria-pressed={appMode === m}
+              onClick={() => appMode !== m && chooseMode(m)}
+            >
+              {m === 'game' ? STR.workshop.modeGame : STR.workshop.modeStudy}
+            </button>
+          ))}
+        </div>
+        <p className="muted">{STR.workshop.modeHint}</p>
       </section>
 
       <section className="shop-section">

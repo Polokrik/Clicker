@@ -1,4 +1,5 @@
 import { art } from '../art'
+import { isStudy } from '../../mode'
 
 export type MinerPose = 'idle' | 'happy' | 'oops' | 'cheer'
 
@@ -7,6 +8,7 @@ export type MinerPose = 'idle' | 'happy' | 'oops' | 'cheer'
  * rebond, secousse) est en CSS et coupée par prefers-reduced-motion.
  */
 export function Miner({ pose = 'idle', height = 200 }: { pose?: MinerPose; height?: number }) {
+  if (isStudy) return null
   return (
     <img
       key={pose}

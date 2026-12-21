@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isStudy } from '../../mode'
+import { openVeins } from '../../store/gameStore'
 import { useGame } from '../../store/gameStore'
 import { activePack } from '../../content'
 import { heat } from '../../engine/scheduler'
@@ -28,7 +30,7 @@ export function ForgeScreen({
   // Tout premier lancement : aucun lingot, aucune veine terminée → un seul tap pour démarrer.
   const firstVein =
     Object.keys(player.items).length === 0 && player.completedVeins.length === 0
-      ? (player.unlockedVeins.map((id) => activePack.veins[id]).find(Boolean) ?? null)
+      ? (openVeins(player).map((id) => activePack.veins[id]).find(Boolean) ?? null)
       : null
 
   const head = queue[0]
@@ -68,7 +70,7 @@ export function ForgeScreen({
               }}
             />
           </div>
-          <span className="combo">{combo > 1 ? `×${combo} ${STR.forge.combo}` : ''}</span>
+          <span className="combo">{!isStudy && combo > 1 ? `×${combo} ${STR.forge.combo}` : ''}</span>
         </div>
       )}
 
@@ -82,7 +84,7 @@ export function ForgeScreen({
           onAnswer={handleAnswer}
         />
       ) : (
-        <div className="resting forge-stage">
+        <div className={isStudy ? 'resting' : 'resting forge-stage'}>
           <Miner pose="idle" height={180} />
           {firstVein ? (
             <>
@@ -102,9 +104,11 @@ export function ForgeScreen({
               <button className="primary-btn" onClick={onOpenVeins}>
                 {STR.forge.openVein}
               </button>
-              <button className="ghost-btn" style={{ marginTop: 12 }} onClick={onOpenQuick}>
-                ⚡ {STR.quick.button}
-              </button>
+              {!isStudy && (
+                <button className="ghost-btn" style={{ marginTop: 12 }} onClick={onOpenQuick}>
+                  ⚡ {STR.quick.button}
+                </button>
+              )}
               <p style={{ marginTop: 14 }}>{STR.forge.close}</p>
             </>
           )}

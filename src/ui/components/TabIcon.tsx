@@ -8,6 +8,10 @@ const PATHS: Record<string, string> = {
   veins: 'M5 6c4-3 10-3 14 0M12 5v15M9.5 20h5',
   // curseurs de réglage
   workshop: 'M5 7h14M5 12h14M5 17h14M9 5v4M15 10v4M8 15v4',
+  // parcours étude : flèches de révision, barres de progrès, livre ouvert
+  review: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+  progress: 'M5 20v-8M12 20V6M19 20v-11',
+  lessons: 'M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5zM12 6.5v13',
 }
 
 export function TabIcon({ name }: { name: string }) {

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { isStudy } from '../../mode'
 import { Rating } from 'ts-fsrs'
 import type { Item } from '../../content/schema'
 import { STR } from '../../i18n/strings'
@@ -46,7 +47,7 @@ export function FeedbackCard({
               ? STR.forge.slow
               : STR.forge.correct}
         </h3>
-        <div className="gain">+{sparks} ✦</div>
+        {!isStudy && <div className="gain">+{sparks} ✦</div>}
         {item.notes && <div className="note">{item.notes}</div>}
       </div>
     )

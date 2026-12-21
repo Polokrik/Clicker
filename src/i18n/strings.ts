@@ -1,4 +1,5 @@
 import { activePack } from '../content'
+import { isStudy } from '../mode'
 
 /**
  * Textes d'interface, centralisés. La langue de l'UI = langue source du pack
@@ -102,6 +103,10 @@ const FR = {
     resetHint: 'Pense à exporter ta sauvegarde avant : c’est irréversible.',
     resetConfirm: 'Oui, effacer',
     cancel: 'Annuler',
+    mode: 'Parcours',
+    modeGame: 'Jeu (Word Forge)',
+    modeStudy: 'Étude (sans éléments de jeu)',
+    modeHint: 'Même progression dans les deux parcours ; seul l’affichage change.',
     levelCheck: 'Niveau',
     howTo: 'Comment jouer',
     replayTutorial: 'Revoir le tutoriel',
@@ -309,6 +314,10 @@ const EN: typeof FR = {
     resetHint: 'Consider exporting your save first: this cannot be undone.',
     resetConfirm: 'Yes, erase',
     cancel: 'Cancel',
+    mode: 'Track',
+    modeGame: 'Game (Word Forge)',
+    modeStudy: 'Study (no game elements)',
+    modeHint: 'Same progress in both tracks; only the presentation changes.',
     levelCheck: 'Level',
     howTo: 'How to play',
     replayTutorial: 'Replay the tutorial',
@@ -419,6 +428,131 @@ const EN: typeof FR = {
   tierNames: ['Raw ore', 'Heated', 'Forged', 'Tempered', 'Mastered'],
 }
 
+type DeepPartial<T> = { [K in keyof T]?: T[K] extends string[] ? string[] : T[K] extends object ? DeepPartial<T[K]> : T[K] }
+
+/**
+ * Parcours « étude » : mêmes écrans, vocabulaire neutre (pas de forge, de
+ * lingots ni d'étincelles). Seules les clés qui changent sont listées.
+ */
+const STUDY_EN: DeepPartial<typeof FR> = {
+  appName: 'French Citizenship Prep',
+  tabs: { forge: 'Review', rack: 'Progress', veins: 'Lessons', workshop: 'Settings' },
+  forge: {
+    resting: 'Nothing to review right now',
+    restingHint: 'Your next reviews are scheduled. In the meantime:',
+    openVein: 'Go to the lessons',
+    firstTitle: 'Start with your first lesson',
+    firstHint: 'Each lesson covers one grammar rule and takes about 3 minutes.',
+    firstVein: 'Start the first lesson',
+    close: 'Reviews come back at the right time to fix each rule in memory.',
+    correct: 'Correct',
+    fast: 'Correct',
+    slow: 'Correct, but slow',
+    wrong: 'Incorrect',
+    heat: 'Memory',
+  },
+  lesson: {
+    prospect: 'Learn',
+    extract: 'Practice',
+    startDrill: 'Start practising',
+    grammarNote: 'The rule',
+    done: 'Lesson complete',
+    doneHint: 'These items are now in your review schedule.',
+  },
+  rack: {
+    title: 'Progress by rule',
+    empty: 'Nothing yet. Start a lesson in Lessons.',
+    status: { due: 'To review', new: 'New', shaky: 'Fragile', solid: 'Solid' },
+    statusHint: 'Review “to review” items first, then “fragile” ones.',
+    mastery: 'mastered',
+  },
+  veins: { title: 'Lessons', pattern: 'Rule' },
+  workshop: { title: 'Settings', reviews: 'answers', howTo: 'How it works' },
+  welcome: { title: 'Welcome back', due: 'items to review', goForge: 'Start reviewing' },
+  tips: {
+    forge: 'Your daily review: answer the questions; the items you miss come back sooner.',
+    rack: 'Your progress for each grammar rule. Red = review now, yellow = fragile, green = solid.',
+    veins: 'Every lesson is open. Start with the rules flagged by your level check.',
+    workshop: 'Daily new items, track, save and reset.',
+  },
+  tutorial: {
+    start: 'Get started',
+    steps: [
+      { title: 'One rule at a time', body: 'Each lesson explains one grammar rule with examples, then you practise it.' },
+      { title: 'Review at the right moment', body: 'A spaced-repetition schedule brings each item back just before you would forget it. Your reviews appear in Review.' },
+      { title: 'Track every rule', body: 'Progress shows which rules are solid and which still need work.' },
+      { title: 'Start with a level check', body: 'A short diagnostic shows your weak rules, so you know where to begin.' },
+    ],
+  },
+  tierNames: ['New', 'Learning', 'Known', 'Solid', 'Mastered'],
+}
+
+const STUDY_FR: DeepPartial<typeof FR> = {
+  appName: 'Word Forge · étude',
+  tabs: { forge: 'Révisions', rack: 'Progrès', veins: 'Leçons', workshop: 'Réglages' },
+  forge: {
+    resting: 'Rien à réviser pour le moment',
+    restingHint: 'Tes prochaines révisions sont planifiées. En attendant :',
+    openVein: 'Aller aux leçons',
+    firstTitle: 'Commence par ta première leçon',
+    firstHint: 'Chaque leçon traite une règle et prend environ 3 minutes.',
+    firstVein: 'Commencer la première leçon',
+    close: 'Les révisions reviennent au bon moment pour fixer chaque règle.',
+    correct: 'Correct',
+    fast: 'Correct',
+    slow: 'Correct, mais lent',
+    wrong: 'Incorrect',
+    heat: 'Mémoire',
+  },
+  lesson: {
+    prospect: 'Découvrir',
+    extract: 'S’entraîner',
+    startDrill: 'Passer à l’entraînement',
+    grammarNote: 'La règle',
+    done: 'Leçon terminée',
+    doneHint: 'Ces éléments rejoignent ton planning de révisions.',
+  },
+  rack: {
+    title: 'Progrès par règle',
+    empty: 'Rien pour l’instant. Commence une leçon dans Leçons.',
+    status: { due: 'À réviser', new: 'Nouveau', shaky: 'Fragile', solid: 'Solide' },
+    statusHint: 'Révise d’abord « à réviser », puis « fragile ».',
+    mastery: 'maîtrisé',
+  },
+  veins: { title: 'Leçons', pattern: 'Règle' },
+  workshop: { title: 'Réglages', reviews: 'réponses', howTo: 'Fonctionnement' },
+  welcome: { title: 'Bon retour', due: 'éléments à réviser', goForge: 'Réviser' },
+  tips: {
+    forge: 'Ta révision du jour : réponds aux questions ; ce que tu rates revient plus vite.',
+    rack: 'Ta progression pour chaque règle. Rouge = à réviser, jaune = fragile, vert = solide.',
+    veins: 'Toutes les leçons sont ouvertes. Commence par les règles signalées par ton test de niveau.',
+    workshop: 'Nouveaux éléments par jour, parcours, sauvegarde et réinitialisation.',
+  },
+  tutorial: {
+    start: 'Commencer',
+    steps: [
+      { title: 'Une règle à la fois', body: 'Chaque leçon explique une règle avec des exemples, puis tu t’entraînes.' },
+      { title: 'Réviser au bon moment', body: 'La répétition espacée fait revenir chaque élément juste avant l’oubli. Tes révisions apparaissent dans Révisions.' },
+      { title: 'Suivre chaque règle', body: 'Progrès montre les règles solides et celles qui demandent encore du travail.' },
+      { title: 'Commencer par un test de niveau', body: 'Un court diagnostic montre tes règles faibles : tu sais par où commencer.' },
+    ],
+  },
+  tierNames: ['Nouveau', 'En cours', 'Connu', 'Solide', 'Maîtrisé'],
+}
+
+function deepMerge<T>(base: T, over: DeepPartial<T> | undefined): T {
+  if (!over) return base
+  const out = { ...base } as Record<string, unknown>
+  for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
+    const b = (base as Record<string, unknown>)[k]
+    out[k] =
+      v && typeof v === 'object' && !Array.isArray(v) && b && typeof b === 'object' && !Array.isArray(b)
+        ? deepMerge(b, v as DeepPartial<typeof b>)
+        : v
+  }
+  return out as T
+}
+
 const LOCALES: Record<string, typeof FR> = { fr: FR, en: EN }
 
 /** Noms des langues apprises, dans la langue de l'UI. */
@@ -428,7 +562,8 @@ const LANG_NAMES: Record<string, Record<string, string>> = {
 }
 
 export const UI_LANG = LOCALES[activePack.sourceLang] ? activePack.sourceLang : 'en'
-export const STR = LOCALES[UI_LANG]
+const STUDY: Record<string, DeepPartial<typeof FR>> = { fr: STUDY_FR, en: STUDY_EN }
+export const STR = isStudy ? deepMerge(LOCALES[UI_LANG], STUDY[UI_LANG]) : LOCALES[UI_LANG]
 
 export function typePromptText(): string {
   const name = LANG_NAMES[UI_LANG][activePack.targetLang] ?? activePack.targetLang

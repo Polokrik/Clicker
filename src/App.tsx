@@ -5,6 +5,7 @@ import { isDue } from './engine/scheduler'
 import { STR, UI_LANG } from './i18n/strings'
 import { Tutorial, tutorialSeen } from './ui/Tutorial'
 import { LanguagePicker } from './ui/LanguagePicker'
+import { isStudy } from './mode'
 import { activePackId, choosePack, needsLanguageChoice, packs } from './content'
 import { TabIcon } from './ui/components/TabIcon'
 import { ForgeScreen } from './ui/screens/ForgeScreen'
@@ -19,6 +20,9 @@ import { challengeFromHash } from './engine/challenge'
 import { WelcomeBackModal } from './ui/WelcomeBackModal'
 
 type Tab = 'forge' | 'rack' | 'veins' | 'workshop'
+
+/** En mode étude, des icônes neutres (révision, progrès, leçons, réglages). */
+const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop' }
 
 const TABS: { id: Tab }[] = [{ id: 'forge' }, { id: 'rack' }, { id: 'veins' }, { id: 'workshop' }]
 
@@ -85,7 +89,7 @@ export default function App() {
     <div className="app">
       <header className="hud">
         <span className="hud-title">{STR.appName}</span>
-        <span>
+        {!isStudy && <span>
           <span className="hud-sparks">
             ✦ {Math.floor(player.sparks).toLocaleString(UI_LANG)}
           </span>
@@ -95,7 +99,7 @@ export default function App() {
               {STR.forge.perSec}
             </span>
           )}
-        </span>
+        </span>}
       </header>
 
       {lesson ? (
@@ -134,7 +138,7 @@ export default function App() {
               className={tab === id ? 'active' : ''}
               onClick={() => setTab(id)}
             >
-              <TabIcon name={id} />
+              <TabIcon name={isStudy ? STUDY_ICON[id] : id} />
               {STR.tabs[id]}
               {id === 'forge' && dueCount > 0 && <span className="badge">{dueCount}</span>}
             </button>

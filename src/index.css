@@ -706,3 +706,60 @@ button {
 @keyframes card-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .swipe-card { animation: none; } }
 .quick .heatbar { flex: none; margin: 0; }
+
+/* ── Accueil : choix du parcours ────────────────────────────────────────── */
+.intro-title { font-family: var(--font-body) !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--ink) !important; font-size: 1.6rem !important; }
+.lang-name-alt { font-size: 0.95rem; color: var(--steel-200); font-style: italic; }
+.path-study { border-color: #4a6fd1; }
+.path-study .lang-pair { color: #8fb0ff; }
+.intro-note { margin-top: 18px; font-size: 0.75rem; color: var(--steel-200); }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-switch button { border: 1px solid var(--steel-600); border-radius: 10px; padding: 12px 8px; font-size: 0.85rem; color: var(--steel-200); }
+.mode-switch button.active { border-color: var(--ember-500); color: var(--ink); font-weight: 700; }
+
+/* ── Parcours « étude » : thème clair et sobre, sans effets de jeu ──────── */
+:root[data-mode='study'] {
+  --steel-950: #eef1f5;
+  --steel-900: #f7f8fa;
+  --steel-800: #ffffff;
+  --steel-700: #e1e5eb;
+  --steel-600: #c9d0da;
+  --steel-400: #7b8594;
+  --steel-200: #4f5866;
+  --ember-600: #1d44b8;
+  --ember-500: #2552d0;
+  --ember-300: #2552d0;
+  --gold-500: #1b2a4a;
+  --gold-300: #2552d0;
+  --ink: #18202d;
+  --success: #1e7a43;
+  --danger: #c0392b;
+  --st-due: #c0392b;
+  --st-shaky: #b7791f;
+  --st-solid: #1e7a43;
+  --font-display: 'IBM Plex Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+[data-mode='study'] .app { background: var(--steel-900); }
+[data-mode='study'] .hud-title,
+[data-mode='study'] .lesson-header .phase,
+[data-mode='study'] .filon > h2,
+[data-mode='study'] .shop-section h2,
+[data-mode='study'] .quick-missed-title { letter-spacing: 0.02em; }
+[data-mode='study'] .hud-title { text-transform: none; font-weight: 700; font-size: 1rem; }
+[data-mode='study'] .primary-btn { background: var(--ember-500); color: #fff; }
+[data-mode='study'] .tabbar button { color: #5d6675; }
+[data-mode='study'] .tabbar button.active { color: var(--ember-500); }
+[data-mode='study'] .feedback.ok { background: #eaf6ee; border-color: #b9dfc6; }
+[data-mode='study'] .feedback.ko { background: #fbeceb; border-color: #f0c2bd; }
+[data-mode='study'] .prospect-card .notes,
+[data-mode='study'] .modal .note { background: var(--steel-950); }
+[data-mode='study'] .screen-tip { background: #eef3ff; border-color: #c6d4fb; }
+[data-mode='study'] .screen-tip button { color: var(--ember-500); }
+[data-mode='study'] .rack-cell.due { background: #fdf1ef; }
+[data-mode='study'] .rack-cell.shaky { border-color: #e6c27a; }
+[data-mode='study'] .rack-cell .ingot { display: none; }
+[data-mode='study'] .ghost-btn.danger { color: var(--danger); }
+[data-mode='study'] .modal-backdrop { background: rgb(24 32 45 / 0.45); }
+[data-mode='study'] .pattern-banner { background: #eef3ff; border-color: #c6d4fb; }
+[data-mode='study'] .feedback .note { background: rgb(255 255 255 / 0.7); }

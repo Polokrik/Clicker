@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { useGame, VEIN_COMPLETE_BONUS } from '../../store/gameStore'
 import { activePack } from '../../content'
 import { Miner } from '../components/Miner'
+import { isStudy } from '../../mode'
 import { Phonetic } from '../components/Phonetic'
 import { speak, ttsAvailable } from '../../audio/tts'
 import { STR } from '../../i18n/strings'
@@ -47,11 +48,13 @@ export function LessonScreen() {
           </div>
           <h2>{STR.lesson.done}</h2>
           <p>{STR.lesson.doneHint}</p>
-          <div className="feedback ok" style={{ marginBottom: 16 }}>
-            <div className="gain">
-              +{VEIN_COMPLETE_BONUS} ✦ · {STR.lesson.bonus}
+          {!isStudy && (
+            <div className="feedback ok" style={{ marginBottom: 16 }}>
+              <div className="gain">
+                +{VEIN_COMPLETE_BONUS} ✦ · {STR.lesson.bonus}
+              </div>
             </div>
-          </div>
+          )}
           <button className="primary-btn" onClick={() => setDone(false)}>
             {STR.forge.continue}
           </button>
@@ -69,7 +72,7 @@ export function LessonScreen() {
       <div className="screen">
         <div className="lesson-header">
           <span className="phase">
-            ⛏ {vein.name} — {STR.lesson.prospect}
+            {!isStudy && '⛏ '}{vein.name} — {STR.lesson.prospect}
           </span>
           <button className="quit" onClick={quitLesson}>
             ✕ {STR.lesson.quit}
@@ -106,7 +109,7 @@ export function LessonScreen() {
           </button>
           {last ? (
             <button className="primary-btn" onClick={beginExtraction}>
-              🔥 {STR.lesson.startDrill}
+              {!isStudy && '🔥 '}{STR.lesson.startDrill}
             </button>
           ) : (
             <button className="primary-btn" onClick={() => prospectGo(1)}>
@@ -132,7 +135,7 @@ export function LessonScreen() {
       <SparkBurst trigger={burst} />
       <div className="lesson-header">
         <span className="phase">
-          🔥 {vein.name} — {STR.lesson.extract}
+          {!isStudy && '🔥 '}{vein.name} — {STR.lesson.extract}
         </span>
         <button className="quit" onClick={quitLesson}>
           ✕ {STR.lesson.quit}

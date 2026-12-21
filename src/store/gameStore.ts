@@ -19,6 +19,7 @@ import {
 import { pickExercise } from '../engine/exercise'
 import { activePack } from '../content'
 import { weakVeins } from '../engine/mastery'
+import { isStudy } from '../mode'
 import { loadSave, parseImportedSave, persistSave } from './persist'
 
 /** Bonus d'étincelles à la fin d'une veine (extraction complète, §5.1). */
@@ -101,6 +102,12 @@ function freshPlayer(): PlayerState {
   }
 }
 
+/** Veines accessibles : toutes en mode étude (pas de déblocage), sinon celles débloquées. */
+export function openVeins(player: PlayerState): string[] {
+  if (!isStudy) return player.unlockedVeins
+  return activePack.filons.flatMap((f) => f.veins).filter((id) => activePack.veins[id])
+}
+
 function hasWrong(itemId: string): boolean {
   const item = activePack.items[itemId]
   return !!item && item.allowSpot && item.wrong.length > 0
@@ -120,7 +127,7 @@ function newBudget(player: PlayerState): number {
 /** Items New candidats : veines débloquées mais pas encore complétées. */
 function activeVeinItemIds(player: PlayerState): string[] {
   const ids: string[] = []
-  for (const veinId of player.unlockedVeins) {
+  for (const veinId of openVeins(player)) {
     if (player.completedVeins.includes(veinId)) continue
     const vein = activePack.veins[veinId]
     if (vein) ids.push(...vein.items.map((i) => i.id).filter((id) => player.items[id]))
@@ -136,7 +143,7 @@ function countDue(player: PlayerState, now = new Date()): number {
 function suggestVein(player: PlayerState): string | null {
   for (const filon of activePack.filons) {
     for (const veinId of filon.veins) {
-      if (player.unlockedVeins.includes(veinId) && !player.completedVeins.includes(veinId)) {
+      if (openVeins(player).includes(veinId) && !player.completedVeins.includes(veinId)) {
         return veinId
       }
     }
@@ -280,7 +287,7 @@ export const useGame = create<GameState>((set, get) => {
     startLesson: (veinId) => {
       const { player } = get()
       const vein = activePack.veins[veinId]
-      if (!vein || !player.unlockedVeins.includes(veinId)) return
+      if (!vein || !openVeins(player).includes(veinId)) return
 
       // Prospection : crée les ItemStates manquants (état New).
       const items = { ...player.items }

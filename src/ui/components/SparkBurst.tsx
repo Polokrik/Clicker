@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isStudy } from '../../mode'
 
 interface Spark {
   id: number
@@ -9,6 +10,10 @@ interface Spark {
 
 /** Jaillissement d'étincelles sur réussite. `trigger` change → nouvelle salve. */
 export function SparkBurst({ trigger }: { trigger: number }) {
+  return isStudy ? null : <Burst trigger={trigger} />
+}
+
+function Burst({ trigger }: { trigger: number }) {
   const [sparks, setSparks] = useState<Spark[]>([])
 
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useGame } from '../../store/gameStore'
+import { isStudy } from '../../mode'
 import { activePack } from '../../content'
 import { STR } from '../../i18n/strings'
 import { ScreenTip } from '../components/ScreenTip'
@@ -18,7 +19,7 @@ export function VeinsScreen() {
           <p>{filon.description}</p>
           {filon.veins.map((veinId) => {
             const vein = activePack.veins[veinId]
-            const unlocked = player.unlockedVeins.includes(veinId)
+            const unlocked = isStudy || player.unlockedVeins.includes(veinId)
             const completed = player.completedVeins.includes(veinId)
             const prereqOk = vein.prereq.every((p) =>
               player.completedVeins.includes(p),
@@ -45,7 +46,7 @@ export function VeinsScreen() {
                     <span className="vein-done">✓ {STR.veins.completed}</span>
                   ) : unlocked ? (
                     <button className="vein-btn" onClick={() => startLesson(veinId)}>
-                      ⛏ {STR.veins.start}
+                      {!isStudy && '⛏ '}{STR.veins.start}
                     </button>
                   ) : !prereqOk ? (
                     <span style={{ fontSize: '0.78rem', color: 'var(--steel-400)' }}>

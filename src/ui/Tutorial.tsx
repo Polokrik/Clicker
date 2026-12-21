@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isStudy } from '../mode'
 import { STR } from '../i18n/strings'
 import { Ingot } from './components/Ingot'
 import { resetTips } from './components/ScreenTip'
@@ -24,6 +25,7 @@ function markSeen() {
 
 /** Visuel de chaque étape : l'objet dont on parle, pas une illustration décorative. */
 function StepVisual({ step }: { step: number }) {
+  if (isStudy) return null
   if (step === 3) {
     return (
       <div className="tuto-heat" aria-hidden>
