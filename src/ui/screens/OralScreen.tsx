@@ -62,7 +62,7 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
       <p className="civic-disclaimer">{STR.oral.disclaimer}</p>
       <section className="shop-section">
         <h2>{STR.oral.listening}</h2>
-        {listeningDocs.map((d) => (
+        {[...listeningDocs].sort((a, b) => a.level.localeCompare(b.level)).map((d) => (
           <button key={d.id} className="civic-notion" onClick={() => setView({ kind: 'listen', id: d.id })}>
             <span className="civic-notion-title" lang="fr">
               {d.kind} — {d.title}

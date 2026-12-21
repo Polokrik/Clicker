@@ -1,5 +1,5 @@
 {
-  "note": "Scripts originaux, rédigés par l'application (brouillon). Audio généré par Paul avec Voice Studio (M1 : sa voix TTS ; M2, F1, F2 : voix du catalogue), 2026-12-21.",
+  "note": "Scripts originaux, rédigés par l'application (brouillon). Audio généré avec Voice Studio (M1 : voix TTS de Paul ; M2, F1, F2 : voix du catalogue). Tant que « audio » est vide, l'app lit le texte avec la voix du téléphone.",
   "review_status": "draft",
   "written_at": "2026-12-21",
   "voices": {
@@ -306,6 +306,562 @@
           "answer": "Un accompagnement des usages plutôt qu'une interdiction totale.",
           "explanation": "Il oppose « l'interdiction totale » (irréaliste) et « l'accompagnement » (indispensable).",
           "evidence": "L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable"
+        }
+      ]
+    },
+    {
+      "id": "supermarche-annonce",
+      "level": "A2",
+      "kind": "Annonce",
+      "title": "Annonce au supermarché",
+      "segments": [
+        {
+          "voice": "F2",
+          "text": "Chers clients, notre magasin fermera exceptionnellement à 19 heures ce soir, en raison d'un inventaire. Les caisses automatiques resteront ouvertes jusqu'à 18 h 45. Merci de votre compréhension."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "supermarche-annonce-q1",
+          "skill": "detail",
+          "prompt": "À quelle heure le magasin ferme-t-il ce soir ?",
+          "choices": [
+            "À 19 heures.",
+            "À 18 h 45.",
+            "À 20 heures.",
+            "À 21 heures."
+          ],
+          "answer": "À 19 heures.",
+          "explanation": "Le magasin ferme « exceptionnellement à 19 heures » ; 18 h 45 concerne seulement les caisses automatiques.",
+          "evidence": "notre magasin fermera exceptionnellement à 19 heures ce soir"
+        },
+        {
+          "id": "supermarche-annonce-q2",
+          "skill": "detail",
+          "prompt": "Pourquoi le magasin ferme-t-il plus tôt ?",
+          "choices": [
+            "À cause d'un inventaire.",
+            "À cause d'une grève.",
+            "Pour des travaux.",
+            "Parce que c'est un jour férié."
+          ],
+          "answer": "À cause d'un inventaire.",
+          "explanation": "La cause est donnée : « en raison d'un inventaire ».",
+          "evidence": "en raison d'un inventaire"
+        }
+      ]
+    },
+    {
+      "id": "repondeur-garage",
+      "level": "A2",
+      "kind": "Message vocal",
+      "title": "Message du garage",
+      "segments": [
+        {
+          "voice": "M2",
+          "text": "Bonjour, c'est le garage Moreau. Votre voiture est prête : le changement des pneus est terminé. Mais nous avons aussi remarqué un problème de freins. Rappelez-nous avant de venir, pour qu'on en parle. Nous sommes ouverts jusqu'à 18 heures."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "repondeur-garage-q1",
+          "skill": "detail",
+          "prompt": "Quel travail est terminé ?",
+          "choices": [
+            "Le changement des pneus.",
+            "La réparation des freins.",
+            "La vidange.",
+            "Le contrôle technique."
+          ],
+          "answer": "Le changement des pneus.",
+          "explanation": "Le garage dit que « le changement des pneus est terminé ».",
+          "evidence": "le changement des pneus est terminé"
+        },
+        {
+          "id": "repondeur-garage-q2",
+          "skill": "intention",
+          "prompt": "Pourquoi faut-il rappeler le garage avant de venir ?",
+          "choices": [
+            "Pour parler d'un problème de freins.",
+            "Pour prendre rendez-vous la semaine prochaine.",
+            "Pour payer à l'avance.",
+            "Pour connaître l'adresse du garage."
+          ],
+          "answer": "Pour parler d'un problème de freins.",
+          "explanation": "Le garagiste veut discuter du problème de freins qu'il a remarqué.",
+          "evidence": "Rappelez-nous avant de venir, pour qu'on en parle"
+        }
+      ]
+    },
+    {
+      "id": "meteo",
+      "level": "A2",
+      "kind": "Bulletin météo",
+      "title": "La météo de demain",
+      "segments": [
+        {
+          "voice": "F1",
+          "text": "Demain, le temps sera ensoleillé dans le sud du pays, avec des températures jusqu'à 25 degrés. Dans le nord, en revanche, des pluies sont attendues dès le matin. Pensez à prendre un parapluie si vous circulez en Normandie ou dans les Hauts-de-France."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "meteo-q1",
+          "skill": "detail",
+          "prompt": "Quel temps fera-t-il dans le nord ?",
+          "choices": [
+            "Il pleuvra dès le matin.",
+            "Il fera beau toute la journée.",
+            "Il neigera l'après-midi.",
+            "Il y aura du vent seulement le soir."
+          ],
+          "answer": "Il pleuvra dès le matin.",
+          "explanation": "« En revanche » oppose le nord, pluvieux, au sud, ensoleillé.",
+          "evidence": "des pluies sont attendues dès le matin"
+        },
+        {
+          "id": "meteo-q2",
+          "skill": "detail",
+          "prompt": "Quelle température est annoncée au maximum dans le sud ?",
+          "choices": [
+            "25 degrés.",
+            "15 degrés.",
+            "20 degrés.",
+            "30 degrés."
+          ],
+          "answer": "25 degrés.",
+          "explanation": "Les températures iront « jusqu'à 25 degrés ».",
+          "evidence": "des températures jusqu'à 25 degrés"
+        }
+      ]
+    },
+    {
+      "id": "pharmacie-dialogue",
+      "level": "B1",
+      "kind": "Dialogue",
+      "title": "À la pharmacie",
+      "segments": [
+        {
+          "voice": "M1",
+          "text": "Bonjour, j'ai mal à la gorge depuis trois jours. Vous avez quelque chose ?"
+        },
+        {
+          "voice": "F2",
+          "text": "Vous avez de la fièvre ?"
+        },
+        {
+          "voice": "M1",
+          "text": "Non, pas de fièvre, mais j'ai du mal à avaler."
+        },
+        {
+          "voice": "F2",
+          "text": "Je vous donne des pastilles, trois par jour maximum. Si ça ne va pas mieux dans quatre jours, il faudra consulter votre médecin traitant."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "pharmacie-dialogue-q1",
+          "skill": "detail",
+          "prompt": "Depuis quand l'homme a-t-il mal à la gorge ?",
+          "choices": [
+            "Depuis trois jours.",
+            "Depuis hier.",
+            "Depuis une semaine.",
+            "Depuis quatre jours."
+          ],
+          "answer": "Depuis trois jours.",
+          "explanation": "Il le dit dès sa première phrase.",
+          "evidence": "j'ai mal à la gorge depuis trois jours"
+        },
+        {
+          "id": "pharmacie-dialogue-q2",
+          "skill": "detail",
+          "prompt": "Combien de pastilles peut-il prendre par jour ?",
+          "choices": [
+            "Trois au maximum.",
+            "Une seule.",
+            "Quatre au maximum.",
+            "Autant qu'il veut."
+          ],
+          "answer": "Trois au maximum.",
+          "explanation": "La pharmacienne précise « trois par jour maximum ».",
+          "evidence": "trois par jour maximum"
+        },
+        {
+          "id": "pharmacie-dialogue-q3",
+          "skill": "detail",
+          "prompt": "Que doit-il faire si son état ne s'améliore pas ?",
+          "choices": [
+            "Consulter son médecin traitant.",
+            "Aller aux urgences tout de suite.",
+            "Doubler la dose de pastilles.",
+            "Revenir à la pharmacie le lendemain."
+          ],
+          "answer": "Consulter son médecin traitant.",
+          "explanation": "Au bout de quatre jours sans amélioration, il faudra voir le médecin traitant.",
+          "evidence": "il faudra consulter votre médecin traitant"
+        }
+      ]
+    },
+    {
+      "id": "agence-logement",
+      "level": "B1",
+      "kind": "Dialogue",
+      "title": "Appel à une agence immobilière",
+      "segments": [
+        {
+          "voice": "F1",
+          "text": "Bonjour, j'appelle pour l'appartement de la rue Victor-Hugo. Il est toujours disponible ?"
+        },
+        {
+          "voice": "M2",
+          "text": "Oui. C'est un deux-pièces de 45 mètres carrés, au quatrième étage avec ascenseur. Le loyer est de 780 euros, plus 60 euros de charges."
+        },
+        {
+          "voice": "F1",
+          "text": "D'accord. Est-ce qu'il faut un garant ?"
+        },
+        {
+          "voice": "M2",
+          "text": "Oui, ou bien la garantie Visale. Vous pouvez visiter samedi matin, si vous voulez."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "agence-logement-q1",
+          "skill": "inference",
+          "prompt": "Combien faudra-t-il payer chaque mois, charges comprises ?",
+          "choices": [
+            "840 euros.",
+            "780 euros.",
+            "720 euros.",
+            "60 euros."
+          ],
+          "answer": "840 euros.",
+          "explanation": "Il faut additionner le loyer (780 €) et les charges (60 €).",
+          "evidence": "Le loyer est de 780 euros, plus 60 euros de charges"
+        },
+        {
+          "id": "agence-logement-q2",
+          "skill": "detail",
+          "prompt": "Que faut-il pour louer l'appartement ?",
+          "choices": [
+            "Un garant ou la garantie Visale.",
+            "Un contrat de travail en CDI uniquement.",
+            "Trois mois de loyer d'avance.",
+            "Rien de particulier."
+          ],
+          "answer": "Un garant ou la garantie Visale.",
+          "explanation": "L'agent accepte un garant « ou bien la garantie Visale ».",
+          "evidence": "Oui, ou bien la garantie Visale"
+        },
+        {
+          "id": "agence-logement-q3",
+          "skill": "detail",
+          "prompt": "Que propose l'agent ?",
+          "choices": [
+            "Une visite samedi matin.",
+            "Une visite le soir même.",
+            "D'envoyer des photos.",
+            "De baisser le loyer."
+          ],
+          "answer": "Une visite samedi matin.",
+          "explanation": "Il conclut en proposant une visite.",
+          "evidence": "Vous pouvez visiter samedi matin"
+        }
+      ]
+    },
+    {
+      "id": "radio-tri",
+      "level": "B1",
+      "kind": "Reportage",
+      "title": "Le tri des emballages",
+      "segments": [
+        {
+          "voice": "M2",
+          "text": "Depuis le 1er janvier, dans notre agglomération, tous les emballages se trient : pots de yaourt, barquettes et films plastiques vont désormais dans le bac jaune. Les habitants semblent avoir adopté la consigne, mais le service de collecte constate encore des erreurs : le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet. Un guide du tri sera distribué dans toutes les boîtes aux lettres."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "radio-tri-q1",
+          "skill": "main_idea",
+          "prompt": "Qu'est-ce qui a changé depuis le 1er janvier ?",
+          "choices": [
+            "Tous les emballages vont dans le bac jaune.",
+            "Le verre va dans le bac jaune.",
+            "La collecte a lieu tous les jours.",
+            "Les bacs jaunes ont été supprimés."
+          ],
+          "answer": "Tous les emballages vont dans le bac jaune.",
+          "explanation": "Le reportage commence par cette nouvelle règle.",
+          "evidence": "tous les emballages se trient"
+        },
+        {
+          "id": "radio-tri-q2",
+          "skill": "detail",
+          "prompt": "Où faut-il déposer le verre ?",
+          "choices": [
+            "Dans les conteneurs prévus à cet effet.",
+            "Dans le bac jaune.",
+            "Dans la poubelle ordinaire.",
+            "À la mairie."
+          ],
+          "answer": "Dans les conteneurs prévus à cet effet.",
+          "explanation": "« Lui » met le verre à part : il garde ses conteneurs.",
+          "evidence": "le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet"
+        },
+        {
+          "id": "radio-tri-q3",
+          "skill": "detail",
+          "prompt": "Que va faire la collectivité ?",
+          "choices": [
+            "Distribuer un guide du tri à tous les habitants.",
+            "Donner des amendes.",
+            "Installer de nouveaux bacs.",
+            "Organiser une réunion publique."
+          ],
+          "answer": "Distribuer un guide du tri à tous les habitants.",
+          "explanation": "Un guide sera mis « dans toutes les boîtes aux lettres ».",
+          "evidence": "Un guide du tri sera distribué dans toutes les boîtes aux lettres"
+        }
+      ]
+    },
+    {
+      "id": "entretien-embauche",
+      "level": "B1",
+      "kind": "Dialogue",
+      "title": "Entretien d'embauche",
+      "segments": [
+        {
+          "voice": "F1",
+          "text": "Pourquoi souhaitez-vous travailler dans notre entreprise ?"
+        },
+        {
+          "voice": "M1",
+          "text": "J'ai travaillé cinq ans dans la logistique, et votre entreprise est connue pour former ses salariés. J'aimerais évoluer vers un poste de responsable d'équipe."
+        },
+        {
+          "voice": "F1",
+          "text": "Et vous seriez disponible quand ?"
+        },
+        {
+          "voice": "M1",
+          "text": "Je dois respecter un préavis d'un mois, donc à partir du 1er avril."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "entretien-embauche-q1",
+          "skill": "detail",
+          "prompt": "Pourquoi le candidat a-t-il choisi cette entreprise ?",
+          "choices": [
+            "Parce qu'elle forme ses salariés.",
+            "Parce qu'elle est proche de chez lui.",
+            "Parce que le salaire est élevé.",
+            "Parce qu'un ami y travaille."
+          ],
+          "answer": "Parce qu'elle forme ses salariés.",
+          "explanation": "Il cite la réputation de l'entreprise en matière de formation.",
+          "evidence": "votre entreprise est connue pour former ses salariés"
+        },
+        {
+          "id": "entretien-embauche-q2",
+          "skill": "inference",
+          "prompt": "Pourquoi n'est-il pas disponible tout de suite ?",
+          "choices": [
+            "Il doit d'abord respecter un préavis d'un mois.",
+            "Il part en vacances.",
+            "Il termine une formation.",
+            "Il déménage en avril."
+          ],
+          "answer": "Il doit d'abord respecter un préavis d'un mois.",
+          "explanation": "Le préavis l'oblige à rester un mois chez son employeur actuel.",
+          "evidence": "Je dois respecter un préavis d'un mois"
+        }
+      ]
+    },
+    {
+      "id": "chronique-anglicismes",
+      "level": "B2",
+      "kind": "Chronique",
+      "title": "Les emprunts de la langue française",
+      "segments": [
+        {
+          "voice": "F2",
+          "text": "On entend souvent que les anglicismes menacent le français. Pourtant, notre langue a toujours emprunté : « algèbre » vient de l'arabe, « kiosque » du turc. Ce qui devrait nous inquiéter, ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux, celui qui remplace un mot français parfaitement clair. Dire « deadline » quand « échéance » existe n'enrichit pas la langue : cela l'appauvrit."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "chronique-anglicismes-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle est la thèse de la chroniqueuse ?",
+          "choices": [
+            "Le problème n'est pas l'emprunt, mais l'emprunt inutile.",
+            "Il faut interdire tous les anglicismes.",
+            "Le français n'a jamais emprunté de mots.",
+            "Les anglicismes enrichissent toujours la langue."
+          ],
+          "answer": "Le problème n'est pas l'emprunt, mais l'emprunt inutile.",
+          "explanation": "La structure « ce n'est pas… mais… » donne sa position.",
+          "evidence": "ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux"
+        },
+        {
+          "id": "chronique-anglicismes-q2",
+          "skill": "intention",
+          "prompt": "Pourquoi cite-t-elle « algèbre » et « kiosque » ?",
+          "choices": [
+            "Pour montrer que le français a toujours emprunté.",
+            "Pour critiquer l'arabe et le turc.",
+            "Pour donner des exemples d'anglicismes.",
+            "Pour proposer de nouveaux mots."
+          ],
+          "answer": "Pour montrer que le français a toujours emprunté.",
+          "explanation": "Ces exemples illustrent l'affirmation qui précède : « notre langue a toujours emprunté ».",
+          "evidence": "notre langue a toujours emprunté"
+        },
+        {
+          "id": "chronique-anglicismes-q3",
+          "skill": "vocabulary",
+          "prompt": "Qu'est-ce qu'un « emprunt paresseux » selon elle ?",
+          "choices": [
+            "Un mot étranger qui remplace sans nécessité un mot français clair.",
+            "Un mot ancien qu'on n'utilise plus.",
+            "Un mot difficile à prononcer.",
+            "Un mot inventé par des enfants."
+          ],
+          "answer": "Un mot étranger qui remplace sans nécessité un mot français clair.",
+          "explanation": "Elle le définit elle-même juste après, puis donne l'exemple de « deadline ».",
+          "evidence": "celui qui remplace un mot français parfaitement clair"
+        }
+      ]
+    },
+    {
+      "id": "debat-semaine",
+      "level": "B2",
+      "kind": "Débat",
+      "title": "La semaine de quatre jours",
+      "segments": [
+        {
+          "voice": "M1",
+          "text": "La semaine de quatre jours améliore la qualité de vie : les salariés sont moins fatigués et plus efficaces."
+        },
+        {
+          "voice": "F1",
+          "text": "Encore faut-il qu'elle soit possible partout. Dans un hôpital ou un commerce, concentrer le travail sur quatre jours signifie des journées de dix heures, ce qui n'est pas forcément un progrès."
+        },
+        {
+          "voice": "M1",
+          "text": "C'est vrai, il faut l'adapter à chaque secteur. Mais refuser de l'expérimenter serait une erreur."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "debat-semaine-q1",
+          "skill": "opinion",
+          "prompt": "Quelle objection fait l'intervenante ?",
+          "choices": [
+            "Ce modèle n'est pas applicable partout et peut allonger les journées.",
+            "Les salariés seraient moins efficaces.",
+            "Les hôpitaux n'ont pas besoin de personnel.",
+            "La semaine de quatre jours coûte trop cher."
+          ],
+          "answer": "Ce modèle n'est pas applicable partout et peut allonger les journées.",
+          "explanation": "« Encore faut-il… » introduit une condition : la mesure doit être possible partout.",
+          "evidence": "Encore faut-il qu'elle soit possible partout"
+        },
+        {
+          "id": "debat-semaine-q2",
+          "skill": "inference",
+          "prompt": "Comment l'intervenant réagit-il à l'objection ?",
+          "choices": [
+            "Il l'accepte en partie, mais maintient qu'il faut expérimenter.",
+            "Il la rejette totalement.",
+            "Il change complètement d'avis.",
+            "Il ne répond pas."
+          ],
+          "answer": "Il l'accepte en partie, mais maintient qu'il faut expérimenter.",
+          "explanation": "« C'est vrai » est une concession ; « Mais » réaffirme sa position.",
+          "evidence": "C'est vrai, il faut l'adapter à chaque secteur"
+        }
+      ]
+    },
+    {
+      "id": "interview-epicerie",
+      "level": "B2",
+      "kind": "Interview",
+      "title": "L'épicerie du village",
+      "segments": [
+        {
+          "voice": "F2",
+          "text": "Votre village a rouvert une épicerie. Comment avez-vous fait ?"
+        },
+        {
+          "voice": "M2",
+          "text": "La commune a racheté le local et le loue à un prix très bas. En échange, l'épicier s'engage à ouvrir six jours sur sept et à vendre des produits locaux."
+        },
+        {
+          "voice": "F2",
+          "text": "Et ça fonctionne ?"
+        },
+        {
+          "voice": "M2",
+          "text": "Mieux que prévu. Mais le vrai succès, ce n'est pas le chiffre d'affaires : c'est que les habitants se retrouvent à nouveau. L'épicerie est devenue un lieu de rencontre."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "interview-epicerie-q1",
+          "skill": "detail",
+          "prompt": "Quel a été le rôle de la commune ?",
+          "choices": [
+            "Elle a racheté le local et le loue à un prix très bas.",
+            "Elle a recruté et paie l'épicier.",
+            "Elle vend elle-même les produits.",
+            "Elle a construit un supermarché."
+          ],
+          "answer": "Elle a racheté le local et le loue à un prix très bas.",
+          "explanation": "Le maire l'explique dans sa première réponse.",
+          "evidence": "La commune a racheté le local et le loue à un prix très bas"
+        },
+        {
+          "id": "interview-epicerie-q2",
+          "skill": "detail",
+          "prompt": "Qu'est-ce que l'épicier a accepté en échange ?",
+          "choices": [
+            "Ouvrir six jours sur sept et vendre des produits locaux.",
+            "Ne vendre que des produits biologiques.",
+            "Fermer le week-end.",
+            "Payer un loyer élevé."
+          ],
+          "answer": "Ouvrir six jours sur sept et vendre des produits locaux.",
+          "explanation": "« En échange » introduit les engagements de l'épicier.",
+          "evidence": "l'épicier s'engage à ouvrir six jours sur sept et à vendre des produits locaux"
+        },
+        {
+          "id": "interview-epicerie-q3",
+          "skill": "main_idea",
+          "prompt": "Selon le maire, quel est le vrai succès du projet ?",
+          "choices": [
+            "Les habitants se retrouvent : l'épicerie est devenue un lieu de rencontre.",
+            "Le chiffre d'affaires est très élevé.",
+            "Les prix sont les plus bas de la région.",
+            "L'épicier a ouvert un deuxième magasin."
+          ],
+          "answer": "Les habitants se retrouvent : l'épicerie est devenue un lieu de rencontre.",
+          "explanation": "Il écarte le chiffre d'affaires (« ce n'est pas… ») pour souligner le lien social.",
+          "evidence": "le vrai succès, ce n'est pas le chiffre d'affaires"
         }
       ]
     }

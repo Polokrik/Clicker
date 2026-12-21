@@ -47,6 +47,67 @@ doc('debat-ecrans', 'B2', 'Débat', 'Faut-il limiter les écrans chez les enfant
  [('opinion', "Sur quel point les deux intervenants sont-ils d'accord ?", "L'exposition excessive aux écrans présente des risques.", ["Il faut interdire totalement les écrans.", "Les documentaires sont dangereux.", "Les enfants doivent regarder seuls des vidéos."], "Le second intervenant commence par « Je ne nie pas ces risques » : il reconnaît le constat de la pédiatre.", "Je ne nie pas ces risques"),
   ('main_idea', "Que défend le second intervenant ?", "Un accompagnement des usages plutôt qu'une interdiction totale.", ["L'interdiction des écrans avant trois ans.", "L'usage libre des écrans à tout âge.", "La suppression des documentaires."], "Il oppose « l'interdiction totale » (irréaliste) et « l'accompagnement » (indispensable).", "L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable")])
 
+# ── Lot 2 ──
+doc('supermarche-annonce', 'A2', 'Annonce', 'Annonce au supermarché',
+ [('F2', "Chers clients, notre magasin fermera exceptionnellement à 19 heures ce soir, en raison d'un inventaire. Les caisses automatiques resteront ouvertes jusqu'à 18 h 45. Merci de votre compréhension.")],
+ [('detail', "À quelle heure le magasin ferme-t-il ce soir ?", "À 19 heures.", ["À 18 h 45.", "À 20 heures.", "À 21 heures."], "Le magasin ferme « exceptionnellement à 19 heures » ; 18 h 45 concerne seulement les caisses automatiques.", "notre magasin fermera exceptionnellement à 19 heures ce soir"),
+  ('detail', "Pourquoi le magasin ferme-t-il plus tôt ?", "À cause d'un inventaire.", ["À cause d'une grève.", "Pour des travaux.", "Parce que c'est un jour férié."], "La cause est donnée : « en raison d'un inventaire ».", "en raison d'un inventaire")])
+doc('repondeur-garage', 'A2', 'Message vocal', 'Message du garage',
+ [('M2', "Bonjour, c'est le garage Moreau. Votre voiture est prête : le changement des pneus est terminé. Mais nous avons aussi remarqué un problème de freins. Rappelez-nous avant de venir, pour qu'on en parle. Nous sommes ouverts jusqu'à 18 heures.")],
+ [('detail', "Quel travail est terminé ?", "Le changement des pneus.", ["La réparation des freins.", "La vidange.", "Le contrôle technique."], "Le garage dit que « le changement des pneus est terminé ».", "le changement des pneus est terminé"),
+  ('intention', "Pourquoi faut-il rappeler le garage avant de venir ?", "Pour parler d'un problème de freins.", ["Pour prendre rendez-vous la semaine prochaine.", "Pour payer à l'avance.", "Pour connaître l'adresse du garage."], "Le garagiste veut discuter du problème de freins qu'il a remarqué.", "Rappelez-nous avant de venir, pour qu'on en parle")])
+doc('meteo', 'A2', 'Bulletin météo', 'La météo de demain',
+ [('F1', "Demain, le temps sera ensoleillé dans le sud du pays, avec des températures jusqu'à 25 degrés. Dans le nord, en revanche, des pluies sont attendues dès le matin. Pensez à prendre un parapluie si vous circulez en Normandie ou dans les Hauts-de-France.")],
+ [('detail', "Quel temps fera-t-il dans le nord ?", "Il pleuvra dès le matin.", ["Il fera beau toute la journée.", "Il neigera l'après-midi.", "Il y aura du vent seulement le soir."], "« En revanche » oppose le nord, pluvieux, au sud, ensoleillé.", "des pluies sont attendues dès le matin"),
+  ('detail', "Quelle température est annoncée au maximum dans le sud ?", "25 degrés.", ["15 degrés.", "20 degrés.", "30 degrés."], "Les températures iront « jusqu'à 25 degrés ».", "des températures jusqu'à 25 degrés")])
+doc('pharmacie-dialogue', 'B1', 'Dialogue', 'À la pharmacie',
+ [('M1', "Bonjour, j'ai mal à la gorge depuis trois jours. Vous avez quelque chose ?"),
+  ('F2', "Vous avez de la fièvre ?"),
+  ('M1', "Non, pas de fièvre, mais j'ai du mal à avaler."),
+  ('F2', "Je vous donne des pastilles, trois par jour maximum. Si ça ne va pas mieux dans quatre jours, il faudra consulter votre médecin traitant.")],
+ [('detail', "Depuis quand l'homme a-t-il mal à la gorge ?", "Depuis trois jours.", ["Depuis hier.", "Depuis une semaine.", "Depuis quatre jours."], "Il le dit dès sa première phrase.", "j'ai mal à la gorge depuis trois jours"),
+  ('detail', "Combien de pastilles peut-il prendre par jour ?", "Trois au maximum.", ["Une seule.", "Quatre au maximum.", "Autant qu'il veut."], "La pharmacienne précise « trois par jour maximum ».", "trois par jour maximum"),
+  ('detail', "Que doit-il faire si son état ne s'améliore pas ?", "Consulter son médecin traitant.", ["Aller aux urgences tout de suite.", "Doubler la dose de pastilles.", "Revenir à la pharmacie le lendemain."], "Au bout de quatre jours sans amélioration, il faudra voir le médecin traitant.", "il faudra consulter votre médecin traitant")])
+doc('agence-logement', 'B1', 'Dialogue', 'Appel à une agence immobilière',
+ [('F1', "Bonjour, j'appelle pour l'appartement de la rue Victor-Hugo. Il est toujours disponible ?"),
+  ('M2', "Oui. C'est un deux-pièces de 45 mètres carrés, au quatrième étage avec ascenseur. Le loyer est de 780 euros, plus 60 euros de charges."),
+  ('F1', "D'accord. Est-ce qu'il faut un garant ?"),
+  ('M2', "Oui, ou bien la garantie Visale. Vous pouvez visiter samedi matin, si vous voulez.")],
+ [('inference', "Combien faudra-t-il payer chaque mois, charges comprises ?", "840 euros.", ["780 euros.", "720 euros.", "60 euros."], "Il faut additionner le loyer (780 €) et les charges (60 €).", "Le loyer est de 780 euros, plus 60 euros de charges"),
+  ('detail', "Que faut-il pour louer l'appartement ?", "Un garant ou la garantie Visale.", ["Un contrat de travail en CDI uniquement.", "Trois mois de loyer d'avance.", "Rien de particulier."], "L'agent accepte un garant « ou bien la garantie Visale ».", "Oui, ou bien la garantie Visale"),
+  ('detail', "Que propose l'agent ?", "Une visite samedi matin.", ["Une visite le soir même.", "D'envoyer des photos.", "De baisser le loyer."], "Il conclut en proposant une visite.", "Vous pouvez visiter samedi matin")])
+doc('radio-tri', 'B1', 'Reportage', 'Le tri des emballages',
+ [('M2', "Depuis le 1er janvier, dans notre agglomération, tous les emballages se trient : pots de yaourt, barquettes et films plastiques vont désormais dans le bac jaune. Les habitants semblent avoir adopté la consigne, mais le service de collecte constate encore des erreurs : le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet. Un guide du tri sera distribué dans toutes les boîtes aux lettres.")],
+ [('main_idea', "Qu'est-ce qui a changé depuis le 1er janvier ?", "Tous les emballages vont dans le bac jaune.", ["Le verre va dans le bac jaune.", "La collecte a lieu tous les jours.", "Les bacs jaunes ont été supprimés."], "Le reportage commence par cette nouvelle règle.", "tous les emballages se trient"),
+  ('detail', "Où faut-il déposer le verre ?", "Dans les conteneurs prévus à cet effet.", ["Dans le bac jaune.", "Dans la poubelle ordinaire.", "À la mairie."], "« Lui » met le verre à part : il garde ses conteneurs.", "le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet"),
+  ('detail', "Que va faire la collectivité ?", "Distribuer un guide du tri à tous les habitants.", ["Donner des amendes.", "Installer de nouveaux bacs.", "Organiser une réunion publique."], "Un guide sera mis « dans toutes les boîtes aux lettres ».", "Un guide du tri sera distribué dans toutes les boîtes aux lettres")])
+doc('entretien-embauche', 'B1', 'Dialogue', "Entretien d'embauche",
+ [('F1', "Pourquoi souhaitez-vous travailler dans notre entreprise ?"),
+  ('M1', "J'ai travaillé cinq ans dans la logistique, et votre entreprise est connue pour former ses salariés. J'aimerais évoluer vers un poste de responsable d'équipe."),
+  ('F1', "Et vous seriez disponible quand ?"),
+  ('M1', "Je dois respecter un préavis d'un mois, donc à partir du 1er avril.")],
+ [('detail', "Pourquoi le candidat a-t-il choisi cette entreprise ?", "Parce qu'elle forme ses salariés.", ["Parce qu'elle est proche de chez lui.", "Parce que le salaire est élevé.", "Parce qu'un ami y travaille."], "Il cite la réputation de l'entreprise en matière de formation.", "votre entreprise est connue pour former ses salariés"),
+  ('inference', "Pourquoi n'est-il pas disponible tout de suite ?", "Il doit d'abord respecter un préavis d'un mois.", ["Il part en vacances.", "Il termine une formation.", "Il déménage en avril."], "Le préavis l'oblige à rester un mois chez son employeur actuel.", "Je dois respecter un préavis d'un mois")])
+doc('chronique-anglicismes', 'B2', 'Chronique', 'Les emprunts de la langue française',
+ [('F2', "On entend souvent que les anglicismes menacent le français. Pourtant, notre langue a toujours emprunté : « algèbre » vient de l'arabe, « kiosque » du turc. Ce qui devrait nous inquiéter, ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux, celui qui remplace un mot français parfaitement clair. Dire « deadline » quand « échéance » existe n'enrichit pas la langue : cela l'appauvrit.")],
+ [('main_idea', "Quelle est la thèse de la chroniqueuse ?", "Le problème n'est pas l'emprunt, mais l'emprunt inutile.", ["Il faut interdire tous les anglicismes.", "Le français n'a jamais emprunté de mots.", "Les anglicismes enrichissent toujours la langue."], "La structure « ce n'est pas… mais… » donne sa position.", "ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux"),
+  ('intention', "Pourquoi cite-t-elle « algèbre » et « kiosque » ?", "Pour montrer que le français a toujours emprunté.", ["Pour critiquer l'arabe et le turc.", "Pour donner des exemples d'anglicismes.", "Pour proposer de nouveaux mots."], "Ces exemples illustrent l'affirmation qui précède : « notre langue a toujours emprunté ».", "notre langue a toujours emprunté"),
+  ('vocabulary', "Qu'est-ce qu'un « emprunt paresseux » selon elle ?", "Un mot étranger qui remplace sans nécessité un mot français clair.", ["Un mot ancien qu'on n'utilise plus.", "Un mot difficile à prononcer.", "Un mot inventé par des enfants."], "Elle le définit elle-même juste après, puis donne l'exemple de « deadline ».", "celui qui remplace un mot français parfaitement clair")])
+doc('debat-semaine', 'B2', 'Débat', 'La semaine de quatre jours',
+ [('M1', "La semaine de quatre jours améliore la qualité de vie : les salariés sont moins fatigués et plus efficaces."),
+  ('F1', "Encore faut-il qu'elle soit possible partout. Dans un hôpital ou un commerce, concentrer le travail sur quatre jours signifie des journées de dix heures, ce qui n'est pas forcément un progrès."),
+  ('M1', "C'est vrai, il faut l'adapter à chaque secteur. Mais refuser de l'expérimenter serait une erreur.")],
+ [('opinion', "Quelle objection fait l'intervenante ?", "Ce modèle n'est pas applicable partout et peut allonger les journées.", ["Les salariés seraient moins efficaces.", "Les hôpitaux n'ont pas besoin de personnel.", "La semaine de quatre jours coûte trop cher."], "« Encore faut-il… » introduit une condition : la mesure doit être possible partout.", "Encore faut-il qu'elle soit possible partout"),
+  ('inference', "Comment l'intervenant réagit-il à l'objection ?", "Il l'accepte en partie, mais maintient qu'il faut expérimenter.", ["Il la rejette totalement.", "Il change complètement d'avis.", "Il ne répond pas."], "« C'est vrai » est une concession ; « Mais » réaffirme sa position.", "C'est vrai, il faut l'adapter à chaque secteur")])
+doc('interview-epicerie', 'B2', 'Interview', "L'épicerie du village",
+ [('F2', "Votre village a rouvert une épicerie. Comment avez-vous fait ?"),
+  ('M2', "La commune a racheté le local et le loue à un prix très bas. En échange, l'épicier s'engage à ouvrir six jours sur sept et à vendre des produits locaux."),
+  ('F2', "Et ça fonctionne ?"),
+  ('M2', "Mieux que prévu. Mais le vrai succès, ce n'est pas le chiffre d'affaires : c'est que les habitants se retrouvent à nouveau. L'épicerie est devenue un lieu de rencontre.")],
+ [('detail', "Quel a été le rôle de la commune ?", "Elle a racheté le local et le loue à un prix très bas.", ["Elle a recruté et paie l'épicier.", "Elle vend elle-même les produits.", "Elle a construit un supermarché."], "Le maire l'explique dans sa première réponse.", "La commune a racheté le local et le loue à un prix très bas"),
+  ('detail', "Qu'est-ce que l'épicier a accepté en échange ?", "Ouvrir six jours sur sept et vendre des produits locaux.", ["Ne vendre que des produits biologiques.", "Fermer le week-end.", "Payer un loyer élevé."], "« En échange » introduit les engagements de l'épicier.", "l'épicier s'engage à ouvrir six jours sur sept et à vendre des produits locaux"),
+  ('main_idea', "Selon le maire, quel est le vrai succès du projet ?", "Les habitants se retrouvent : l'épicerie est devenue un lieu de rencontre.", ["Le chiffre d'affaires est très élevé.", "Les prix sont les plus bas de la région.", "L'épicier a ouvert un deuxième magasin."], "Il écarte le chiffre d'affaires (« ce n'est pas… ») pour souligner le lien social.", "le vrai succès, ce n'est pas le chiffre d'affaires")])
+
 EO = []
 def eo(id, fmt, task, label, minutes, prep, prompt, points, expressions):
     EO.append(dict(id=id, format=fmt, task=task, label=label, minutes=minutes, prep_minutes=prep, prompt=prompt, points=points, expressions=expressions))
@@ -76,6 +137,13 @@ eo('delf-po-associations', 'delf', 'po', 'Monologue suivi + exercice en interact
    ["Introduire le thème et dégager la problématique", "Annoncer un plan (2 ou 3 parties)", "Argumenter avec des exemples", "Conclure", "En interaction : défendre son point de vue, nuancer, réfuter"],
    ["Ce document soulève la question suivante : …", "Dans un premier temps, … ; dans un second temps, …", "Prenons l'exemple de …", "Je vous accorde que …, néanmoins …", "En définitive, …"])
 
+base = os.path.join(os.path.dirname(__file__), '..', 'src', 'oral', 'data')
+public = os.path.join(os.path.dirname(__file__), '..', 'public')
+
+def audio_of(id):
+    rel = f'audio/co/{id}.mp3'
+    return rel if os.path.exists(os.path.join(public, rel)) else None
+
 out_co = []
 for (id, level, kind, title, segs, qs) in CO:
     full = ' '.join(t for _, t in segs)
@@ -84,10 +152,9 @@ for (id, level, kind, title, segs, qs) in CO:
         assert ev in full, (id, ev)
         assert len(set([ans] + wrong)) == 4
         qo.append(dict(id=f'{id}-q{i}', skill=skill, prompt=prompt, choices=[ans] + wrong, answer=ans, explanation=expl, evidence=ev))
-    out_co.append(dict(id=id, level=level, kind=kind, title=title, segments=[dict(voice=v, text=t) for v, t in segs], audio=None, questions=qo))
+    out_co.append(dict(id=id, level=level, kind=kind, title=title, segments=[dict(voice=v, text=t) for v, t in segs], audio=audio_of(id), questions=qo))
 
-base = os.path.join(os.path.dirname(__file__), '..', 'src', 'oral', 'data')
-json.dump({'note': "Scripts originaux, rédigés par l'application (brouillon). « audio » reste vide tant que l'enregistrement n'est pas généré : l'app lit alors le texte avec la voix du téléphone.",
+json.dump({'note': "Scripts originaux, rédigés par l'application (brouillon). Audio généré avec Voice Studio (M1 : voix TTS de Paul ; M2, F1, F2 : voix du catalogue). Tant que « audio » est vide, l'app lit le texte avec la voix du téléphone.",
            'review_status': 'draft', 'written_at': '2026-12-21',
            'voices': {'F1': 'femme, voix posée', 'F2': 'femme, voix plus jeune', 'M1': 'homme, voix posée', 'M2': 'homme, voix de journaliste'},
            'documents': out_co}, open(os.path.join(base, 'comprehension.json'), 'w'), ensure_ascii=False, indent=2)
