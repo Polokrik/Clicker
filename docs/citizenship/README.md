@@ -10,7 +10,7 @@ exigences en fin de document).
 | 14 notions de l'annexe I, avec la colonne « Connaissances » complète | Importé (transcription manuelle d'images, à recontrôler sur Légifrance) | `src/civic/data/notions.json` |
 | Répartition des 40 questions par notion (28 connaissances) et par domaine (12 situations) | Importé (manuel FEI, p. 6) | `src/civic/data/notions.json` |
 | 259 intitulés officiels de questions de connaissance | Importé ; 15 intitulés en image transcrits à la main | `src/civic/data/official-questions.json` |
-| Exercices d'entraînement | 65, **rédigés par l'application, statut brouillon** | `src/civic/data/exercises.json` |
+| Exercices d'entraînement | 151 (≥ 2× le quota de chaque notion ; 18 situations par domaine), **rédigés par l'application, statut brouillon** | `src/civic/data/exercises.json` |
 | Examen blanc 40 questions / 45 min / 32 pour réussir, répartition exacte | Fait | `src/engine/civic.ts` |
 | Séance du jour (erreurs d'abord, puis notions faibles), répétition espacée | Fait | `src/engine/civic.ts` |
 | Catalogue des sources avec statut et date de vérification | Fait | `src/civic/data/sources.json` |
@@ -37,7 +37,7 @@ exigences en fin de document).
 
 ## À faire avant tout usage au-delà de l'entraînement
 
-1. Relire et valider les 65 exercices (passer `review_status` à `validated` exercice par exercice).
+1. Relire et valider les 151 exercices (passer `review_status` à `validated` exercice par exercice).
 2. Recontrôler la transcription de l'annexe I sur le texte Légifrance (accès automatisé refusé : HTTP 403).
 3. Recontrôler les 15 intitulés transcrits depuis des images (`extraction: manual_from_image`).
 4. Lire les mentions légales du ministère (HTTP 403) avant toute republication de leurs documents.
@@ -93,3 +93,10 @@ de ne pas les recopier). Seuls leur lien et leur empreinte figurent ici.
   question créée ; connaissance et mise en situation ; entraînement et certification ; naturalisation et titres de séjour.
 - Chaque contenu possède une source, une date de vérification et un statut.
 - Ne jamais écraser silencieusement une ancienne correction ; conserver l'historique lors des changements réglementaires.
+
+## Retours des testeurs
+
+Réglages → « Mes statistiques (fichier) » télécharge (ou partage) un JSON : erreurs par question
+(triées de la plus échouée à la moins échouée), par notion civique et par règle de français, examens
+blancs et épreuves passés. Les textes d'expression écrite n'y figurent que si la case est cochée.
+Les questions à fort taux d'erreur sont à relire en priorité : elles sont souvent ambiguës.

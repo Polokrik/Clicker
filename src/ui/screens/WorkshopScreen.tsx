@@ -7,6 +7,9 @@ import { appMode, chooseMode, isStudy } from '../../mode'
 import { activePack, activePackId, packs, switchPack } from '../../content'
 import { ScreenTip } from '../components/ScreenTip'
 import { reportHref } from '../report'
+import { buildStatsReport } from '../../engine/report'
+import { exercises as civicExercises, notions as civicNotions } from '../../civic'
+import { appGoal } from '../../mode'
 
 const UPGRADES: { id: UpgradeId; icon: string }[] = [
   { id: 'bellows', icon: '💨' },
@@ -15,6 +18,15 @@ const UPGRADES: { id: UpgradeId; icon: string }[] = [
 ]
 
 /** L'Atelier : upgrades, alliages (teaser), sauvegarde, réglages (§7). */
+function canShareFiles(files?: File[]): boolean {
+  if (typeof navigator === 'undefined' || typeof navigator.canShare !== 'function') return false
+  try {
+    return navigator.canShare({ files: files ?? [new File(['{}'], 'test.json', { type: 'application/json' })] })
+  } catch {
+    return false
+  }
+}
+
 export function WorkshopScreen({
   onReplayTutorial,
   onOpenPlacement,
@@ -29,6 +41,7 @@ export function WorkshopScreen({
   const { player, buyUpgrade, importSave, setNewPerDay } = useGame()
   const [confirmReset, setConfirmReset] = useState<'pack' | 'all' | null>(null)
   const [challengeScope, setChallengeScope] = useState('mix')
+  const [includeTexts, setIncludeTexts] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
 
   const retention =
@@ -56,6 +69,39 @@ export function WorkshopScreen({
       }
     }
     reader.readAsText(file)
+  }
+
+  function statsFile(): File {
+    const report = buildStatsReport(player, {
+      build: __BUILD__,
+      mode: appMode,
+      goal: appGoal,
+      pack: activePack,
+      civicExercises,
+      notions: civicNotions,
+      includeTexts,
+    })
+    const name = `word-forge-stats-${new Date().toISOString().slice(0, 10)}.json`
+    return new File([JSON.stringify(report, null, 2)], name, { type: 'application/json' })
+  }
+
+  /** Télécharge le rapport, ou le partage (mail, messagerie) si l'appareil sait partager des fichiers. */
+  async function downloadStats(share: boolean) {
+    const file = statsFile()
+    if (share && canShareFiles([file])) {
+      try {
+        await navigator.share({ files: [file], title: file.name })
+        return
+      } catch {
+        // partage annulé : on télécharge
+      }
+    }
+    const url = URL.createObjectURL(file)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = file.name
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   return (
@@ -225,6 +271,27 @@ export function WorkshopScreen({
               e.target.value = ''
             }}
           />
+        </div>
+      </section>
+
+      <section className="shop-section">
+        <h2>{STR.workshop.statsReport}</h2>
+        <p className="muted" style={{ marginBottom: 10 }}>
+          {STR.workshop.statsHint}
+        </p>
+        <label className="stats-texts">
+          <input type="checkbox" checked={includeTexts} onChange={(e) => setIncludeTexts(e.target.checked)} />{' '}
+          {STR.workshop.statsTexts}
+        </label>
+        <div style={{ display: 'grid', gap: 10 }}>
+          <button className="ghost-btn" onClick={() => downloadStats(false)}>
+            {STR.workshop.statsDownload}
+          </button>
+          {canShareFiles() && (
+            <button className="ghost-btn" onClick={() => downloadStats(true)}>
+              {STR.workshop.statsShare}
+            </button>
+          )}
         </div>
       </section>
 

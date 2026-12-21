@@ -859,3 +859,4 @@ button {
 .missed-example { font-size: 0.85rem; font-style: italic; }
 .missed-translation { font-size: 0.78rem; color: var(--steel-200); }
 .missed-list li { margin-bottom: 6px; }
+.stats-texts { display: block; font-size: 0.85rem; margin-bottom: 10px; }

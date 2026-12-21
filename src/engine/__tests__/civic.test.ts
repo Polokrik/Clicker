@@ -49,6 +49,23 @@ describe('référentiel civique', () => {
   })
 })
 
+describe('banque d’exercices', () => {
+  it('au moins le double du quota de l’examen pour chaque notion et chaque domaine (limite les répétitions)', () => {
+    for (const n of notions) {
+      const k = exercises.filter((e) => e.notion === n.id && e.type === 'official_stem').length
+      expect(k, n.id).toBeGreaterThanOrEqual(2 * n.quota_knowledge)
+    }
+    for (const d of domains) {
+      const sit = exercises.filter((e) => e.domain === d.id && e.type === 'original_situation').length
+      expect(sit, d.id).toBeGreaterThanOrEqual(2 * d.situations)
+    }
+  })
+
+  it('identifiants uniques', () => {
+    expect(new Set(exercises.map((e) => e.id)).size).toBe(exercises.length)
+  })
+})
+
 describe('examen blanc', () => {
   it('respecte exactement la répartition par notion, par domaine et par type', () => {
     const { questions, shortfalls } = buildMock(exercises, notions, domains)
