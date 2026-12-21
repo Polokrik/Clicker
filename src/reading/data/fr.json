@@ -502,6 +502,632 @@
           "evidence": "fixer une heure à partir de laquelle on cesse les activités stimulantes"
         }
       ]
+    },
+    {
+      "id": "piscine-horaires",
+      "level": "A2",
+      "kind": "Affiche",
+      "title": "Piscine municipale — horaires d'hiver",
+      "body": "Lundi, mardi, jeudi : 12 h – 14 h et 17 h – 20 h. Mercredi : 10 h – 19 h. Samedi et dimanche : 9 h – 13 h. Fermée le vendredi pour nettoyage. Bonnet de bain obligatoire.",
+      "questions": [
+        {
+          "id": "piscine-horaires-q1",
+          "skill": "detail",
+          "prompt": "Quel jour la piscine est-elle fermée ?",
+          "choices": [
+            "Le vendredi.",
+            "Le lundi.",
+            "Le mercredi.",
+            "Le dimanche."
+          ],
+          "answer": "Le vendredi.",
+          "explanation": "La piscine est « fermée le vendredi pour nettoyage ».",
+          "evidence": "Fermée le vendredi pour nettoyage"
+        },
+        {
+          "id": "piscine-horaires-q2",
+          "skill": "detail",
+          "prompt": "Qu'est-ce qui est obligatoire ?",
+          "choices": [
+            "Le bonnet de bain.",
+            "Les lunettes de natation.",
+            "La carte d'abonnement.",
+            "Le maillot une pièce."
+          ],
+          "answer": "Le bonnet de bain.",
+          "explanation": "La dernière ligne de l'affiche l'indique.",
+          "evidence": "Bonnet de bain obligatoire"
+        }
+      ]
+    },
+    {
+      "id": "invitation-surprise",
+      "level": "A2",
+      "kind": "Message",
+      "title": "Une fête surprise",
+      "body": "Bonjour à tous ! Pour les 40 ans de Malik, on organise une fête surprise samedi 14 à 19 h chez Julie, 12 rue des Lilas. Ne dites rien à Malik ! Chacun apporte un plat ou une boisson. Réponse avant mercredi, s'il vous plaît. Sofia",
+      "questions": [
+        {
+          "id": "invitation-surprise-q1",
+          "skill": "intention",
+          "prompt": "Pourquoi Sofia écrit-elle ce message ?",
+          "choices": [
+            "Pour inviter à une fête surprise.",
+            "Pour annuler un anniversaire.",
+            "Pour demander l'adresse de Malik.",
+            "Pour organiser un déménagement."
+          ],
+          "answer": "Pour inviter à une fête surprise.",
+          "explanation": "Elle annonce une fête « surprise » pour les 40 ans de Malik.",
+          "evidence": "on organise une fête surprise"
+        },
+        {
+          "id": "invitation-surprise-q2",
+          "skill": "detail",
+          "prompt": "Que doit apporter chaque invité ?",
+          "choices": [
+            "Un plat ou une boisson.",
+            "Un cadeau pour Malik.",
+            "De l'argent.",
+            "Des chaises."
+          ],
+          "answer": "Un plat ou une boisson.",
+          "explanation": "La consigne est donnée clairement.",
+          "evidence": "Chacun apporte un plat ou une boisson"
+        }
+      ]
+    },
+    {
+      "id": "avis-passage",
+      "level": "A2",
+      "kind": "Avis de passage",
+      "title": "La Poste",
+      "body": "Nous sommes passés aujourd'hui à 10 h 15 pour vous livrer un colis. Vous étiez absent. Votre colis est disponible au bureau de poste de la rue Victor-Hugo à partir de demain 14 h, pendant 15 jours. Présentez cet avis et une pièce d'identité.",
+      "questions": [
+        {
+          "id": "avis-passage-q1",
+          "skill": "detail",
+          "prompt": "Où peut-on récupérer le colis ?",
+          "choices": [
+            "Au bureau de poste de la rue Victor-Hugo.",
+            "Chez un voisin.",
+            "À la mairie.",
+            "Au domicile du facteur."
+          ],
+          "answer": "Au bureau de poste de la rue Victor-Hugo.",
+          "explanation": "L'avis donne l'adresse du bureau de poste.",
+          "evidence": "au bureau de poste de la rue Victor-Hugo"
+        },
+        {
+          "id": "avis-passage-q2",
+          "skill": "detail",
+          "prompt": "À partir de quand le colis est-il disponible ?",
+          "choices": [
+            "Demain à partir de 14 h.",
+            "Aujourd'hui à 10 h 15.",
+            "Dans 15 jours.",
+            "Lundi prochain."
+          ],
+          "answer": "Demain à partir de 14 h.",
+          "explanation": "Le colis est disponible « à partir de demain 14 h ».",
+          "evidence": "à partir de demain 14 h"
+        },
+        {
+          "id": "avis-passage-q3",
+          "skill": "detail",
+          "prompt": "Que faut-il présenter ?",
+          "choices": [
+            "L'avis de passage et une pièce d'identité.",
+            "Une facture.",
+            "Un justificatif de domicile.",
+            "Rien de particulier."
+          ],
+          "answer": "L'avis de passage et une pièce d'identité.",
+          "explanation": "Deux documents sont demandés.",
+          "evidence": "Présentez cet avis et une pièce d'identité"
+        }
+      ]
+    },
+    {
+      "id": "menu-cantine",
+      "level": "A2",
+      "kind": "Menu",
+      "title": "Cantine de l'école Jean-Moulin — lundi",
+      "body": "Entrée : salade de carottes. Plat : poisson pané et riz. Plat sans poisson sur demande : omelette. Dessert : yaourt aux fruits. Les menus de la semaine sont affichés à l'entrée de l'école.",
+      "questions": [
+        {
+          "id": "menu-cantine-q1",
+          "skill": "detail",
+          "prompt": "Que peut manger un enfant qui ne mange pas de poisson ?",
+          "choices": [
+            "Une omelette.",
+            "Du poulet.",
+            "Une pizza.",
+            "Seulement du riz."
+          ],
+          "answer": "Une omelette.",
+          "explanation": "Le menu propose un « plat sans poisson sur demande ».",
+          "evidence": "Plat sans poisson sur demande : omelette"
+        },
+        {
+          "id": "menu-cantine-q2",
+          "skill": "detail",
+          "prompt": "Où les parents peuvent-ils voir les menus de la semaine ?",
+          "choices": [
+            "À l'entrée de l'école.",
+            "Sur le site de la mairie uniquement.",
+            "Dans le cahier de l'enfant.",
+            "À la cantine seulement."
+          ],
+          "answer": "À l'entrée de l'école.",
+          "explanation": "Les menus « sont affichés à l'entrée de l'école ».",
+          "evidence": "Les menus de la semaine sont affichés à l'entrée de l'école"
+        }
+      ]
+    },
+    {
+      "id": "courrier-aide-logement",
+      "level": "B1",
+      "kind": "Courrier administratif",
+      "title": "Votre aide au logement",
+      "body": "Madame, à la suite de votre déclaration de changement de situation, le montant de votre aide au logement sera recalculé à partir du mois prochain. Pour éviter toute interruption de vos droits, merci de nous transmettre votre nouveau bail avant le 30 avril, depuis votre espace personnel en ligne. Sans ce document, le versement sera suspendu.",
+      "questions": [
+        {
+          "id": "courrier-aide-logement-q1",
+          "skill": "detail",
+          "prompt": "Pourquoi le montant de l'aide va-t-il changer ?",
+          "choices": [
+            "Parce que la personne a déclaré un changement de situation.",
+            "Parce que la loi a changé.",
+            "Parce qu'elle a déménagé à l'étranger.",
+            "Parce qu'elle a oublié de payer son loyer."
+          ],
+          "answer": "Parce que la personne a déclaré un changement de situation.",
+          "explanation": "Le courrier fait suite à sa « déclaration de changement de situation ».",
+          "evidence": "à la suite de votre déclaration de changement de situation"
+        },
+        {
+          "id": "courrier-aide-logement-q2",
+          "skill": "detail",
+          "prompt": "Que se passera-t-il si elle n'envoie pas son nouveau bail ?",
+          "choices": [
+            "Le versement de l'aide sera suspendu.",
+            "Elle devra payer une amende.",
+            "Son bail sera annulé.",
+            "Rien ne changera."
+          ],
+          "answer": "Le versement de l'aide sera suspendu.",
+          "explanation": "La dernière phrase annonce la conséquence.",
+          "evidence": "Sans ce document, le versement sera suspendu"
+        },
+        {
+          "id": "courrier-aide-logement-q3",
+          "skill": "detail",
+          "prompt": "Comment doit-elle transmettre le document ?",
+          "choices": [
+            "Depuis son espace personnel en ligne.",
+            "Par la poste.",
+            "En se rendant au guichet.",
+            "Par téléphone."
+          ],
+          "answer": "Depuis son espace personnel en ligne.",
+          "explanation": "Le moyen de transmission est précisé.",
+          "evidence": "depuis votre espace personnel en ligne"
+        }
+      ]
+    },
+    {
+      "id": "jardin-partage",
+      "level": "B1",
+      "kind": "Article",
+      "title": "Un jardin qui rapproche les voisins",
+      "body": "Dans le quartier des Moulins, une vingtaine d'habitants cultivent depuis trois ans un jardin partagé sur un ancien terrain vague. Chacun dispose d'une petite parcelle, mais les outils et le récupérateur d'eau de pluie sont mis en commun. « Au début, on ne se connaissait pas. Aujourd'hui, on organise même une fête chaque automne », raconte Fatou, l'une des jardinières. La mairie envisage d'ouvrir un deuxième jardin l'an prochain.",
+      "questions": [
+        {
+          "id": "jardin-partage-q1",
+          "skill": "detail",
+          "prompt": "Qu'est-ce que les jardiniers partagent ?",
+          "choices": [
+            "Les outils et le récupérateur d'eau de pluie.",
+            "Leurs parcelles.",
+            "Leurs récoltes.",
+            "Un local pour dormir."
+          ],
+          "answer": "Les outils et le récupérateur d'eau de pluie.",
+          "explanation": "Chacun a sa parcelle, « mais » le matériel est commun.",
+          "evidence": "les outils et le récupérateur d'eau de pluie sont mis en commun"
+        },
+        {
+          "id": "jardin-partage-q2",
+          "skill": "main_idea",
+          "prompt": "Selon Fatou, qu'est-ce que le jardin a changé ?",
+          "choices": [
+            "Les voisins se connaissent et se retrouvent.",
+            "Les légumes sont moins chers.",
+            "Le quartier est plus propre.",
+            "Elle a trouvé un emploi."
+          ],
+          "answer": "Les voisins se connaissent et se retrouvent.",
+          "explanation": "Elle oppose « au début » (on ne se connaissait pas) et « aujourd'hui » (une fête chaque automne).",
+          "evidence": "Au début, on ne se connaissait pas"
+        },
+        {
+          "id": "jardin-partage-q3",
+          "skill": "detail",
+          "prompt": "Quel est le projet de la mairie ?",
+          "choices": [
+            "Ouvrir un deuxième jardin l'an prochain.",
+            "Fermer le jardin.",
+            "Construire des logements sur le terrain.",
+            "Vendre les parcelles."
+          ],
+          "answer": "Ouvrir un deuxième jardin l'an prochain.",
+          "explanation": "Le projet est annoncé dans la dernière phrase.",
+          "evidence": "La mairie envisage d'ouvrir un deuxième jardin l'an prochain"
+        }
+      ]
+    },
+    {
+      "id": "offre-boulangerie",
+      "level": "B1",
+      "kind": "Offre d'emploi",
+      "title": "Boulangerie Martin",
+      "body": "Boulangerie recherche vendeur ou vendeuse, en CDI, 35 heures par semaine, du mardi au samedi. Horaires : 6 h 30 – 13 h 30. Débutant accepté : formation assurée. Qualités demandées : sourire, sens du contact, ponctualité. Envoyer CV et lettre de motivation par courriel.",
+      "questions": [
+        {
+          "id": "offre-boulangerie-q1",
+          "skill": "detail",
+          "prompt": "Quel type de contrat est proposé ?",
+          "choices": [
+            "Un CDI.",
+            "Un CDD de trois mois.",
+            "Un stage.",
+            "Un emploi saisonnier."
+          ],
+          "answer": "Un CDI.",
+          "explanation": "L'annonce précise « en CDI ».",
+          "evidence": "en CDI, 35 heures par semaine"
+        },
+        {
+          "id": "offre-boulangerie-q2",
+          "skill": "inference",
+          "prompt": "Faut-il déjà avoir travaillé dans une boulangerie ?",
+          "choices": [
+            "Non, les débutants sont acceptés et formés.",
+            "Oui, au moins deux ans.",
+            "Oui, avec un diplôme de boulanger.",
+            "Ce n'est pas précisé."
+          ],
+          "answer": "Non, les débutants sont acceptés et formés.",
+          "explanation": "« Débutant accepté : formation assurée » répond à la question.",
+          "evidence": "Débutant accepté : formation assurée"
+        },
+        {
+          "id": "offre-boulangerie-q3",
+          "skill": "detail",
+          "prompt": "Quand travaille-t-on dans ce poste ?",
+          "choices": [
+            "Le matin, du mardi au samedi.",
+            "Le soir, en semaine.",
+            "Le week-end uniquement.",
+            "La nuit."
+          ],
+          "answer": "Le matin, du mardi au samedi.",
+          "explanation": "Les jours et les horaires sont indiqués.",
+          "evidence": "Horaires : 6 h 30 – 13 h 30"
+        }
+      ]
+    },
+    {
+      "id": "conseils-hiver",
+      "level": "B1",
+      "kind": "Information santé",
+      "title": "Les gestes de l'hiver",
+      "body": "Avec l'arrivée de l'hiver, l'Assurance maladie rappelle quelques gestes simples : se laver les mains plusieurs fois par jour, aérer son logement au moins dix minutes chaque jour et rester chez soi en cas de fièvre. Les personnes de plus de 65 ans et les personnes fragiles sont invitées à se faire vacciner contre la grippe. Le vaccin est pris en charge à 100 % pour elles.",
+      "questions": [
+        {
+          "id": "conseils-hiver-q1",
+          "skill": "detail",
+          "prompt": "Combien de temps faut-il aérer son logement ?",
+          "choices": [
+            "Au moins dix minutes chaque jour.",
+            "Une heure par semaine.",
+            "Seulement en cas de fièvre.",
+            "Toute la nuit."
+          ],
+          "answer": "Au moins dix minutes chaque jour.",
+          "explanation": "La durée est précisée dans la liste des gestes.",
+          "evidence": "aérer son logement au moins dix minutes chaque jour"
+        },
+        {
+          "id": "conseils-hiver-q2",
+          "skill": "detail",
+          "prompt": "Qui est invité à se faire vacciner contre la grippe ?",
+          "choices": [
+            "Les personnes de plus de 65 ans et les personnes fragiles.",
+            "Tous les enfants.",
+            "Uniquement les soignants.",
+            "Les personnes qui voyagent."
+          ],
+          "answer": "Les personnes de plus de 65 ans et les personnes fragiles.",
+          "explanation": "Le texte cible deux publics.",
+          "evidence": "Les personnes de plus de 65 ans et les personnes fragiles"
+        },
+        {
+          "id": "conseils-hiver-q3",
+          "skill": "detail",
+          "prompt": "Pour ces personnes, le vaccin…",
+          "choices": [
+            "est pris en charge à 100 %.",
+            "est payant.",
+            "n'est disponible qu'à l'hôpital.",
+            "est obligatoire."
+          ],
+          "answer": "est pris en charge à 100 %.",
+          "explanation": "La dernière phrase précise la prise en charge.",
+          "evidence": "Le vaccin est pris en charge à 100 % pour elles"
+        }
+      ]
+    },
+    {
+      "id": "vote-obligatoire",
+      "level": "B2",
+      "kind": "Tribune",
+      "title": "Faut-il rendre le vote obligatoire ?",
+      "body": "Lors de chaque élection, le taux d'abstention relance le même débat : faut-il rendre le vote obligatoire, comme en Belgique ? Ses partisans y voient un moyen de redonner de la légitimité aux élus. Pourtant, contraindre les citoyens à voter ne résoudrait pas les causes profondes de l'abstention : la défiance envers les responsables politiques et le sentiment que son vote ne change rien. Plutôt que de sanctionner les abstentionnistes, il faudrait redonner du sens au vote, par exemple en reconnaissant le vote blanc. Une démocratie vivante se mesure moins au nombre de bulletins qu'à la confiance qu'elle inspire.",
+      "questions": [
+        {
+          "id": "vote-obligatoire-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle est la position de l'auteur ?",
+          "choices": [
+            "Il est contre le vote obligatoire et préfère redonner du sens au vote.",
+            "Il est favorable au vote obligatoire.",
+            "Il veut supprimer les élections.",
+            "Il ne donne aucun avis."
+          ],
+          "answer": "Il est contre le vote obligatoire et préfère redonner du sens au vote.",
+          "explanation": "« Plutôt que de sanctionner… il faudrait… » exprime sa proposition.",
+          "evidence": "Plutôt que de sanctionner les abstentionnistes, il faudrait redonner du sens au vote"
+        },
+        {
+          "id": "vote-obligatoire-q2",
+          "skill": "intention",
+          "prompt": "Pourquoi l'auteur cite-t-il la Belgique ?",
+          "choices": [
+            "Comme exemple d'un pays où le vote est obligatoire.",
+            "Pour critiquer la politique belge.",
+            "Parce que la Belgique a supprimé le vote.",
+            "Pour comparer les taux de chômage."
+          ],
+          "answer": "Comme exemple d'un pays où le vote est obligatoire.",
+          "explanation": "La Belgique illustre la mesure débattue.",
+          "evidence": "comme en Belgique"
+        },
+        {
+          "id": "vote-obligatoire-q3",
+          "skill": "detail",
+          "prompt": "Selon l'auteur, quelles sont les causes profondes de l'abstention ?",
+          "choices": [
+            "La défiance envers les responsables politiques et le sentiment que voter ne change rien.",
+            "Le manque de bureaux de vote.",
+            "La météo le jour du vote.",
+            "L'absence de candidats."
+          ],
+          "answer": "La défiance envers les responsables politiques et le sentiment que voter ne change rien.",
+          "explanation": "Les deux causes sont énumérées après les deux-points.",
+          "evidence": "la défiance envers les responsables politiques"
+        },
+        {
+          "id": "vote-obligatoire-q4",
+          "skill": "vocabulary",
+          "prompt": "« Redonner de la légitimité aux élus » signifie…",
+          "choices": [
+            "renforcer le fait qu'ils représentent réellement les citoyens.",
+            "augmenter leur salaire.",
+            "prolonger leur mandat.",
+            "leur donner plus de pouvoirs."
+          ],
+          "answer": "renforcer le fait qu'ils représentent réellement les citoyens.",
+          "explanation": "Un élu légitime est reconnu comme représentant des électeurs ; une forte abstention affaiblit cette reconnaissance.",
+          "evidence": "redonner de la légitimité aux élus"
+        }
+      ]
+    },
+    {
+      "id": "cohabitation-generations",
+      "level": "B2",
+      "kind": "Article",
+      "title": "Jeunes et seniors sous le même toit",
+      "body": "La cohabitation intergénérationnelle se développe : des personnes âgées qui disposent d'une chambre libre accueillent un étudiant, en échange d'un loyer modeste et d'une présence le soir. Pour les seniors, c'est un moyen de rompre l'isolement ; pour les jeunes, une solution face à la cherté des loyers. Les associations qui organisent ces binômes insistent toutefois sur un point : il ne s'agit ni d'un emploi d'aide à domicile ni d'une simple location, mais d'un échange fondé sur la confiance, encadré par une convention signée par les deux parties.",
+      "questions": [
+        {
+          "id": "cohabitation-generations-q1",
+          "skill": "detail",
+          "prompt": "Quel avantage les seniors y trouvent-ils ?",
+          "choices": [
+            "Rompre l'isolement.",
+            "Gagner beaucoup d'argent.",
+            "Recevoir des soins médicaux.",
+            "Vendre leur logement."
+          ],
+          "answer": "Rompre l'isolement.",
+          "explanation": "Le texte présente l'intérêt pour chaque partie, séparé par un point-virgule.",
+          "evidence": "Pour les seniors, c'est un moyen de rompre l'isolement"
+        },
+        {
+          "id": "cohabitation-generations-q2",
+          "skill": "inference",
+          "prompt": "Selon les associations, cette cohabitation n'est pas…",
+          "choices": [
+            "un emploi d'aide à domicile ni une simple location.",
+            "un échange.",
+            "fondée sur la confiance.",
+            "encadrée par une convention."
+          ],
+          "answer": "un emploi d'aide à domicile ni une simple location.",
+          "explanation": "La structure « ni… ni… mais… » écarte deux interprétations.",
+          "evidence": "il ne s'agit ni d'un emploi d'aide à domicile ni d'une simple location"
+        },
+        {
+          "id": "cohabitation-generations-q3",
+          "skill": "detail",
+          "prompt": "Comment ces binômes sont-ils encadrés ?",
+          "choices": [
+            "Par une convention signée par les deux parties.",
+            "Par un contrat de travail.",
+            "Par un juge.",
+            "Par la mairie."
+          ],
+          "answer": "Par une convention signée par les deux parties.",
+          "explanation": "L'encadrement est précisé en fin de texte.",
+          "evidence": "encadré par une convention signée par les deux parties"
+        },
+        {
+          "id": "cohabitation-generations-q4",
+          "skill": "structure",
+          "prompt": "Dans le texte, « toutefois » introduit…",
+          "choices": [
+            "une précision qui nuance ce qui précède.",
+            "une conséquence.",
+            "un exemple.",
+            "une conclusion."
+          ],
+          "answer": "une précision qui nuance ce qui précède.",
+          "explanation": "Après les avantages, « toutefois » apporte une mise en garde.",
+          "evidence": "insistent toutefois sur un point"
+        }
+      ]
+    },
+    {
+      "id": "lettre-reclamation",
+      "level": "B2",
+      "kind": "Lettre",
+      "title": "Réclamation",
+      "body": "Madame, Monsieur, le 3 mars, j'ai commandé sur votre site un lave-linge, livré le 10 mars. Dès la première utilisation, l'appareil a présenté une fuite importante. Conformément à la garantie légale de conformité, je vous demande de procéder à sa réparation ou à son remplacement dans les meilleurs délais. Sans réponse de votre part sous quinze jours, je me verrai contraint de saisir un médiateur de la consommation. Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.",
+      "questions": [
+        {
+          "id": "lettre-reclamation-q1",
+          "skill": "intention",
+          "prompt": "Que demande l'auteur de la lettre ?",
+          "choices": [
+            "La réparation ou le remplacement du lave-linge.",
+            "Le remboursement des frais de livraison.",
+            "Une réduction sur sa prochaine commande.",
+            "L'annulation de sa commande avant la livraison."
+          ],
+          "answer": "La réparation ou le remplacement du lave-linge.",
+          "explanation": "La demande est formulée au milieu de la lettre.",
+          "evidence": "je vous demande de procéder à sa réparation ou à son remplacement"
+        },
+        {
+          "id": "lettre-reclamation-q2",
+          "skill": "detail",
+          "prompt": "Sur quoi s'appuie-t-il ?",
+          "choices": [
+            "La garantie légale de conformité.",
+            "Une assurance personnelle.",
+            "Un geste commercial promis.",
+            "Un avis de consommateurs."
+          ],
+          "answer": "La garantie légale de conformité.",
+          "explanation": "Il cite explicitement le cadre légal.",
+          "evidence": "Conformément à la garantie légale de conformité"
+        },
+        {
+          "id": "lettre-reclamation-q3",
+          "skill": "detail",
+          "prompt": "Que fera-t-il sans réponse sous quinze jours ?",
+          "choices": [
+            "Il saisira un médiateur de la consommation.",
+            "Il renverra l'appareil.",
+            "Il publiera un avis négatif.",
+            "Il réparera lui-même l'appareil."
+          ],
+          "answer": "Il saisira un médiateur de la consommation.",
+          "explanation": "La conséquence est annoncée avant la formule de politesse.",
+          "evidence": "je me verrai contraint de saisir un médiateur de la consommation"
+        },
+        {
+          "id": "lettre-reclamation-q4",
+          "skill": "vocabulary",
+          "prompt": "« Je me verrai contraint de » signifie…",
+          "choices": [
+            "je serai obligé de.",
+            "j'aurai envie de.",
+            "je refuserai de.",
+            "j'aurai oublié de."
+          ],
+          "answer": "je serai obligé de.",
+          "explanation": "« Contraint » veut dire forcé, obligé ; la formule est typique de l'écrit formel.",
+          "evidence": "je me verrai contraint de"
+        }
+      ]
+    },
+    {
+      "id": "demarches-en-ligne",
+      "level": "B2",
+      "kind": "Chronique",
+      "title": "Le revers des démarches en ligne",
+      "body": "Les démarches administratives en ligne devaient simplifier la vie de tous. Pour beaucoup, c'est le cas : plus besoin de faire la queue au guichet. Mais près d'une personne sur six ne dispose pas des compétences ou de l'équipement nécessaires pour les réaliser seule. Pour ces usagers, la dématérialisation, loin de simplifier, a créé un nouvel obstacle. C'est pourquoi des maisons France services proposent désormais un accompagnement gratuit. Encore faut-il que ces lieux soient connus de ceux qui en ont besoin.",
+      "questions": [
+        {
+          "id": "demarches-en-ligne-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle est l'idée principale du texte ?",
+          "choices": [
+            "Les démarches en ligne simplifient la vie de beaucoup, mais compliquent celle d'une partie des usagers.",
+            "Les démarches en ligne doivent être supprimées.",
+            "Tout le monde sait faire ses démarches en ligne.",
+            "Les guichets ont toujours été plus rapides."
+          ],
+          "answer": "Les démarches en ligne simplifient la vie de beaucoup, mais compliquent celle d'une partie des usagers.",
+          "explanation": "Le texte oppose « pour beaucoup, c'est le cas » et « pour ces usagers… un nouvel obstacle ».",
+          "evidence": "loin de simplifier, a créé un nouvel obstacle"
+        },
+        {
+          "id": "demarches-en-ligne-q2",
+          "skill": "detail",
+          "prompt": "Que proposent les maisons France services ?",
+          "choices": [
+            "Un accompagnement gratuit.",
+            "Des ordinateurs à vendre.",
+            "Des cours payants d'informatique.",
+            "Le remplacement des démarches en ligne."
+          ],
+          "answer": "Un accompagnement gratuit.",
+          "explanation": "C'est la réponse apportée au problème.",
+          "evidence": "proposent désormais un accompagnement gratuit"
+        },
+        {
+          "id": "demarches-en-ligne-q3",
+          "skill": "structure",
+          "prompt": "« Encore faut-il que… » introduit…",
+          "choices": [
+            "une condition, une réserve.",
+            "une conclusion enthousiaste.",
+            "un exemple chiffré.",
+            "une cause."
+          ],
+          "answer": "une condition, une réserve.",
+          "explanation": "L'auteur ajoute une condition : la solution n'est utile que si on la connaît.",
+          "evidence": "Encore faut-il que ces lieux soient connus"
+        },
+        {
+          "id": "demarches-en-ligne-q4",
+          "skill": "opinion",
+          "prompt": "Quelle phrase exprime le point de vue de l'auteur plutôt qu'un fait ?",
+          "choices": [
+            "« Encore faut-il que ces lieux soient connus de ceux qui en ont besoin. »",
+            "« Plus besoin de faire la queue au guichet. »",
+            "« Des maisons France services proposent désormais un accompagnement gratuit. »",
+            "« Près d'une personne sur six ne dispose pas des compétences nécessaires. »"
+          ],
+          "answer": "« Encore faut-il que ces lieux soient connus de ceux qui en ont besoin. »",
+          "explanation": "Cette phrase exprime une réserve personnelle ; les autres présentent des faits.",
+          "evidence": "Encore faut-il"
+        }
+      ]
     }
   ]
 }

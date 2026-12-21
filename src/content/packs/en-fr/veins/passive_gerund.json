@@ -1,0 +1,275 @@
+{
+  "id": "passive_gerund",
+  "name": "Passive voice & gérondif",
+  "pattern": "être + past participle (+ par) · en + present participle (-ant)",
+  "pattern_note": "The passive puts the result first (la loi a été votée), often in formal writing. The gérondif (en travaillant) expresses how or when something happens.",
+  "cefr": "B2",
+  "unlock_cost": 600,
+  "prereq": [
+    "b2_formal"
+  ],
+  "items": [
+    {
+      "id": "passive_gerund_a_ete_votee",
+      "chunk": "a été votée",
+      "word": "a été votée",
+      "translation": "was passed",
+      "example": "La loi a été votée par le Parlement.",
+      "example_translation": "The law was passed by Parliament.",
+      "cloze": "La loi ___ par le Parlement.",
+      "tiles": [
+        "La",
+        "loi",
+        "a",
+        "été",
+        "votée",
+        "par",
+        "le",
+        "Parlement"
+      ],
+      "distractor_tiles": [
+        "voté",
+        "votés"
+      ],
+      "notes": "In the passive, the participle agrees with the subject: la loi … votée.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "a été voté",
+        "a voté",
+        "a été votés"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_sera_construit",
+      "chunk": "sera construit",
+      "word": "sera construit",
+      "translation": "will be built",
+      "example": "Ce pont sera construit l'an prochain.",
+      "example_translation": "This bridge will be built next year.",
+      "cloze": "Ce pont ___ l'an prochain.",
+      "tiles": [
+        "Ce",
+        "pont",
+        "sera",
+        "construit",
+        "l'an",
+        "prochain"
+      ],
+      "distractor_tiles": [
+        "construira",
+        "construite"
+      ],
+      "notes": "Future passive: sera + participle.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "construira",
+        "sera construite",
+        "va construit"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_ont_ete_publies",
+      "chunk": "ont été publiés",
+      "word": "ont été publiés",
+      "translation": "were published",
+      "example": "Les résultats ont été publiés hier.",
+      "example_translation": "The results were published yesterday.",
+      "cloze": "Les résultats ___ hier.",
+      "tiles": [
+        "Les",
+        "résultats",
+        "ont",
+        "été",
+        "publiés",
+        "hier"
+      ],
+      "distractor_tiles": [
+        "publié",
+        "sont"
+      ],
+      "notes": "Passé composé passive: ont été + participle, agreeing with the subject.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "ont publié",
+        "ont été publié",
+        "sont été publiés"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_en_travaillant",
+      "chunk": "En travaillant",
+      "word": "En travaillant",
+      "translation": "by working",
+      "example": "En travaillant le soir, il a réussi son examen.",
+      "example_translation": "By working in the evenings, he passed his exam.",
+      "cloze": "___ le soir, il a réussi son examen.",
+      "tiles": [
+        "En",
+        "travaillant",
+        "le",
+        "soir",
+        "il",
+        "a",
+        "réussi",
+        "son",
+        "examen"
+      ],
+      "distractor_tiles": [
+        "travaillent",
+        "travailler"
+      ],
+      "notes": "Gérondif = en + -ant (stem of «nous» + -ant).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "En travaillent",
+        "En travailler",
+        "En travaillé"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_en_conduisant",
+      "chunk": "en conduisant",
+      "word": "en conduisant",
+      "translation": "while driving",
+      "example": "Elle écoute la radio en conduisant.",
+      "example_translation": "She listens to the radio while driving.",
+      "cloze": "Elle écoute la radio ___.",
+      "tiles": [
+        "Elle",
+        "écoute",
+        "la",
+        "radio",
+        "en",
+        "conduisant"
+      ],
+      "distractor_tiles": [
+        "conduire",
+        "conduit"
+      ],
+      "notes": "The gérondif never agrees: -ant stays invariable.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "en conduisante",
+        "en conduire",
+        "en conduit"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_tout_en",
+      "chunk": "Tout en restant",
+      "word": "Tout en restant",
+      "translation": "while remaining",
+      "example": "Tout en restant poli, il a refusé.",
+      "example_translation": "While remaining polite, he refused.",
+      "cloze": "___ poli, il a refusé.",
+      "tiles": [
+        "Tout",
+        "en",
+        "restant",
+        "poli",
+        "il",
+        "a",
+        "refusé"
+      ],
+      "distractor_tiles": [
+        "rester",
+        "restent"
+      ],
+      "notes": "Tout en + -ant stresses that two things happen at once, sometimes in contrast.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "Tout en restent",
+        "Tout en rester",
+        "Tout en resté"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_etre_envoye",
+      "chunk": "doit être envoyé",
+      "word": "être envoyé",
+      "translation": "be sent",
+      "example": "Le dossier doit être envoyé avant lundi.",
+      "example_translation": "The file must be sent before Monday.",
+      "cloze": "Le dossier doit ___ avant lundi.",
+      "tiles": [
+        "Le",
+        "dossier",
+        "doit",
+        "être",
+        "envoyé",
+        "avant",
+        "lundi"
+      ],
+      "distractor_tiles": [
+        "envoyer",
+        "avoir"
+      ],
+      "notes": "Infinitive passive: être + participle (-é, not -er).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "être envoyer",
+        "avoir envoyé",
+        "envoyer été"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "passive_gerund_on_ma_vole",
+      "chunk": "On m'a volé",
+      "word": "On m'a volé",
+      "translation": "someone stole … from me",
+      "example": "On m'a volé mon portefeuille.",
+      "example_translation": "My wallet was stolen.",
+      "cloze": "___ mon portefeuille.",
+      "tiles": [
+        "On",
+        "m'a",
+        "volé",
+        "mon",
+        "portefeuille"
+      ],
+      "distractor_tiles": [
+        "me",
+        "est"
+      ],
+      "notes": "In everyday French, «on» often replaces the passive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "On a me volé",
+        "On me a volé",
+        "On m'est volé"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

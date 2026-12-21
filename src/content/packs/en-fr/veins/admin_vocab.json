@@ -1,0 +1,275 @@
+{
+  "id": "admin_vocab",
+  "name": "Administrative French",
+  "pattern": "the words of everyday procedures: préfecture, mairie, impôts, CAF…",
+  "pattern_note": "Naturalisation and daily life involve many procedures. Learn each document with its exact name: the wrong word means the wrong document.",
+  "cefr": "B1",
+  "unlock_cost": 250,
+  "prereq": [
+    "cities_countries"
+  ],
+  "items": [
+    {
+      "id": "admin_vocab_titre_sejour",
+      "chunk": "titre de séjour",
+      "word": "titre de séjour",
+      "translation": "residence permit",
+      "example": "Il doit renouveler son titre de séjour.",
+      "example_translation": "He has to renew his residence permit.",
+      "cloze": "Il doit renouveler son ___.",
+      "tiles": [
+        "Il",
+        "doit",
+        "renouveler",
+        "son",
+        "titre",
+        "de",
+        "séjour"
+      ],
+      "distractor_tiles": [
+        "permis",
+        "carte"
+      ],
+      "notes": "Issued by the préfecture.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "permis de conduire",
+        "carte Vitale",
+        "avis d'imposition"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_piece_justificative",
+      "chunk": "une pièce justificative",
+      "word": "une pièce justificative",
+      "translation": "a supporting document",
+      "example": "Ajoutez une pièce justificative à votre dossier.",
+      "example_translation": "Add a supporting document to your file.",
+      "cloze": "Ajoutez ___ à votre dossier.",
+      "tiles": [
+        "Ajoutez",
+        "une",
+        "pièce",
+        "justificative",
+        "à",
+        "votre",
+        "dossier"
+      ],
+      "distractor_tiles": [
+        "théâtre",
+        "quittance"
+      ],
+      "notes": "Any document that proves what you declare.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "une pièce de théâtre",
+        "une quittance",
+        "un formulaire"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_justificatif_domicile",
+      "chunk": "un justificatif de domicile",
+      "word": "un justificatif de domicile",
+      "translation": "proof of address",
+      "example": "La mairie demande un justificatif de domicile.",
+      "example_translation": "The town hall asks for proof of address.",
+      "cloze": "La mairie demande ___.",
+      "tiles": [
+        "La",
+        "mairie",
+        "demande",
+        "un",
+        "justificatif",
+        "de",
+        "domicile"
+      ],
+      "distractor_tiles": [
+        "acte",
+        "relevé"
+      ],
+      "notes": "For example a recent electricity bill or rent receipt.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "un acte de naissance",
+        "un relevé de notes",
+        "un bulletin de salaire"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_avis_imposition",
+      "chunk": "avis d'imposition",
+      "word": "avis d'imposition",
+      "translation": "tax notice",
+      "example": "Joignez votre dernier avis d'imposition.",
+      "example_translation": "Attach your latest tax notice.",
+      "cloze": "Joignez votre dernier ___.",
+      "tiles": [
+        "Joignez",
+        "votre",
+        "dernier",
+        "avis",
+        "d'imposition"
+      ],
+      "distractor_tiles": [
+        "titre",
+        "arrêt"
+      ],
+      "notes": "Sent every year by the tax office, even if you pay no tax.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "titre de séjour",
+        "arrêt maladie",
+        "contrat de travail"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_prendre_rdv",
+      "chunk": "prendre rendez-vous",
+      "word": "prendre rendez-vous",
+      "translation": "to make an appointment",
+      "example": "Il faut prendre rendez-vous en ligne.",
+      "example_translation": "You have to make an appointment online.",
+      "cloze": "Il faut ___ en ligne.",
+      "tiles": [
+        "Il",
+        "faut",
+        "prendre",
+        "rendez-vous",
+        "en",
+        "ligne"
+      ],
+      "distractor_tiles": [
+        "congé",
+        "visite"
+      ],
+      "notes": "Many offices only receive the public by appointment.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "prendre congé",
+        "rendre visite",
+        "faire la queue"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_remplir_formulaire",
+      "chunk": "remplir un formulaire",
+      "word": "remplir un formulaire",
+      "translation": "to fill in a form",
+      "example": "Vous devez remplir un formulaire.",
+      "example_translation": "You must fill in a form.",
+      "cloze": "Vous devez ___.",
+      "tiles": [
+        "Vous",
+        "devez",
+        "remplir",
+        "un",
+        "formulaire"
+      ],
+      "distractor_tiles": [
+        "verre",
+        "bail"
+      ],
+      "notes": "Remplir = fill in (a form), fill (a glass): context decides.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "remplir un verre",
+        "signer un bail",
+        "envoyer un colis"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_acte_naissance",
+      "chunk": "acte de naissance",
+      "word": "acte de naissance",
+      "translation": "birth certificate",
+      "example": "La préfecture demande une copie de votre acte de naissance.",
+      "example_translation": "The prefecture asks for a copy of your birth certificate.",
+      "cloze": "La préfecture demande une copie de votre ___.",
+      "tiles": [
+        "La",
+        "préfecture",
+        "demande",
+        "une",
+        "copie",
+        "de",
+        "votre",
+        "acte",
+        "de",
+        "naissance"
+      ],
+      "distractor_tiles": [
+        "livret",
+        "certificat"
+      ],
+      "notes": "Issued by the civil registry of the place of birth.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "livret de famille",
+        "certificat médical",
+        "acte de mariage"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "admin_vocab_bulletins_salaire",
+      "chunk": "bulletins de salaire",
+      "word": "bulletins de salaire",
+      "translation": "payslips",
+      "example": "Envoyez vos trois derniers bulletins de salaire.",
+      "example_translation": "Send your last three payslips.",
+      "cloze": "Envoyez vos trois derniers ___.",
+      "tiles": [
+        "Envoyez",
+        "vos",
+        "trois",
+        "derniers",
+        "bulletins",
+        "de",
+        "salaire"
+      ],
+      "distractor_tiles": [
+        "relevés",
+        "contrats"
+      ],
+      "notes": "Also called fiches de paie.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "relevés de compte",
+        "avis d'imposition",
+        "contrats de travail"
+      ],
+      "strict": true,
+      "allowSpot": false
+    }
+  ]
+}

@@ -30,6 +30,6 @@ describe('épreuve de compréhension orale (format TCF)', () => {
     expect(items).toHaveLength(25)
     const lv = items.map((i) => ['A2', 'B1', 'B2'].indexOf(i.text.level))
     expect([...lv].sort((a, b) => a - b)).toEqual(lv)
-    expect(new Set(items.map((i) => i.text.id)).size).toBe(listeningDocs.length)
+    expect(new Set(items.map((i) => i.text.level))).toEqual(new Set(['A2', 'B1', 'B2']))
   })
 })

@@ -1,0 +1,266 @@
+{
+  "id": "future",
+  "name": "Irregular future",
+  "pattern": "j'irai · je serai · j'aurai · je ferai · je pourrai · je viendrai · je verrai · je devrai",
+  "pattern_note": "Future = stem + -ai, -as, -a, -ons, -ez, -ont. The most common verbs have an irregular stem.",
+  "cefr": "A2",
+  "unlock_cost": 200,
+  "prereq": [
+    "irregular_present"
+  ],
+  "items": [
+    {
+      "id": "future_irai",
+      "chunk": "j'irai",
+      "word": "j'irai",
+      "translation": "I will go",
+      "example": "Demain, j'irai à la préfecture.",
+      "example_translation": "Tomorrow, I will go to the prefecture.",
+      "cloze": "Demain, ___ à la préfecture.",
+      "tiles": [
+        "Demain",
+        "j'irai",
+        "à",
+        "la",
+        "préfecture"
+      ],
+      "distractor_tiles": [
+        "allerai",
+        "vais"
+      ],
+      "notes": "Aller → ir- : j'irai, tu iras, il ira…",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "j'allerai",
+        "je irai",
+        "j'aillerai"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_serons",
+      "chunk": "nous serons",
+      "word": "serons",
+      "translation": "we will be",
+      "example": "L'année prochaine, nous serons en France.",
+      "example_translation": "Next year, we will be in France.",
+      "cloze": "L'année prochaine, nous ___ en France.",
+      "tiles": [
+        "L'année",
+        "prochaine",
+        "nous",
+        "serons",
+        "en",
+        "France"
+      ],
+      "distractor_tiles": [
+        "étrons",
+        "sommes"
+      ],
+      "notes": "Être → ser- : je serai, nous serons.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "étrons",
+        "sera",
+        "seront"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_auras",
+      "chunk": "tu auras",
+      "word": "auras",
+      "translation": "you will have",
+      "example": "Dans un mois, tu auras ta réponse.",
+      "example_translation": "In a month, you will have your answer.",
+      "cloze": "Dans un mois, tu ___ ta réponse.",
+      "tiles": [
+        "Dans",
+        "un",
+        "mois",
+        "tu",
+        "auras",
+        "ta",
+        "réponse"
+      ],
+      "distractor_tiles": [
+        "avras",
+        "as"
+      ],
+      "notes": "Avoir → aur- : j'aurai, tu auras.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "avras",
+        "aura",
+        "avrais"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_feront",
+      "chunk": "ils feront",
+      "word": "feront",
+      "translation": "they will do",
+      "example": "Ce week-end, ils feront les courses.",
+      "example_translation": "This weekend, they will do the shopping.",
+      "cloze": "Ce week-end, ils ___ les courses.",
+      "tiles": [
+        "Ce",
+        "week-end",
+        "ils",
+        "feront",
+        "les",
+        "courses"
+      ],
+      "distractor_tiles": [
+        "fairont",
+        "font"
+      ],
+      "notes": "Faire → fer- : je ferai, ils feront.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "faieront",
+        "ferons",
+        "fairont"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_pourrez",
+      "chunk": "vous pourrez",
+      "word": "pourrez",
+      "translation": "you will be able to",
+      "example": "Est-ce que vous pourrez venir lundi ?",
+      "example_translation": "Will you be able to come on Monday?",
+      "cloze": "Est-ce que vous ___ venir lundi ?",
+      "tiles": [
+        "Est-ce",
+        "que",
+        "vous",
+        "pourrez",
+        "venir",
+        "lundi"
+      ],
+      "distractor_tiles": [
+        "pouvrez",
+        "pouvez"
+      ],
+      "notes": "Pouvoir → pourr- (two r).",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pouvrez",
+        "pourez",
+        "pouverez"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_viendra",
+      "chunk": "viendra",
+      "word": "viendra",
+      "translation": "will come",
+      "example": "Elle viendra avec son mari.",
+      "example_translation": "She will come with her husband.",
+      "cloze": "Elle ___ avec son mari.",
+      "tiles": [
+        "Elle",
+        "viendra",
+        "avec",
+        "son",
+        "mari"
+      ],
+      "distractor_tiles": [
+        "venira",
+        "vient"
+      ],
+      "notes": "Venir → viendr- : je viendrai, elle viendra.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "venira",
+        "viendrai",
+        "vienra"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_verrons",
+      "chunk": "nous verrons",
+      "word": "verrons",
+      "translation": "we will see",
+      "example": "Nous verrons le résultat demain.",
+      "example_translation": "We will see the result tomorrow.",
+      "cloze": "Nous ___ le résultat demain.",
+      "tiles": [
+        "Nous",
+        "verrons",
+        "le",
+        "résultat",
+        "demain"
+      ],
+      "distractor_tiles": [
+        "voirons",
+        "voyons"
+      ],
+      "notes": "Voir → verr- (two r).",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "voirons",
+        "verons",
+        "voyerons"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "future_devrez",
+      "chunk": "vous devrez",
+      "word": "devrez",
+      "translation": "you will have to",
+      "example": "Vous devrez présenter votre passeport.",
+      "example_translation": "You will have to show your passport.",
+      "cloze": "Vous ___ présenter votre passeport.",
+      "tiles": [
+        "Vous",
+        "devrez",
+        "présenter",
+        "votre",
+        "passeport"
+      ],
+      "distractor_tiles": [
+        "devez",
+        "deverez"
+      ],
+      "notes": "Devoir → devr- : je devrai, vous devrez.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "deverez",
+        "devrai",
+        "doivrez"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

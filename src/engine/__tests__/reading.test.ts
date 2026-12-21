@@ -28,6 +28,15 @@ describe('compréhension écrite', () => {
     }
   })
 
+  it('deux épreuves ne reprennent pas les mêmes textes (tirage au hasard, niveaux équilibrés)', () => {
+    let seed = 1
+    const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const a = new Set(buildReadingTest(readingTexts, 25, rng).map((i) => i.text.id))
+    const b = new Set(buildReadingTest(readingTexts, 25, rng).map((i) => i.text.id))
+    expect([...a].filter((id) => !b.has(id)).length).toBeGreaterThan(0)
+    for (const lvl of ['A2', 'B1', 'B2']) expect(buildReadingTest(readingTexts, 25, rng).some((i) => i.text.level === lvl), lvl).toBe(true)
+  })
+
   it('score par niveau et par compétence', () => {
     const items = buildReadingTest(readingTexts, 20)
     const s = scoreReading(items, items.map((i) => i.question.answer))

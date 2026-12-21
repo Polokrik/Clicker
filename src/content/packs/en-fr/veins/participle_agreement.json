@@ -1,0 +1,270 @@
+{
+  "id": "participle_agreement",
+  "name": "Past participle agreement with avoir",
+  "pattern": "avoir + participle: agreement with the direct object only when it comes BEFORE the verb",
+  "pattern_note": "With avoir, the participle does not agree with the subject. It agrees with the direct object if that object is placed before the verb (que, la, les…).",
+  "cefr": "B2",
+  "unlock_cost": 650,
+  "prereq": [
+    "b2_relatives"
+  ],
+  "items": [
+    {
+      "id": "participle_agreement_ecrite",
+      "chunk": "j'ai écrite",
+      "word": "écrite",
+      "translation": "written (agreeing)",
+      "example": "Voici la lettre que j'ai écrite.",
+      "example_translation": "Here is the letter I wrote.",
+      "cloze": "Voici la lettre que j'ai ___.",
+      "tiles": [
+        "Voici",
+        "la",
+        "lettre",
+        "que",
+        "j'ai",
+        "écrite"
+      ],
+      "distractor_tiles": [
+        "écrit",
+        "écrits"
+      ],
+      "notes": "«que» (= la lettre) comes before the verb → écrite.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "écrit",
+        "écrits",
+        "écrites"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_ecrit",
+      "chunk": "ai écrit une lettre",
+      "word": "écrit",
+      "translation": "written (no agreement)",
+      "example": "J'ai écrit une lettre.",
+      "example_translation": "I wrote a letter.",
+      "cloze": "J'ai ___ une lettre.",
+      "tiles": [
+        "J'ai",
+        "écrit",
+        "une",
+        "lettre"
+      ],
+      "distractor_tiles": [
+        "écrite",
+        "écrites"
+      ],
+      "notes": "The object comes after the verb → no agreement.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "écrite",
+        "écrits",
+        "écrites"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_prises",
+      "chunk": "je les ai prises",
+      "word": "prises",
+      "translation": "taken (agreeing)",
+      "example": "Ces photos, je les ai prises à Nice.",
+      "example_translation": "These photos, I took them in Nice.",
+      "cloze": "Ces photos, je les ai ___ à Nice.",
+      "tiles": [
+        "Ces",
+        "photos",
+        "je",
+        "les",
+        "ai",
+        "prises",
+        "à",
+        "Nice"
+      ],
+      "distractor_tiles": [
+        "pris",
+        "prise"
+      ],
+      "notes": "«les» (= ces photos, f. pl.) comes before → prises.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pris",
+        "prise",
+        "prit"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_visitees",
+      "chunk": "avez-vous visitées",
+      "word": "visitées",
+      "translation": "visited (agreeing)",
+      "example": "Quelles villes avez-vous visitées ?",
+      "example_translation": "Which towns did you visit?",
+      "cloze": "Quelles villes avez-vous ___ ?",
+      "tiles": [
+        "Quelles",
+        "villes",
+        "avez-vous",
+        "visitées"
+      ],
+      "distractor_tiles": [
+        "visité",
+        "visités"
+      ],
+      "notes": "«Quelles villes» comes before the verb → visitées.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "visité",
+        "visités",
+        "visitée"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_offertes",
+      "chunk": "qu'il m'a offertes",
+      "word": "offertes",
+      "translation": "given (agreeing)",
+      "example": "Les fleurs qu'il m'a offertes sont belles.",
+      "example_translation": "The flowers he gave me are beautiful.",
+      "cloze": "Les fleurs qu'il m'a ___ sont belles.",
+      "tiles": [
+        "Les",
+        "fleurs",
+        "qu'il",
+        "m'a",
+        "offertes",
+        "sont",
+        "belles"
+      ],
+      "distractor_tiles": [
+        "offert",
+        "offerts"
+      ],
+      "notes": "«qu'» (= les fleurs, f. pl.) comes before → offertes.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "offert",
+        "offerts",
+        "offerte"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_achete",
+      "chunk": "a acheté des chaussures",
+      "word": "acheté",
+      "translation": "bought (no agreement)",
+      "example": "Elle a acheté des chaussures.",
+      "example_translation": "She bought some shoes.",
+      "cloze": "Elle a ___ des chaussures.",
+      "tiles": [
+        "Elle",
+        "a",
+        "acheté",
+        "des",
+        "chaussures"
+      ],
+      "distractor_tiles": [
+        "achetée",
+        "achetées"
+      ],
+      "notes": "With avoir, no agreement with the subject «elle».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "achetée",
+        "achetées",
+        "achetés"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_louee",
+      "chunk": "que nous avons louée",
+      "word": "louée",
+      "translation": "rented (agreeing)",
+      "example": "La voiture que nous avons louée est rouge.",
+      "example_translation": "The car we rented is red.",
+      "cloze": "La voiture que nous avons ___ est rouge.",
+      "tiles": [
+        "La",
+        "voiture",
+        "que",
+        "nous",
+        "avons",
+        "louée",
+        "est",
+        "rouge"
+      ],
+      "distractor_tiles": [
+        "loué",
+        "louées"
+      ],
+      "notes": "«que» (= la voiture) comes before → louée.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "loué",
+        "louées",
+        "louer"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "participle_agreement_signes",
+      "chunk": "je les ai signés",
+      "word": "signés",
+      "translation": "signed (agreeing)",
+      "example": "Ces documents, je les ai signés hier.",
+      "example_translation": "These documents, I signed them yesterday.",
+      "cloze": "Ces documents, je les ai ___ hier.",
+      "tiles": [
+        "Ces",
+        "documents",
+        "je",
+        "les",
+        "ai",
+        "signés",
+        "hier"
+      ],
+      "distractor_tiles": [
+        "signé",
+        "signées"
+      ],
+      "notes": "«les» (= ces documents, m. pl.) comes before → signés.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "signé",
+        "signées",
+        "signer"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

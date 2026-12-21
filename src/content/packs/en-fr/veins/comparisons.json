@@ -1,0 +1,271 @@
+{
+  "id": "comparisons",
+  "name": "Comparisons",
+  "pattern": "plus / moins / aussi … que · autant de … que · meilleur (adjective) / mieux (adverb) · le plus …",
+  "pattern_note": "Bon → meilleur, bien → mieux: never «plus bon» or «plus bien». The second term of a comparison is introduced by «que».",
+  "cefr": "B1",
+  "unlock_cost": 300,
+  "prereq": [
+    "adjectives"
+  ],
+  "items": [
+    {
+      "id": "comparisons_meilleur",
+      "chunk": "est meilleur que",
+      "word": "meilleur",
+      "translation": "better (adjective)",
+      "example": "Ce café est meilleur que l'autre.",
+      "example_translation": "This coffee is better than the other one.",
+      "cloze": "Ce café est ___ que l'autre.",
+      "tiles": [
+        "Ce",
+        "café",
+        "est",
+        "meilleur",
+        "que",
+        "l'autre"
+      ],
+      "distractor_tiles": [
+        "mieux",
+        "bon"
+      ],
+      "notes": "Bon → meilleur (describes a noun).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "plus bon",
+        "mieux",
+        "plus meilleur"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_mieux",
+      "chunk": "parle mieux",
+      "word": "mieux",
+      "translation": "better (adverb)",
+      "example": "Elle parle mieux français que moi.",
+      "example_translation": "She speaks French better than I do.",
+      "cloze": "Elle parle ___ français que moi.",
+      "tiles": [
+        "Elle",
+        "parle",
+        "mieux",
+        "français",
+        "que",
+        "moi"
+      ],
+      "distractor_tiles": [
+        "meilleur",
+        "bien"
+      ],
+      "notes": "Bien → mieux (describes a verb).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "meilleur",
+        "plus bien",
+        "plus bon"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_plus_que",
+      "chunk": "plus grand que",
+      "word": "plus grand que",
+      "translation": "bigger than",
+      "example": "Paris est plus grand que Lyon.",
+      "example_translation": "Paris is bigger than Lyon.",
+      "cloze": "Paris est ___ Lyon.",
+      "tiles": [
+        "Paris",
+        "est",
+        "plus",
+        "grand",
+        "que",
+        "Lyon"
+      ],
+      "distractor_tiles": [
+        "de",
+        "comme"
+      ],
+      "notes": "Plus + adjective + QUE (not «de», not «comme»).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "plus grand de",
+        "plus grand comme",
+        "grand que"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_aussi",
+      "chunk": "aussi grand que",
+      "word": "aussi",
+      "translation": "as (tall) as",
+      "example": "Il est aussi grand que son frère.",
+      "example_translation": "He is as tall as his brother.",
+      "cloze": "Il est ___ grand que son frère.",
+      "tiles": [
+        "Il",
+        "est",
+        "aussi",
+        "grand",
+        "que",
+        "son",
+        "frère"
+      ],
+      "distractor_tiles": [
+        "autant",
+        "comme"
+      ],
+      "notes": "Equality with an adjective: aussi … que.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "autant",
+        "si",
+        "comme"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_autant_de",
+      "chunk": "autant de travail",
+      "word": "autant de",
+      "translation": "as much (+ noun)",
+      "example": "J'ai autant de travail que toi.",
+      "example_translation": "I have as much work as you.",
+      "cloze": "J'ai ___ travail que toi.",
+      "tiles": [
+        "J'ai",
+        "autant",
+        "de",
+        "travail",
+        "que",
+        "toi"
+      ],
+      "distractor_tiles": [
+        "aussi"
+      ],
+      "notes": "Equality with a noun: autant de … que.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "aussi de",
+        "autant que",
+        "plus que de"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_la_plus_belle",
+      "chunk": "la plus belle ville",
+      "word": "la plus belle",
+      "translation": "the most beautiful",
+      "example": "C'est la plus belle ville de la région.",
+      "example_translation": "It's the most beautiful town in the region.",
+      "cloze": "C'est ___ ville de la région.",
+      "tiles": [
+        "C'est",
+        "la",
+        "plus",
+        "belle",
+        "ville",
+        "de",
+        "la",
+        "région"
+      ],
+      "distractor_tiles": [
+        "beau",
+        "bonne"
+      ],
+      "notes": "Superlative: le / la / les plus + adjective, everything agrees.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "la plus beau",
+        "le plus belle",
+        "la plus bonne"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_le_meilleur",
+      "chunk": "le meilleur restaurant",
+      "word": "le meilleur",
+      "translation": "the best",
+      "example": "C'est le meilleur restaurant du quartier.",
+      "example_translation": "It's the best restaurant in the area.",
+      "cloze": "C'est ___ restaurant du quartier.",
+      "tiles": [
+        "C'est",
+        "le",
+        "meilleur",
+        "restaurant",
+        "du",
+        "quartier"
+      ],
+      "distractor_tiles": [
+        "mieux",
+        "bon"
+      ],
+      "notes": "Superlative of bon: le meilleur, la meilleure.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "le plus bon",
+        "le mieux",
+        "le plus meilleur"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "comparisons_moins_que",
+      "chunk": "moins que",
+      "word": "moins que",
+      "translation": "less than",
+      "example": "Il travaille moins que l'an dernier.",
+      "example_translation": "He works less than last year.",
+      "cloze": "Il travaille ___ l'an dernier.",
+      "tiles": [
+        "Il",
+        "travaille",
+        "moins",
+        "que",
+        "l'an",
+        "dernier"
+      ],
+      "distractor_tiles": [
+        "de",
+        "comme"
+      ],
+      "notes": "After a verb: moins que (moins de is followed by a noun or a number).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "moins de",
+        "moins comme",
+        "moins qu'à"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

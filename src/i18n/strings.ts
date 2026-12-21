@@ -376,7 +376,7 @@ const FR = {
     workshop: 'Ici tu dépenses tes étincelles, règles tes nouveaux mots par jour, sauvegardes ta partie et revois le tutoriel.',
   },
   placement: {
-    cta: 'Faire le test de niveau (5 min)',
+    cta: 'Faire le test de niveau (7 min)',
     retake: 'Refaire le test de niveau',
     title: 'Test de niveau',
     introTitle: 'Quelles sont tes erreurs types ?',
@@ -767,7 +767,7 @@ const EN: typeof FR = {
     workshop: 'Spend your sparks here, set new items per day, back up your save and replay the tutorial.',
   },
   placement: {
-    cta: 'Take the level check (5 min)',
+    cta: 'Take the level check (7 min)',
     retake: 'Retake the level check',
     title: 'Level check',
     introTitle: 'What are your typical mistakes?',

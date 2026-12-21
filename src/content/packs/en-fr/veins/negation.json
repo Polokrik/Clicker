@@ -1,0 +1,261 @@
+{
+  "id": "negation",
+  "name": "Negation",
+  "pattern": "ne + verb + pas / jamais / plus / rien / personne / aucun · ne … que = only",
+  "pattern_note": "French negation has two parts around the verb. Personne and rien can also be subjects: «personne ne vient».",
+  "cefr": "A2",
+  "unlock_cost": 150,
+  "prereq": [
+    "gender_traps"
+  ],
+  "items": [
+    {
+      "id": "negation_jamais",
+      "chunk": "ne mange jamais",
+      "word": "jamais",
+      "translation": "never",
+      "example": "Je ne mange jamais de viande.",
+      "example_translation": "I never eat meat.",
+      "cloze": "Je ne mange ___ de viande.",
+      "tiles": [
+        "Je",
+        "ne",
+        "mange",
+        "jamais",
+        "de",
+        "viande"
+      ],
+      "distractor_tiles": [
+        "toujours",
+        "pas"
+      ],
+      "notes": "Ne … jamais replaces ne … pas: never «ne … pas jamais».",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pas jamais",
+        "jamais pas",
+        "rien"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_plus",
+      "chunk": "ne fume plus",
+      "word": "plus",
+      "translation": "no longer",
+      "example": "Il ne fume plus depuis un an.",
+      "example_translation": "He hasn't smoked for a year.",
+      "cloze": "Il ne fume ___ depuis un an.",
+      "tiles": [
+        "Il",
+        "ne",
+        "fume",
+        "plus",
+        "depuis",
+        "un",
+        "an"
+      ],
+      "distractor_tiles": [
+        "encore",
+        "pas"
+      ],
+      "notes": "Ne … plus = no longer, not any more.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pas plus",
+        "jamais",
+        "encore"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_rien",
+      "chunk": "n'ai rien compris",
+      "word": "rien",
+      "translation": "nothing",
+      "example": "Je n'ai rien compris.",
+      "example_translation": "I didn't understand anything.",
+      "cloze": "Je n'ai ___ compris.",
+      "tiles": [
+        "Je",
+        "n'ai",
+        "rien",
+        "compris"
+      ],
+      "distractor_tiles": [
+        "pas",
+        "tout"
+      ],
+      "notes": "In compound tenses, rien goes before the participle: je n'ai rien compris.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pas rien",
+        "personne",
+        "aucun"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_personne",
+      "chunk": "ne connais personne",
+      "word": "personne",
+      "translation": "nobody",
+      "example": "Je ne connais personne ici.",
+      "example_translation": "I don't know anybody here.",
+      "cloze": "Je ne connais ___ ici.",
+      "tiles": [
+        "Je",
+        "ne",
+        "connais",
+        "personne",
+        "ici"
+      ],
+      "distractor_tiles": [
+        "pas",
+        "aucun"
+      ],
+      "notes": "Ne … personne = nobody, not anybody.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pas personne",
+        "quelqu'un",
+        "aucun"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_personne_ne",
+      "chunk": "personne ne viendra",
+      "word": "personne ne",
+      "translation": "nobody (subject)",
+      "example": "Ce soir, personne ne viendra.",
+      "example_translation": "Tonight, nobody will come.",
+      "cloze": "Ce soir, ___ viendra.",
+      "tiles": [
+        "Ce",
+        "soir",
+        "personne",
+        "ne",
+        "viendra"
+      ],
+      "distractor_tiles": [
+        "pas",
+        "aucun"
+      ],
+      "notes": "As a subject: personne ne + verb, without «pas».",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "personne ne pas",
+        "pas personne",
+        "aucun ne"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_ne_que",
+      "chunk": "n'ai que dix euros",
+      "word": "que",
+      "translation": "only",
+      "example": "Je n'ai que dix euros.",
+      "example_translation": "I only have ten euros.",
+      "cloze": "Je n'ai ___ dix euros.",
+      "tiles": [
+        "Je",
+        "n'ai",
+        "que",
+        "dix",
+        "euros"
+      ],
+      "distractor_tiles": [
+        "seulement",
+        "pas"
+      ],
+      "notes": "Ne … que means «only»: it is a restriction, not a negation.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "pas",
+        "seulement que",
+        "juste"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "negation_pas_encore",
+      "chunk": "n'est pas encore arrivée",
+      "word": "pas encore",
+      "translation": "not yet",
+      "example": "Elle n'est pas encore arrivée.",
+      "example_translation": "She hasn't arrived yet.",
+      "cloze": "Elle n'est ___ arrivée.",
+      "tiles": [
+        "Elle",
+        "n'est",
+        "pas",
+        "encore",
+        "arrivée"
+      ],
+      "distractor_tiles": [
+        "jamais"
+      ],
+      "notes": "Ne … pas encore = not yet.",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "encore pas",
+        "plus encore",
+        "jamais encore"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "negation_aucune",
+      "chunk": "n'ai aucune idée",
+      "word": "aucune",
+      "translation": "no (not any)",
+      "example": "Je n'ai aucune idée.",
+      "example_translation": "I have no idea.",
+      "cloze": "Je n'ai ___ idée.",
+      "tiles": [
+        "Je",
+        "n'ai",
+        "aucune",
+        "idée"
+      ],
+      "distractor_tiles": [
+        "aucun",
+        "pas"
+      ],
+      "notes": "Aucun agrees with the noun: aucune idée (f.), aucun problème (m.).",
+      "tags": [
+        "A2"
+      ],
+      "wrong": [
+        "aucun",
+        "pas aucune",
+        "pas d'aucune"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

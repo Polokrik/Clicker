@@ -1,0 +1,270 @@
+{
+  "id": "object_pronouns",
+  "name": "Object pronouns: le, la, lui, leur",
+  "pattern": "direct object → le / la / les · indirect object (à quelqu'un) → lui / leur · before the verb",
+  "pattern_note": "Voir quelqu'un → le, la, les. Parler À quelqu'un → lui, leur. The pronoun goes before the conjugated verb (or before the infinitive).",
+  "cefr": "B1",
+  "unlock_cost": 300,
+  "prereq": [
+    "irregular_present"
+  ],
+  "items": [
+    {
+      "id": "object_pronouns_la",
+      "chunk": "je la vois",
+      "word": "la",
+      "translation": "her (direct object)",
+      "example": "Ta sœur ? Je la vois demain.",
+      "example_translation": "Your sister? I'm seeing her tomorrow.",
+      "cloze": "Ta sœur ? Je ___ vois demain.",
+      "tiles": [
+        "Ta",
+        "sœur",
+        "Je",
+        "la",
+        "vois",
+        "demain"
+      ],
+      "distractor_tiles": [
+        "lui",
+        "leur"
+      ],
+      "notes": "Voir quelqu'un (direct) → la for a woman.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "lui",
+        "le",
+        "leur"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_lui_tel",
+      "chunk": "je lui téléphone",
+      "word": "lui",
+      "translation": "him / her (indirect)",
+      "example": "Ton père ? Je lui téléphone ce soir.",
+      "example_translation": "Your father? I'm calling him tonight.",
+      "cloze": "Ton père ? Je ___ téléphone ce soir.",
+      "tiles": [
+        "Ton",
+        "père",
+        "Je",
+        "lui",
+        "téléphone",
+        "ce",
+        "soir"
+      ],
+      "distractor_tiles": [
+        "le",
+        "leur"
+      ],
+      "notes": "Téléphoner À quelqu'un → lui (him or her).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "le",
+        "la",
+        "leur"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_leur",
+      "chunk": "je leur écris",
+      "word": "leur",
+      "translation": "them (indirect)",
+      "example": "Tes parents ? Je leur écris souvent.",
+      "example_translation": "Your parents? I often write to them.",
+      "cloze": "Tes parents ? Je ___ écris souvent.",
+      "tiles": [
+        "Tes",
+        "parents",
+        "Je",
+        "leur",
+        "écris",
+        "souvent"
+      ],
+      "distractor_tiles": [
+        "les",
+        "leurs"
+      ],
+      "notes": "Écrire À quelqu'un → leur (invariable, no -s).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "les",
+        "leurs",
+        "lui"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_le",
+      "chunk": "je le lis",
+      "word": "le",
+      "translation": "it (direct, m.)",
+      "example": "Ce livre ? Je le lis en ce moment.",
+      "example_translation": "This book? I'm reading it at the moment.",
+      "cloze": "Ce livre ? Je ___ lis en ce moment.",
+      "tiles": [
+        "Ce",
+        "livre",
+        "Je",
+        "le",
+        "lis",
+        "en",
+        "ce",
+        "moment"
+      ],
+      "distractor_tiles": [
+        "lui",
+        "la"
+      ],
+      "notes": "Lire quelque chose (direct) → le for a masculine noun.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "lui",
+        "la",
+        "les"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_les",
+      "chunk": "je les ai envoyés",
+      "word": "les",
+      "translation": "them (direct)",
+      "example": "Les documents ? Je les ai envoyés hier.",
+      "example_translation": "The documents? I sent them yesterday.",
+      "cloze": "Les documents ? Je ___ ai envoyés hier.",
+      "tiles": [
+        "Les",
+        "documents",
+        "Je",
+        "les",
+        "ai",
+        "envoyés",
+        "hier"
+      ],
+      "distractor_tiles": [
+        "leur",
+        "lui"
+      ],
+      "notes": "Direct object plural → les (and the participle agrees: envoyés).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "leur",
+        "lui",
+        "le"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_lui_demander",
+      "chunk": "vais lui demander",
+      "word": "lui",
+      "translation": "ask him / her",
+      "example": "Le directeur ? Je vais lui demander.",
+      "example_translation": "The director? I'm going to ask him.",
+      "cloze": "Le directeur ? Je vais ___ demander.",
+      "tiles": [
+        "Le",
+        "directeur",
+        "Je",
+        "vais",
+        "lui",
+        "demander"
+      ],
+      "distractor_tiles": [
+        "le",
+        "leur"
+      ],
+      "notes": "Demander À quelqu'un → lui, placed before the infinitive.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "le",
+        "la",
+        "leur"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "object_pronouns_le_lui",
+      "chunk": "je le lui donne",
+      "word": "le lui",
+      "translation": "I give it to him / her",
+      "example": "Ce dossier, je le lui donne demain.",
+      "example_translation": "This file, I'm giving it to him tomorrow.",
+      "cloze": "Ce dossier, je ___ donne demain.",
+      "tiles": [
+        "Ce",
+        "dossier",
+        "je",
+        "le",
+        "lui",
+        "donne",
+        "demain"
+      ],
+      "distractor_tiles": [
+        "la"
+      ],
+      "notes": "Order: le / la / les before lui / leur.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "lui le",
+        "la lui",
+        "le à lui"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "object_pronouns_montre_le_moi",
+      "chunk": "Montre-le-moi",
+      "word": "Montre-le-moi",
+      "translation": "show it to me",
+      "example": "Ton passeport ? Montre-le-moi !",
+      "example_translation": "Your passport? Show it to me!",
+      "cloze": "Ton passeport ? ___ !",
+      "tiles": [
+        "Ton",
+        "passeport",
+        "Montre-le-moi"
+      ],
+      "distractor_tiles": [
+        "moi",
+        "lui"
+      ],
+      "notes": "Affirmative imperative: verb-le-moi, with hyphens.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "Montre-moi-le",
+        "Le montre-moi",
+        "Montre-lui-le"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

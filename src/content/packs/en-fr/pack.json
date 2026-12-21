@@ -12,7 +12,9 @@
       "veins": [
         "gender_traps",
         "irregular_present",
-        "cities_countries"
+        "cities_countries",
+        "negation",
+        "future"
       ]
     },
     {
@@ -35,7 +37,11 @@
         "time_expressions",
         "verb_prepositions",
         "pronouns_y_en",
-        "reflexive"
+        "reflexive",
+        "object_pronouns",
+        "imparfait_pc",
+        "comparisons",
+        "admin_vocab"
       ]
     },
     {
@@ -48,7 +54,9 @@
         "b2_reported",
         "b2_relatives",
         "b2_formal",
-        "b2_subjunctive_adv"
+        "b2_subjunctive_adv",
+        "passive_gerund",
+        "participle_agreement"
       ]
     }
   ]

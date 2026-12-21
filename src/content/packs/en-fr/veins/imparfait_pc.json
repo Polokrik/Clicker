@@ -1,0 +1,281 @@
+{
+  "id": "imparfait_pc",
+  "name": "Imparfait or passé composé?",
+  "pattern": "imparfait: background, habit, description · passé composé: a completed event",
+  "pattern_note": "The imparfait sets the scene or describes a habit; the passé composé tells what happened. Time words help: chaque été (habit), soudain (event).",
+  "cefr": "B1",
+  "unlock_cost": 350,
+  "prereq": [
+    "perfect_tense"
+  ],
+  "items": [
+    {
+      "id": "imparfait_pc_partions",
+      "chunk": "nous partions",
+      "word": "partions",
+      "translation": "we used to go",
+      "example": "Chaque été, nous partions en Bretagne.",
+      "example_translation": "Every summer, we used to go to Brittany.",
+      "cloze": "Chaque été, nous ___ en Bretagne.",
+      "tiles": [
+        "Chaque",
+        "été",
+        "nous",
+        "partions",
+        "en",
+        "Bretagne"
+      ],
+      "distractor_tiles": [
+        "partons",
+        "partis"
+      ],
+      "notes": "Repeated habit in the past (chaque été) → imparfait.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "sommes partis",
+        "partons",
+        "partirons"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_a_sonne",
+      "chunk": "a sonné",
+      "word": "a sonné",
+      "translation": "rang (suddenly)",
+      "example": "Soudain, le téléphone a sonné.",
+      "example_translation": "Suddenly, the phone rang.",
+      "cloze": "Soudain, le téléphone ___.",
+      "tiles": [
+        "Soudain",
+        "le",
+        "téléphone",
+        "a",
+        "sonné"
+      ],
+      "distractor_tiles": [
+        "sonnait",
+        "sonne"
+      ],
+      "notes": "A sudden, completed event (soudain) → passé composé.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "sonnait",
+        "sonne",
+        "avait sonné"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_cuisinais",
+      "chunk": "je cuisinais",
+      "word": "cuisinais",
+      "translation": "I was cooking",
+      "example": "Pendant que je cuisinais, les enfants jouaient.",
+      "example_translation": "While I was cooking, the children were playing.",
+      "cloze": "Pendant que je ___, les enfants jouaient.",
+      "tiles": [
+        "Pendant",
+        "que",
+        "je",
+        "cuisinais",
+        "les",
+        "enfants",
+        "jouaient"
+      ],
+      "distractor_tiles": [
+        "cuisine",
+        "cuisiné"
+      ],
+      "notes": "Two actions in progress at the same time (pendant que) → imparfait.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "ai cuisiné",
+        "cuisine",
+        "cuisinerai"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_a_vecu",
+      "chunk": "a vécu trois ans",
+      "word": "a vécu",
+      "translation": "lived (for three years)",
+      "example": "Elle a vécu trois ans à Lyon.",
+      "example_translation": "She lived in Lyon for three years.",
+      "cloze": "Elle ___ trois ans à Lyon.",
+      "tiles": [
+        "Elle",
+        "a",
+        "vécu",
+        "trois",
+        "ans",
+        "à",
+        "Lyon"
+      ],
+      "distractor_tiles": [
+        "vivait",
+        "vit"
+      ],
+      "notes": "A limited, finished period (trois ans) → passé composé.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "vivait",
+        "vit",
+        "vivra"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_sommes_alles",
+      "chunk": "nous sommes allés",
+      "word": "sommes allés",
+      "translation": "we went",
+      "example": "Il faisait beau, alors nous sommes allés à la plage.",
+      "example_translation": "The weather was nice, so we went to the beach.",
+      "cloze": "Il faisait beau, alors nous ___ à la plage.",
+      "tiles": [
+        "Il",
+        "faisait",
+        "beau",
+        "alors",
+        "nous",
+        "sommes",
+        "allés",
+        "à",
+        "la",
+        "plage"
+      ],
+      "distractor_tiles": [
+        "allions",
+        "avons"
+      ],
+      "notes": "Description (il faisait beau) + event (nous sommes allés).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "allions",
+        "avons allé",
+        "allons"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_etais",
+      "chunk": "quand j'étais",
+      "word": "étais",
+      "translation": "when I was",
+      "example": "Quand j'étais petit, je jouais au football.",
+      "example_translation": "When I was little, I used to play football.",
+      "cloze": "Quand j'___ petit, je jouais au football.",
+      "tiles": [
+        "Quand",
+        "j'étais",
+        "petit",
+        "je",
+        "jouais",
+        "au",
+        "football"
+      ],
+      "distractor_tiles": [
+        "suis",
+        "ai"
+      ],
+      "notes": "Childhood and descriptions → imparfait.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "ai été",
+        "suis",
+        "serai"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_suis_tombe",
+      "chunk": "je suis tombé",
+      "word": "suis tombé",
+      "translation": "I fell",
+      "example": "Je marchais dans la rue quand je suis tombé.",
+      "example_translation": "I was walking down the street when I fell.",
+      "cloze": "Je marchais dans la rue quand je ___.",
+      "tiles": [
+        "Je",
+        "marchais",
+        "dans",
+        "la",
+        "rue",
+        "quand",
+        "je",
+        "suis",
+        "tombé"
+      ],
+      "distractor_tiles": [
+        "tombais",
+        "tombe"
+      ],
+      "notes": "An event (je suis tombé) interrupts an action in progress (je marchais).",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "tombais",
+        "tombe",
+        "tomberai"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "imparfait_pc_avait",
+      "chunk": "il y avait",
+      "word": "avait",
+      "translation": "there was / were",
+      "example": "Hier, il y avait beaucoup de monde au marché.",
+      "example_translation": "Yesterday, there were a lot of people at the market.",
+      "cloze": "Hier, il y ___ beaucoup de monde au marché.",
+      "tiles": [
+        "Hier",
+        "il",
+        "y",
+        "avait",
+        "beaucoup",
+        "de",
+        "monde",
+        "au",
+        "marché"
+      ],
+      "distractor_tiles": [
+        "a",
+        "aura"
+      ],
+      "notes": "Describing a scene (il y avait, il faisait) → imparfait.",
+      "tags": [
+        "B1"
+      ],
+      "wrong": [
+        "a eu",
+        "a",
+        "aura"
+      ],
+      "strict": true,
+      "allowSpot": false
+    }
+  ]
+}
