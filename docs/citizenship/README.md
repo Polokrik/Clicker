@@ -14,7 +14,10 @@ exigences en fin de document).
 | Examen blanc 40 questions / 45 min / 32 pour réussir, répartition exacte | Fait | `src/engine/civic.ts` |
 | Séance du jour (erreurs d'abord, puis notions faibles), répétition espacée | Fait | `src/engine/civic.ts` |
 | Catalogue des sources avec statut et date de vérification | Fait | `src/civic/data/sources.json` |
-| Français B2 (TCF IRN, TEF IRN, DELF B2) | **Non commencé** | — |
+| Français : test de niveau A2 → B2 (une question par règle) | Fait ; ouvre directement le niveau suivant | `src/ui/screens/PlacementScreen.tsx` |
+| Français : 6 règles B2 (connecteurs, hypothèse, discours rapporté, relatifs, écrit formel, subjonctif avancé), 48 cartes | Fait, **rédigé par l'application, à relire** | `src/content/packs/en-fr/veins/b2_*.json` |
+| Français : séance du jour (~12 min : révisions, règle du jour, exercices corrigés) | Fait | `src/engine/frenchSession.ts` |
+| Français B2 : compréhension écrite et orale, expression écrite et orale (formats TCF / TEF / DELF) | **Non commencé** | — |
 | Entretien d'assimilation | **Non commencé** | — |
 | Veille réglementaire automatisée | **Non commencé** | — |
 

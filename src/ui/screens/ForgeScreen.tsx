@@ -17,10 +17,12 @@ export function ForgeScreen({
   onOpenVeins,
   onOpenPlacement,
   onOpenQuick,
+  onOpenDaily,
 }: {
   onOpenVeins: () => void
   onOpenPlacement: () => void
   onOpenQuick: () => void
+  onOpenDaily: () => void
 }) {
   const { queue, exercise, servedAt, combo, player, answerForge, refreshQueue, startLesson } =
     useGame()
@@ -58,6 +60,12 @@ export function ForgeScreen({
   return (
     <div className="screen">
       {item && exercise && <ScreenTip id="forge" text={STR.tips.forge} />}
+      {!firstVein && !feedback && (
+        <button className="daily-bar" onClick={onOpenDaily}>
+          <strong>{STR.daily.button}</strong>
+          <span>{STR.daily.hint}</span>
+        </button>
+      )}
       <SparkBurst trigger={burst} />
       {item && itemState && (
         <div className="forge-status">
@@ -100,9 +108,9 @@ export function ForgeScreen({
               <button
                 className={appGoal === 'french' ? 'ghost-btn' : 'primary-btn'}
                 style={{ marginTop: 12 }}
-                onClick={() => startLesson(firstVein.id)}
+                onClick={appGoal === 'french' ? onOpenDaily : () => startLesson(firstVein.id)}
               >
-                {STR.forge.firstVein}
+                {appGoal === 'french' ? STR.daily.button : STR.forge.firstVein}
               </button>
             </>
           ) : (

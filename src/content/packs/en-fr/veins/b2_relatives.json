@@ -1,0 +1,282 @@
+{
+  "id": "b2_relatives",
+  "name": "Relative pronouns",
+  "pattern": "dont · où · lequel / auquel / duquel · ce dont",
+  "pattern_note": "Choose the relative pronoun from the preposition the verb needs: parler DE → dont, penser À → auquel, près DE → près duquel.",
+  "cefr": "B2",
+  "unlock_cost": 600,
+  "prereq": [
+    "verb_prepositions"
+  ],
+  "items": [
+    {
+      "id": "b2_relatives_dont",
+      "chunk": "dont je t'ai parlé",
+      "word": "dont",
+      "translation": "that … about (de)",
+      "example": "C'est le livre dont je t'ai parlé.",
+      "example_translation": "That's the book I told you about.",
+      "cloze": "C'est le livre ___ je t'ai parlé.",
+      "tiles": [
+        "C'est",
+        "le",
+        "livre",
+        "dont",
+        "je",
+        "t'ai",
+        "parlé"
+      ],
+      "distractor_tiles": [
+        "que",
+        "où"
+      ],
+      "notes": "Parler DE quelque chose → dont.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "que",
+        "qui",
+        "où"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_ou",
+      "chunk": "où je suis né",
+      "word": "où",
+      "translation": "where",
+      "example": "La ville où je suis né est petite.",
+      "example_translation": "The town where I was born is small.",
+      "cloze": "La ville ___ je suis né est petite.",
+      "tiles": [
+        "La",
+        "ville",
+        "où",
+        "je",
+        "suis",
+        "né",
+        "est",
+        "petite"
+      ],
+      "distractor_tiles": [
+        "que",
+        "dont"
+      ],
+      "notes": "Où for a place (and for time: le jour où).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "que",
+        "dont",
+        "qui"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_pour_laquelle",
+      "chunk": "pour laquelle je travaille",
+      "word": "pour laquelle",
+      "translation": "for which",
+      "example": "Voici l'entreprise pour laquelle je travaille.",
+      "example_translation": "Here is the company I work for.",
+      "cloze": "Voici l'entreprise ___ je travaille.",
+      "tiles": [
+        "Voici",
+        "l'entreprise",
+        "pour",
+        "laquelle",
+        "je",
+        "travaille"
+      ],
+      "distractor_tiles": [
+        "lequel",
+        "que"
+      ],
+      "notes": "Preposition + lequel, agreeing with the noun: une entreprise → laquelle.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pour lequel",
+        "pour que",
+        "pour quoi"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_auquel",
+      "chunk": "auquel je pense",
+      "word": "auquel",
+      "translation": "which … about (à)",
+      "example": "C'est le projet auquel je pense.",
+      "example_translation": "It's the project I'm thinking about.",
+      "cloze": "C'est le projet ___ je pense.",
+      "tiles": [
+        "C'est",
+        "le",
+        "projet",
+        "auquel",
+        "je",
+        "pense"
+      ],
+      "distractor_tiles": [
+        "lequel",
+        "dont"
+      ],
+      "notes": "À + lequel contracts to auquel (auxquels, auxquelles).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "à lequel",
+        "dont",
+        "que"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_pres_duquel",
+      "chunk": "près duquel j'habite",
+      "word": "près duquel",
+      "translation": "near which",
+      "example": "Le parc près duquel j'habite est calme.",
+      "example_translation": "The park I live near is quiet.",
+      "cloze": "Le parc ___ j'habite est calme.",
+      "tiles": [
+        "Le",
+        "parc",
+        "près",
+        "duquel",
+        "j'habite",
+        "est",
+        "calme"
+      ],
+      "distractor_tiles": [
+        "dont",
+        "lequel"
+      ],
+      "notes": "After a compound preposition with DE (près de, à côté de), use duquel, not dont.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "près dont",
+        "près de lequel",
+        "près de qui"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_ce_dont",
+      "chunk": "ce dont j'ai besoin",
+      "word": "ce dont",
+      "translation": "what (I need)",
+      "example": "Tout ce dont j'ai besoin, c'est de calme.",
+      "example_translation": "All I need is some quiet.",
+      "cloze": "Tout ___ j'ai besoin, c'est de calme.",
+      "tiles": [
+        "Tout",
+        "ce",
+        "dont",
+        "j'ai",
+        "besoin",
+        "c'est",
+        "de",
+        "calme"
+      ],
+      "distractor_tiles": [
+        "que",
+        "qui"
+      ],
+      "notes": "Avoir besoin DE → ce dont.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "ce que",
+        "ce qui",
+        "ce de quoi"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_a_qui",
+      "chunk": "à qui j'ai envoyé",
+      "word": "à qui",
+      "translation": "to whom",
+      "example": "La collègue à qui j'ai envoyé le dossier est absente.",
+      "example_translation": "The colleague I sent the file to is absent.",
+      "cloze": "La collègue ___ j'ai envoyé le dossier est absente.",
+      "tiles": [
+        "La",
+        "collègue",
+        "à",
+        "qui",
+        "j'ai",
+        "envoyé",
+        "le",
+        "dossier",
+        "est",
+        "absente"
+      ],
+      "distractor_tiles": [
+        "que",
+        "dont"
+      ],
+      "notes": "Envoyer À quelqu'un → à qui (for a person).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "que",
+        "dont",
+        "qui"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_relatives_pour_lesquelles",
+      "chunk": "pour lesquelles",
+      "word": "pour lesquelles",
+      "translation": "for which (plural)",
+      "example": "Les raisons pour lesquelles il est parti sont floues.",
+      "example_translation": "The reasons why he left are unclear.",
+      "cloze": "Les raisons ___ il est parti sont floues.",
+      "tiles": [
+        "Les",
+        "raisons",
+        "pour",
+        "lesquelles",
+        "il",
+        "est",
+        "parti",
+        "sont",
+        "floues"
+      ],
+      "distractor_tiles": [
+        "lesquels",
+        "qui"
+      ],
+      "notes": "Lequel agrees with the noun: des raisons (f. pl.) → lesquelles.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pour lesquels",
+        "pour qui",
+        "pour quoi"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

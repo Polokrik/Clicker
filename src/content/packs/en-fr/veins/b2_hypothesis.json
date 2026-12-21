@@ -1,0 +1,277 @@
+{
+  "id": "b2_hypothesis",
+  "name": "Hypothesis & future perfect",
+  "pattern": "si + imparfait → conditionnel · si + plus-que-parfait → conditionnel passé · quand + futur antérieur",
+  "pattern_note": "French never uses the conditional after «si». The tense after «si» decides the tense of the main clause.",
+  "cefr": "B2",
+  "unlock_cost": 550,
+  "prereq": [
+    "subjunctive"
+  ],
+  "items": [
+    {
+      "id": "b2_hypothesis_voyagerais",
+      "chunk": "je voyagerais",
+      "word": "voyagerais",
+      "translation": "I would travel",
+      "example": "Si j'avais le temps, je voyagerais plus.",
+      "example_translation": "If I had the time, I would travel more.",
+      "cloze": "Si j'avais le temps, je ___ plus.",
+      "tiles": [
+        "Si",
+        "j'avais",
+        "le",
+        "temps",
+        "je",
+        "voyagerais",
+        "plus"
+      ],
+      "distractor_tiles": [
+        "voyagerai",
+        "voyageais"
+      ],
+      "notes": "Si + imparfait → conditionnel présent (-rais).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "voyagerai",
+        "voyageais",
+        "voyagerait"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_venais",
+      "chunk": "tu venais",
+      "word": "venais",
+      "translation": "you came (if)",
+      "example": "Si tu venais demain, on irait au musée.",
+      "example_translation": "If you came tomorrow, we would go to the museum.",
+      "cloze": "Si tu ___ demain, on irait au musée.",
+      "tiles": [
+        "Si",
+        "tu",
+        "venais",
+        "demain",
+        "on",
+        "irait",
+        "au",
+        "musée"
+      ],
+      "distractor_tiles": [
+        "viendrais",
+        "viens"
+      ],
+      "notes": "Never the conditional after «si»: si tu venais, not «si tu viendrais».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "viendrais",
+        "viendras",
+        "vienne"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_aurions_pris",
+      "chunk": "nous aurions pris",
+      "word": "aurions pris",
+      "translation": "we would have taken",
+      "example": "Si nous étions partis plus tôt, nous aurions pris le train.",
+      "example_translation": "If we had left earlier, we would have taken the train.",
+      "cloze": "Si nous étions partis plus tôt, nous ___ le train.",
+      "tiles": [
+        "Si",
+        "nous",
+        "étions",
+        "partis",
+        "plus",
+        "tôt",
+        "nous",
+        "aurions",
+        "pris",
+        "le",
+        "train"
+      ],
+      "distractor_tiles": [
+        "aurons",
+        "avions"
+      ],
+      "notes": "Si + plus-que-parfait → conditionnel passé.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "aurons pris",
+        "avions pris",
+        "prendrions"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_serais_venu",
+      "chunk": "je serais venu",
+      "word": "serais venu",
+      "translation": "I would have come",
+      "example": "Si j'avais su, je serais venu.",
+      "example_translation": "If I had known, I would have come.",
+      "cloze": "Si j'avais su, je ___.",
+      "tiles": [
+        "Si",
+        "j'avais",
+        "su",
+        "je",
+        "serais",
+        "venu"
+      ],
+      "distractor_tiles": [
+        "aurais",
+        "étais"
+      ],
+      "notes": "Venir takes être, also in the conditionnel passé.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "aurais venu",
+        "serai venu",
+        "étais venu"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_aurai_fini",
+      "chunk": "quand j'aurai fini",
+      "word": "aurai fini",
+      "translation": "when I have finished",
+      "example": "Je t'appellerai quand j'aurai fini mon travail.",
+      "example_translation": "I will call you when I have finished my work.",
+      "cloze": "Je t'appellerai quand j'___ mon travail.",
+      "tiles": [
+        "Je",
+        "t'appellerai",
+        "quand",
+        "j'aurai",
+        "fini",
+        "mon",
+        "travail"
+      ],
+      "distractor_tiles": [
+        "ai",
+        "aurais"
+      ],
+      "notes": "Future action completed before another future action → futur antérieur.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "ai fini",
+        "aurais fini",
+        "finis"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_arrivera",
+      "chunk": "dès qu'il arrivera",
+      "word": "arrivera",
+      "translation": "as soon as he arrives",
+      "example": "Nous commencerons dès qu'il arrivera.",
+      "example_translation": "We will start as soon as he arrives.",
+      "cloze": "Nous commencerons dès qu'il ___.",
+      "tiles": [
+        "Nous",
+        "commencerons",
+        "dès",
+        "qu'il",
+        "arrivera"
+      ],
+      "distractor_tiles": [
+        "arrive",
+        "arrivait"
+      ],
+      "notes": "After quand / dès que / lorsque about the future, French uses the future (English uses the present).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "arrive",
+        "arriverait",
+        "arrivait"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_pourriez_vous",
+      "chunk": "pourriez-vous",
+      "word": "pourriez-vous",
+      "translation": "could you (polite)",
+      "example": "Bonjour, pourriez-vous m'envoyer le dossier ?",
+      "example_translation": "Hello, could you send me the file?",
+      "cloze": "Bonjour, ___ m'envoyer le dossier ?",
+      "tiles": [
+        "Bonjour",
+        "pourriez-vous",
+        "m'envoyer",
+        "le",
+        "dossier"
+      ],
+      "distractor_tiles": [
+        "pouvez",
+        "pourrez"
+      ],
+      "notes": "The conditional softens a request: pourriez-vous, voudriez-vous, je souhaiterais.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pourrez-vous",
+        "pourrait-vous",
+        "pouriez-vous"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_hypothesis_demissionnerait",
+      "chunk": "démissionnerait",
+      "word": "démissionnerait",
+      "translation": "would reportedly resign",
+      "example": "Selon la presse, le ministre démissionnerait bientôt.",
+      "example_translation": "According to the press, the minister is reportedly about to resign.",
+      "cloze": "Selon la presse, le ministre ___ bientôt.",
+      "tiles": [
+        "Selon",
+        "la",
+        "presse",
+        "le",
+        "ministre",
+        "démissionnerait",
+        "bientôt"
+      ],
+      "distractor_tiles": [
+        "démissionne",
+        "démission"
+      ],
+      "notes": "The conditional also presents unconfirmed information (press style).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "démissionnera",
+        "démissionne",
+        "démissionnait"
+      ],
+      "strict": true,
+      "allowSpot": false
+    }
+  ]
+}

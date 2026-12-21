@@ -1,0 +1,277 @@
+{
+  "id": "b2_subjunctive_adv",
+  "name": "Subjunctive: advanced",
+  "pattern": "feelings · doubt · à moins que · sans que · quoi que · après que + indicative",
+  "pattern_note": "At B2 the subjunctive must be automatic after feelings, doubt and some conjunctions, and absent after «après que».",
+  "cefr": "B2",
+  "unlock_cost": 650,
+  "prereq": [
+    "subjunctive"
+  ],
+  "items": [
+    {
+      "id": "b2_subjunctive_adv_soit_parti",
+      "chunk": "qu'il soit parti",
+      "word": "soit parti",
+      "translation": "that he has left",
+      "example": "Je regrette qu'il soit parti.",
+      "example_translation": "I'm sorry that he left.",
+      "cloze": "Je regrette qu'il ___.",
+      "tiles": [
+        "Je",
+        "regrette",
+        "qu'il",
+        "soit",
+        "parti"
+      ],
+      "distractor_tiles": [
+        "est",
+        "ait"
+      ],
+      "notes": "Feeling + que → subjunctive (past subjunctive here).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "est parti",
+        "soit partit",
+        "ait parti"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_pleuve",
+      "chunk": "à moins qu'il ne pleuve",
+      "word": "pleuve",
+      "translation": "unless it rains",
+      "example": "Nous partirons à moins qu'il ne pleuve.",
+      "example_translation": "We will leave unless it rains.",
+      "cloze": "Nous partirons à moins qu'il ne ___.",
+      "tiles": [
+        "Nous",
+        "partirons",
+        "à",
+        "moins",
+        "qu'il",
+        "ne",
+        "pleuve"
+      ],
+      "distractor_tiles": [
+        "pleut",
+        "pleuvra"
+      ],
+      "notes": "À moins que + subjunctive, often with an expletive «ne» (not a negation).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pleut",
+        "pleuvra",
+        "pleuvait"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_sois_prete",
+      "chunk": "que tu sois prête",
+      "word": "sois",
+      "translation": "until you are (ready)",
+      "example": "Je lis en attendant que tu sois prête.",
+      "example_translation": "I'm reading while I wait for you to be ready.",
+      "cloze": "Je lis en attendant que tu ___ prête.",
+      "tiles": [
+        "Je",
+        "lis",
+        "en",
+        "attendant",
+        "que",
+        "tu",
+        "sois",
+        "prête"
+      ],
+      "distractor_tiles": [
+        "es",
+        "soit"
+      ],
+      "notes": "En attendant que + subjunctive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "es",
+        "seras",
+        "soit"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_ait_oublie",
+      "chunk": "qu'elle ait oublié",
+      "word": "ait oublié",
+      "translation": "that she has forgotten",
+      "example": "Il est possible qu'elle ait oublié.",
+      "example_translation": "She may have forgotten.",
+      "cloze": "Il est possible qu'elle ___.",
+      "tiles": [
+        "Il",
+        "est",
+        "possible",
+        "qu'elle",
+        "ait",
+        "oublié"
+      ],
+      "distractor_tiles": [
+        "a",
+        "avait"
+      ],
+      "notes": "Il est possible que + subjunctive (but il est probable que + indicative).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "a oublié",
+        "aie oublié",
+        "avait oublié"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_puisse",
+      "chunk": "qu'il puisse venir",
+      "word": "puisse",
+      "translation": "that he can",
+      "example": "Je ne crois pas qu'il puisse venir.",
+      "example_translation": "I don't think he can come.",
+      "cloze": "Je ne crois pas qu'il ___ venir.",
+      "tiles": [
+        "Je",
+        "ne",
+        "crois",
+        "pas",
+        "qu'il",
+        "puisse",
+        "venir"
+      ],
+      "distractor_tiles": [
+        "peut",
+        "pourra"
+      ],
+      "notes": "Negated opinion → subjunctive: pouvoir → qu'il puisse.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "peut",
+        "pourra",
+        "puise"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_sache",
+      "chunk": "sans que je le sache",
+      "word": "sache",
+      "translation": "without my knowing",
+      "example": "Il est parti sans que je le sache.",
+      "example_translation": "He left without my knowing.",
+      "cloze": "Il est parti sans que je le ___.",
+      "tiles": [
+        "Il",
+        "est",
+        "parti",
+        "sans",
+        "que",
+        "je",
+        "le",
+        "sache"
+      ],
+      "distractor_tiles": [
+        "sais",
+        "savais"
+      ],
+      "notes": "Sans que + subjunctive: savoir → que je sache.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "sais",
+        "savais",
+        "saches"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_quoi_que",
+      "chunk": "quoi que tu fasses",
+      "word": "quoi que tu fasses",
+      "translation": "whatever you do",
+      "example": "Je te soutiendrai quoi que tu fasses.",
+      "example_translation": "I will support you whatever you do.",
+      "cloze": "Je te soutiendrai ___.",
+      "tiles": [
+        "Je",
+        "te",
+        "soutiendrai",
+        "quoi",
+        "que",
+        "tu",
+        "fasses"
+      ],
+      "distractor_tiles": [
+        "quoique",
+        "fais"
+      ],
+      "notes": "Quoi que (two words) = whatever; quoique (one word) = although. Both take the subjunctive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "quoique tu fais",
+        "quoi que tu fais",
+        "quoique tu fasse"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_subjunctive_adv_apres_que",
+      "chunk": "après que les enfants sont couchés",
+      "word": "sont couchés",
+      "translation": "after the children are in bed",
+      "example": "Elle téléphone après que les enfants sont couchés.",
+      "example_translation": "She phones after the children are in bed.",
+      "cloze": "Elle téléphone après que les enfants ___.",
+      "tiles": [
+        "Elle",
+        "téléphone",
+        "après",
+        "que",
+        "les",
+        "enfants",
+        "sont",
+        "couchés"
+      ],
+      "distractor_tiles": [
+        "soient",
+        "ont"
+      ],
+      "notes": "Trap: après que + INDICATIVE (the action has happened). Avant que takes the subjunctive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "soient couchés",
+        "sont couché",
+        "ont couchés"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

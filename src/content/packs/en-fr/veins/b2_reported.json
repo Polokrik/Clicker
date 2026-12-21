@@ -1,0 +1,270 @@
+{
+  "id": "b2_reported",
+  "name": "Reported speech",
+  "pattern": "dire que + tense shift · demander si · ce que / ce qui",
+  "pattern_note": "In reported speech after a past verb, tenses shift back, and direct questions lose their inversion and «est-ce que».",
+  "cefr": "B2",
+  "unlock_cost": 550,
+  "prereq": [
+    "subjunctive"
+  ],
+  "items": [
+    {
+      "id": "b2_reported_viendrait",
+      "chunk": "qu'il viendrait",
+      "word": "qu'il viendrait",
+      "translation": "that he would come",
+      "example": "Il m'a dit qu'il viendrait le lendemain.",
+      "example_translation": "He told me he would come the next day.",
+      "cloze": "Il m'a dit ___ le lendemain.",
+      "tiles": [
+        "Il",
+        "m'a",
+        "dit",
+        "qu'il",
+        "viendrait",
+        "le",
+        "lendemain"
+      ],
+      "distractor_tiles": [
+        "viendra",
+        "vienne"
+      ],
+      "notes": "Future in direct speech → conditionnel after a past verb.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "qu'il viendra",
+        "qu'il venait",
+        "qu'il vienne"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_reported_etait",
+      "chunk": "était fatiguée",
+      "word": "était",
+      "translation": "was (reported)",
+      "example": "Elle a expliqué qu'elle était fatiguée.",
+      "example_translation": "She explained that she was tired.",
+      "cloze": "Elle a expliqué qu'elle ___ fatiguée.",
+      "tiles": [
+        "Elle",
+        "a",
+        "expliqué",
+        "qu'elle",
+        "était",
+        "fatiguée"
+      ],
+      "distractor_tiles": [
+        "est",
+        "soit"
+      ],
+      "notes": "Present in direct speech → imparfait after a past verb.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "est",
+        "sera",
+        "soit"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_reported_demande_si",
+      "chunk": "demandé si",
+      "word": "si",
+      "translation": "whether / if",
+      "example": "Il m'a demandé si je pouvais l'aider.",
+      "example_translation": "He asked me whether I could help him.",
+      "cloze": "Il m'a demandé ___ je pouvais l'aider.",
+      "tiles": [
+        "Il",
+        "m'a",
+        "demandé",
+        "si",
+        "je",
+        "pouvais",
+        "l'aider"
+      ],
+      "distractor_tiles": [
+        "que",
+        "est-ce"
+      ],
+      "notes": "Yes/no question → si. Never «il m'a demandé est-ce que».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "est-ce que",
+        "que",
+        "qu'est-ce que"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_reported_ce_que",
+      "chunk": "ce que tu veux",
+      "word": "ce que",
+      "translation": "what (object)",
+      "example": "Je ne sais pas ce que tu veux.",
+      "example_translation": "I don't know what you want.",
+      "cloze": "Je ne sais pas ___ tu veux.",
+      "tiles": [
+        "Je",
+        "ne",
+        "sais",
+        "pas",
+        "ce",
+        "que",
+        "tu",
+        "veux"
+      ],
+      "distractor_tiles": [
+        "quoi"
+      ],
+      "notes": "Indirect question: ce que (object), not «qu'est-ce que».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "qu'est-ce que",
+        "quoi",
+        "que"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_reported_ce_qui",
+      "chunk": "ce qui se passe",
+      "word": "ce qui",
+      "translation": "what (subject)",
+      "example": "Dis-moi ce qui se passe.",
+      "example_translation": "Tell me what is happening.",
+      "cloze": "Dis-moi ___ se passe.",
+      "tiles": [
+        "Dis-moi",
+        "ce",
+        "qui",
+        "se",
+        "passe"
+      ],
+      "distractor_tiles": [
+        "que",
+        "quoi"
+      ],
+      "notes": "Ce qui is the subject of the verb that follows.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "qu'est-ce qui",
+        "ce que",
+        "quoi"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_reported_avait_mange",
+      "chunk": "avait déjà mangé",
+      "word": "avait",
+      "translation": "had (reported)",
+      "example": "Il a dit qu'il avait déjà mangé.",
+      "example_translation": "He said he had already eaten.",
+      "cloze": "Il a dit qu'il ___ déjà mangé.",
+      "tiles": [
+        "Il",
+        "a",
+        "dit",
+        "qu'il",
+        "avait",
+        "déjà",
+        "mangé"
+      ],
+      "distractor_tiles": [
+        "ait"
+      ],
+      "notes": "Passé composé in direct speech → plus-que-parfait after a past verb.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "a",
+        "avais",
+        "ait"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_reported_ou_jhabitais",
+      "chunk": "où j'habitais",
+      "word": "où j'habitais",
+      "translation": "where I lived",
+      "example": "Elle m'a demandé où j'habitais.",
+      "example_translation": "She asked me where I lived.",
+      "cloze": "Elle m'a demandé ___.",
+      "tiles": [
+        "Elle",
+        "m'a",
+        "demandé",
+        "où",
+        "j'habitais"
+      ],
+      "distractor_tiles": [
+        "est-ce",
+        "habite"
+      ],
+      "notes": "Indirect question: no inversion, no «est-ce que».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "où est-ce que j'habitais",
+        "où j'habite-je",
+        "où que j'habitais"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_reported_de_partir",
+      "chunk": "de partir",
+      "word": "de partir",
+      "translation": "to leave (order)",
+      "example": "Il nous a demandé de partir.",
+      "example_translation": "He asked us to leave.",
+      "cloze": "Il nous a demandé ___.",
+      "tiles": [
+        "Il",
+        "nous",
+        "a",
+        "demandé",
+        "de",
+        "partir"
+      ],
+      "distractor_tiles": [
+        "que",
+        "à"
+      ],
+      "notes": "Reported order: demander / dire DE + infinitive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "que partir",
+        "partir",
+        "à partir"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}

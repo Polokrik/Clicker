@@ -37,6 +37,19 @@
         "pronouns_y_en",
         "reflexive"
       ]
+    },
+    {
+      "id": "b2",
+      "name": "Exam level (B2)",
+      "description": "The grammar and written style expected at B2 for naturalisation (TCF IRN, TEF IRN, DELF B2).",
+      "veins": [
+        "b2_connectors",
+        "b2_hypothesis",
+        "b2_reported",
+        "b2_relatives",
+        "b2_formal",
+        "b2_subjunctive_adv"
+      ]
     }
   ]
 }

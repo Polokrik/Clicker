@@ -808,3 +808,8 @@ button {
 .intro-other { margin-top: 14px; font-size: 0.8rem; color: var(--steel-200); text-decoration: underline; }
 .lang-title { line-height: 1.5; }
 .resting.forge-stage .miner { margin: min(27vh, 230px) auto 0; }
+
+/* ── Séance du jour (français) ──────────────────────────────────────────── */
+.daily-bar { width: 100%; text-align: left; display: grid; gap: 2px; padding: 12px 14px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--ember-500); background: var(--steel-800); }
+.daily-bar strong { color: var(--ember-500); font-size: 0.95rem; }
+.daily-bar span { font-size: 0.78rem; color: var(--steel-200); }

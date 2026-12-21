@@ -1,0 +1,289 @@
+{
+  "id": "b2_connectors",
+  "name": "Logical connectors",
+  "pattern": "cause · consequence · concession · opposition · purpose",
+  "pattern_note": "B2 writing is judged on how ideas are linked. Each connector carries a precise logic, and some require the subjunctive.",
+  "cefr": "B2",
+  "unlock_cost": 500,
+  "prereq": [
+    "subjunctive"
+  ],
+  "items": [
+    {
+      "id": "b2_connectors_bien_que",
+      "chunk": "bien qu'il pleuve",
+      "word": "bien qu'il pleuve",
+      "translation": "even though it is raining",
+      "example": "Il est sorti bien qu'il pleuve.",
+      "example_translation": "He went out even though it is raining.",
+      "cloze": "Il est sorti ___.",
+      "tiles": [
+        "Il",
+        "est",
+        "sorti",
+        "bien",
+        "qu'il",
+        "pleuve"
+      ],
+      "distractor_tiles": [
+        "malgré",
+        "pleut"
+      ],
+      "notes": "Bien que + subjunctive. Avoid «malgré que», considered incorrect in careful writing.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "bien qu'il pleut",
+        "malgré qu'il pleut",
+        "bien qu'il pleuvra"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_connectors_malgre",
+      "chunk": "malgré la pluie",
+      "word": "malgré",
+      "translation": "despite",
+      "example": "Nous sommes partis malgré la pluie.",
+      "example_translation": "We left despite the rain.",
+      "cloze": "Nous sommes partis ___ la pluie.",
+      "tiles": [
+        "Nous",
+        "sommes",
+        "partis",
+        "malgré",
+        "la",
+        "pluie"
+      ],
+      "distractor_tiles": [
+        "bien",
+        "grâce"
+      ],
+      "notes": "Malgré + noun; bien que + clause in the subjunctive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "bien que",
+        "pourtant",
+        "grâce à"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_connectors_pourtant",
+      "chunk": "pourtant",
+      "word": "pourtant",
+      "translation": "yet / however",
+      "example": "Il a beaucoup révisé, pourtant il a échoué.",
+      "example_translation": "He revised a lot, yet he failed.",
+      "cloze": "Il a beaucoup révisé, ___ il a échoué.",
+      "tiles": [
+        "Il",
+        "a",
+        "beaucoup",
+        "révisé",
+        "pourtant",
+        "il",
+        "a",
+        "échoué"
+      ],
+      "distractor_tiles": [
+        "donc",
+        "car"
+      ],
+      "notes": "Pourtant introduces an unexpected result (concession).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "donc",
+        "car",
+        "ainsi"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_connectors_cest_pourquoi",
+      "chunk": "c'est pourquoi",
+      "word": "c'est pourquoi",
+      "translation": "that is why",
+      "example": "Le train était en grève, c'est pourquoi je suis arrivé en retard.",
+      "example_translation": "The train was on strike, that is why I arrived late.",
+      "cloze": "Le train était en grève, ___ je suis arrivé en retard.",
+      "tiles": [
+        "Le",
+        "train",
+        "était",
+        "en",
+        "grève",
+        "c'est",
+        "pourquoi",
+        "je",
+        "suis",
+        "arrivé",
+        "en",
+        "retard"
+      ],
+      "distractor_tiles": [
+        "parce",
+        "puisque"
+      ],
+      "notes": "C'est pourquoi introduces a consequence; parce que introduces a cause.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "parce que",
+        "puisque",
+        "bien que"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_connectors_alors_que",
+      "chunk": "alors que",
+      "word": "alors que",
+      "translation": "whereas",
+      "example": "Elle adore le sport alors que son frère le déteste.",
+      "example_translation": "She loves sport whereas her brother hates it.",
+      "cloze": "Elle adore le sport ___ son frère le déteste.",
+      "tiles": [
+        "Elle",
+        "adore",
+        "le",
+        "sport",
+        "alors",
+        "que",
+        "son",
+        "frère",
+        "le",
+        "déteste"
+      ],
+      "distractor_tiles": [
+        "puisque",
+        "donc"
+      ],
+      "notes": "Alors que can mark an opposition between two facts.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "puisque",
+        "afin que",
+        "donc"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_connectors_puisque",
+      "chunk": "puisque",
+      "word": "puisque",
+      "translation": "since (as everybody knows)",
+      "example": "Tu peux partir puisque tu as fini.",
+      "example_translation": "You can leave since you have finished.",
+      "cloze": "Tu peux partir ___ tu as fini.",
+      "tiles": [
+        "Tu",
+        "peux",
+        "partir",
+        "puisque",
+        "tu",
+        "as",
+        "fini"
+      ],
+      "distractor_tiles": [
+        "pourtant",
+        "afin"
+      ],
+      "notes": "Puisque gives a cause the listener already knows.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "pourtant",
+        "bien que",
+        "afin que"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_connectors_afin_que",
+      "chunk": "afin que tout le monde comprenne",
+      "word": "comprenne",
+      "translation": "so that everyone understands",
+      "example": "Je parle lentement afin que tout le monde comprenne.",
+      "example_translation": "I speak slowly so that everyone understands.",
+      "cloze": "Je parle lentement afin que tout le monde ___.",
+      "tiles": [
+        "Je",
+        "parle",
+        "lentement",
+        "afin",
+        "que",
+        "tout",
+        "le",
+        "monde",
+        "comprenne"
+      ],
+      "distractor_tiles": [
+        "comprend",
+        "comprendre"
+      ],
+      "notes": "Afin que / pour que + subjunctive. With the same subject, use afin de + infinitive.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "comprend",
+        "comprendra",
+        "comprendre"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_connectors_en_revanche",
+      "chunk": "en revanche",
+      "word": "en revanche",
+      "translation": "on the other hand",
+      "example": "Le loyer est cher ; en revanche, le quartier est calme.",
+      "example_translation": "The rent is high; on the other hand, the area is quiet.",
+      "cloze": "Le loyer est cher ; ___, le quartier est calme.",
+      "tiles": [
+        "Le",
+        "loyer",
+        "est",
+        "cher",
+        "en",
+        "revanche",
+        "le",
+        "quartier",
+        "est",
+        "calme"
+      ],
+      "distractor_tiles": [
+        "effet",
+        "ailleurs"
+      ],
+      "notes": "En revanche marks a contrast; en effet confirms or justifies.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "en effet",
+        "par conséquent",
+        "de plus"
+      ],
+      "strict": true,
+      "allowSpot": false
+    }
+  ]
+}

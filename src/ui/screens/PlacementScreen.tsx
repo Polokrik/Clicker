@@ -25,7 +25,7 @@ function buildQuestions(rng: () => number = Math.random): Question[] {
 type Phase = 'intro' | 'quiz' | 'result'
 
 /** Test de niveau : détecte les erreurs types par règle, sans toucher à la mémoire FSRS. */
-export function PlacementScreen({ onClose }: { onClose: () => void }) {
+export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void; onStartDaily: () => void }) {
   const { player, finishPlacement, startLesson } = useGame()
   const [phase, setPhase] = useState<Phase>('intro')
   const [questions] = useState(buildQuestions)
@@ -166,9 +166,12 @@ export function PlacementScreen({ onClose }: { onClose: () => void }) {
         </div>
       )}
 
+      <button className="primary-btn" style={{ marginBottom: 10 }} onClick={onStartDaily}>
+        {STR.daily.button}
+      </button>
       {weakest && (
         <button
-          className="primary-btn"
+          className="ghost-btn"
           onClick={() => {
             startLesson(weakest.id)
             onClose()

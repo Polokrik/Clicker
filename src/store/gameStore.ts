@@ -19,6 +19,7 @@ import {
 import { pickExercise } from '../engine/exercise'
 import { activePack } from '../content'
 import { weakVeins } from '../engine/mastery'
+import { startLevel } from '../engine/frenchSession'
 import { isStudy } from '../mode'
 import { loadSave, parseImportedSave, persistSave } from './persist'
 
@@ -84,6 +85,13 @@ interface GameState {
   finishPlacement: (placement: NonNullable<PlayerState['placement']>) => void
   addSparks: (n: number) => void
   answerCivic: (exerciseId: string, correct: boolean) => void
+  /** Séance quotidienne de français : ajoute des éléments nouveaux, puis note une réponse. */
+  introduceItems: (itemIds: string[]) => void
+  answerItem: (
+    itemId: string,
+    outcome: Omit<AnswerOutcome, 'exercise' | 'streak'>,
+    exercise: ExerciseType,
+  ) => { grade: Rating; sparks: number }
   recordCivicMock: (mock: NonNullable<PlayerState['civic']>['mocks'][number]) => void
 }
 
@@ -379,6 +387,24 @@ export const useGame = create<GameState>((set, get) => {
       get().refreshQueue()
     },
 
+    introduceItems: (itemIds) => {
+      const { player } = get()
+      const missing = itemIds.filter((id) => !player.items[id] && activePack.items[id])
+      if (missing.length === 0) return
+      const items = { ...player.items }
+      for (const id of missing) items[id] = newItemState()
+      const updated: PlayerState = { ...player, items }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    answerItem: (itemId, outcome, exercise) => {
+      if (!get().player.items[itemId]) get().introduceItems([itemId])
+      const { grade, sparks, player } = review(itemId, outcome, exercise)
+      set({ player })
+      return { grade, sparks }
+    },
+
     answerCivic: (exerciseId, correct) => {
       const { player } = get()
       const civic = player.civic ?? { items: {}, mocks: [] }
@@ -408,9 +434,14 @@ export const useGame = create<GameState>((set, get) => {
     finishPlacement: (placement) => {
       const { player } = get()
       // Les règles faibles sont débloquées gratuitement (2 au plus) pour y travailler tout de suite.
-      const toUnlock = weakVeins(placement.results)
-        .slice(0, 2)
-        .filter((id) => activePack.veins[id] && !player.unlockedVeins.includes(id))
+      // Les règles du niveau de départ (ex. B2 si le B1 est atteint) sont aussi ouvertes : on passe directement au bon niveau.
+      const level = startLevel(placement.level)
+      const toUnlock = [
+        ...weakVeins(placement.results).slice(0, 2),
+        ...Object.values(activePack.veins)
+          .filter((v) => v.cefr === level)
+          .map((v) => v.id),
+      ].filter((id, i, all) => activePack.veins[id] && !player.unlockedVeins.includes(id) && all.indexOf(id) === i)
       const updated: PlayerState = {
         ...player,
         placement,

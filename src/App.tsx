@@ -15,6 +15,7 @@ import { WorkshopScreen } from './ui/screens/WorkshopScreen'
 import { LessonScreen } from './ui/screens/LessonScreen'
 import { PlacementScreen } from './ui/screens/PlacementScreen'
 import { CivicScreen } from './ui/screens/CivicScreen'
+import { FrenchSessionScreen } from './ui/screens/FrenchSessionScreen'
 import { QuickRoundScreen } from './ui/screens/QuickRoundScreen'
 import { ChallengeScreen, type ChallengeStart } from './ui/screens/ChallengeScreen'
 import { challengeFromHash } from './engine/challenge'
@@ -44,6 +45,7 @@ export default function App() {
   const [challengeDismissed, setChallengeDismissed] = useState(false)
   const [placementOpen, setPlacementOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
+  const [dailyOpen, setDailyOpen] = useState(false)
   const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen() && !incoming)
 
   useEffect(() => {
@@ -109,10 +111,18 @@ export default function App() {
         <LessonScreen />
       ) : challenge ? (
         <ChallengeScreen start={challenge} onClose={closeChallenge} />
+      ) : dailyOpen ? (
+        <FrenchSessionScreen onClose={() => setDailyOpen(false)} />
       ) : quickOpen ? (
         <QuickRoundScreen onClose={() => setQuickOpen(false)} />
       ) : placementOpen ? (
-        <PlacementScreen onClose={() => setPlacementOpen(false)} />
+        <PlacementScreen
+          onClose={() => setPlacementOpen(false)}
+          onStartDaily={() => {
+            setPlacementOpen(false)
+            setDailyOpen(true)
+          }}
+        />
       ) : (
         <>
           {tab === 'forge' && (
@@ -120,6 +130,7 @@ export default function App() {
               onOpenVeins={() => setTab('veins')}
               onOpenPlacement={() => setPlacementOpen(true)}
               onOpenQuick={() => setQuickOpen(true)}
+              onOpenDaily={() => setDailyOpen(true)}
             />
           )}
           {tab === 'civic' && <CivicScreen onFocus={setCivicFocus} />}
@@ -134,7 +145,7 @@ export default function App() {
         </>
       )}
 
-      {!lesson && !placementOpen && !challenge && !quickOpen && !(tab === 'civic' && civicFocus) && (
+      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !(tab === 'civic' && civicFocus) && (
         <nav className="tabbar">
           {TABS.map((id) => (
             <button

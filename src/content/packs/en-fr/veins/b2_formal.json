@@ -1,0 +1,292 @@
+{
+  "id": "b2_formal",
+  "name": "Formal written French",
+  "pattern": "letters and emails: formulas · polite requests · fixed expressions",
+  "pattern_note": "TEF, TCF and DELF writing tasks reward the right register. Formal letters use fixed formulas that must be exact.",
+  "cefr": "B2",
+  "unlock_cost": 500,
+  "prereq": [
+    "subjunctive"
+  ],
+  "items": [
+    {
+      "id": "b2_formal_agreer",
+      "chunk": "je vous prie d'agréer",
+      "word": "agréer",
+      "translation": "please accept (closing formula)",
+      "example": "Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.",
+      "example_translation": "Yours faithfully (formal closing).",
+      "cloze": "Je vous prie d'___, Madame, l'expression de mes salutations distinguées.",
+      "tiles": [
+        "Je",
+        "vous",
+        "prie",
+        "d'agréer",
+        "Madame",
+        "l'expression",
+        "de",
+        "mes",
+        "salutations",
+        "distinguées"
+      ],
+      "distractor_tiles": [
+        "agréez",
+        "accepter"
+      ],
+      "notes": "After «prier de», the infinitive: agréer (-er).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "agréé",
+        "agréez",
+        "agrée"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_me_permets",
+      "chunk": "je me permets",
+      "word": "me permets",
+      "translation": "I am taking the liberty",
+      "example": "Je me permets de vous écrire au sujet de votre annonce.",
+      "example_translation": "I am writing to you regarding your advertisement.",
+      "cloze": "Je ___ de vous écrire au sujet de votre annonce.",
+      "tiles": [
+        "Je",
+        "me",
+        "permets",
+        "de",
+        "vous",
+        "écrire",
+        "au",
+        "sujet",
+        "de",
+        "votre",
+        "annonce"
+      ],
+      "distractor_tiles": [
+        "permet",
+        "moi"
+      ],
+      "notes": "Je me permets de + infinitive: a polite opening.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "me permet",
+        "permets moi",
+        "me permettre"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_serais",
+      "chunk": "je vous serais reconnaissant",
+      "word": "serais",
+      "translation": "I would be grateful",
+      "example": "Je vous serais reconnaissant de bien vouloir me répondre.",
+      "example_translation": "I would be grateful if you could reply.",
+      "cloze": "Je vous ___ reconnaissant de bien vouloir me répondre.",
+      "tiles": [
+        "Je",
+        "vous",
+        "serais",
+        "reconnaissant",
+        "de",
+        "bien",
+        "vouloir",
+        "me",
+        "répondre"
+      ],
+      "distractor_tiles": [
+        "serait",
+        "suis"
+      ],
+      "notes": "Conditional of politeness, first person: je serais.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "serait",
+        "sera",
+        "serions"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_ci_joint",
+      "chunk": "ci-joint",
+      "word": "ci-joint",
+      "translation": "attached",
+      "example": "Veuillez trouver ci-joint mon CV.",
+      "example_translation": "Please find my CV attached.",
+      "cloze": "Veuillez trouver ___ mon CV.",
+      "tiles": [
+        "Veuillez",
+        "trouver",
+        "ci-joint",
+        "mon",
+        "CV"
+      ],
+      "distractor_tiles": [
+        "jointe",
+        "si"
+      ],
+      "notes": "Ci-joint before the noun stays invariable, with a hyphen.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "ci-jointe",
+        "ci joint",
+        "si-joint"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_disposition",
+      "chunk": "à votre disposition",
+      "word": "à votre disposition",
+      "translation": "at your disposal",
+      "example": "Je reste à votre disposition pour tout renseignement complémentaire.",
+      "example_translation": "I remain at your disposal for any further information.",
+      "cloze": "Je reste ___ pour tout renseignement complémentaire.",
+      "tiles": [
+        "Je",
+        "reste",
+        "à",
+        "votre",
+        "disposition",
+        "pour",
+        "tout",
+        "renseignement",
+        "complémentaire"
+      ],
+      "distractor_tiles": [
+        "dispositif",
+        "en"
+      ],
+      "notes": "Fixed expression: rester à la disposition de quelqu'un.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "à votre dispositif",
+        "en votre disposition",
+        "de votre disposition"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_il_convient",
+      "chunk": "il convient de",
+      "word": "il convient de",
+      "translation": "it should be (noted)",
+      "example": "Par ailleurs, il convient de souligner que le projet est coûteux.",
+      "example_translation": "Furthermore, it should be stressed that the project is expensive.",
+      "cloze": "Par ailleurs, ___ souligner que le projet est coûteux.",
+      "tiles": [
+        "Par",
+        "ailleurs",
+        "il",
+        "convient",
+        "de",
+        "souligner",
+        "que",
+        "le",
+        "projet",
+        "est",
+        "coûteux"
+      ],
+      "distractor_tiles": [
+        "faut"
+      ],
+      "notes": "Il convient de + infinitive: formal way to say «il faut».",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "il convient que",
+        "il convient à",
+        "il faut de"
+      ],
+      "strict": true,
+      "allowSpot": true
+    },
+    {
+      "id": "b2_formal_en_effet",
+      "chunk": "En effet",
+      "word": "En effet",
+      "translation": "indeed (to justify)",
+      "example": "Je ne pourrai pas venir. En effet, je serai en déplacement.",
+      "example_translation": "I will not be able to come. Indeed, I will be travelling.",
+      "cloze": "Je ne pourrai pas venir. ___, je serai en déplacement.",
+      "tiles": [
+        "Je",
+        "ne",
+        "pourrai",
+        "pas",
+        "venir",
+        "En",
+        "effet",
+        "je",
+        "serai",
+        "en",
+        "déplacement"
+      ],
+      "distractor_tiles": [
+        "fait",
+        "donc"
+      ],
+      "notes": "En effet justifies what you just said; en fait corrects it.",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "En fait",
+        "Donc",
+        "Pourtant"
+      ],
+      "strict": true,
+      "allowSpot": false
+    },
+    {
+      "id": "b2_formal_accusons",
+      "chunk": "accusons réception",
+      "word": "accusons réception",
+      "translation": "acknowledge receipt",
+      "example": "Nous accusons réception de votre courrier.",
+      "example_translation": "We acknowledge receipt of your letter.",
+      "cloze": "Nous ___ de votre courrier.",
+      "tiles": [
+        "Nous",
+        "accusons",
+        "réception",
+        "de",
+        "votre",
+        "courrier"
+      ],
+      "distractor_tiles": [
+        "la",
+        "recevons"
+      ],
+      "notes": "Fixed formula: accuser réception de (no article).",
+      "tags": [
+        "B2"
+      ],
+      "wrong": [
+        "accusons la réception",
+        "accusez réception",
+        "accusons recevoir"
+      ],
+      "strict": true,
+      "allowSpot": true
+    }
+  ]
+}
