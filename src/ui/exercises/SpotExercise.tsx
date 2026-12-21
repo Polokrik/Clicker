@@ -35,7 +35,7 @@ export function SpotExercise({ item, onAnswer }: ExerciseProps) {
         <>
           <div className="exercise-prompt">{STR.exercises.spotPrompt}</div>
           <div className="exercise-question">{sentence}</div>
-          <div className="exercise-hint">{item.translation}</div>
+          <div className="exercise-hint">{item.example_translation}</div>
           <div className="choices two">
             <button onClick={() => judge(false)}>✓ {STR.exercises.spotCorrect}</button>
             <button onClick={() => judge(true)}>✗ {STR.exercises.spotMistake}</button>

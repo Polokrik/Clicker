@@ -156,7 +156,7 @@ export function QuickRoundScreen({ onClose }: { onClose: () => void }) {
               <ul className="missed-list">
                 {missed.slice(0, 6).map((m) => (
                   <li key={m.itemId}>
-                    <strong>{m.answer}</strong> <span>{m.gloss}</span>
+                    <strong>{m.answer}</strong> <span>{m.meaning ?? m.gloss}</span>
                   </li>
                 ))}
               </ul>
@@ -221,8 +221,19 @@ export function QuickRoundScreen({ onClose }: { onClose: () => void }) {
             setDx(0)
           }}
         >
-          <div className="swipe-gloss">{card.gloss}</div>
-          <div className="swipe-form">{card.form}</div>
+          {card.sentence ? (
+            <>
+              <div className="swipe-gloss">{card.meaning}</div>
+              <div className="swipe-sentence" lang="fr">
+                {card.sentence}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="swipe-gloss">{card.gloss}</div>
+              <div className="swipe-form">{card.form}</div>
+            </>
+          )}
         </div>
       )}
 

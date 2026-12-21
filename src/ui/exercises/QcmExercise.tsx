@@ -14,10 +14,26 @@ export function QcmExercise({ item, onAnswer }: ExerciseProps) {
     return buildChoices(item.word, pool, 3)
   }, [item.id, item.word, item.wrong])
 
+  // Carte de grammaire (accord, genre, mode…) : le sens seul ne suffit pas à choisir
+  // (« was born » → est né / est née ?). On montre la phrase et sa traduction.
+  const grammar = item.wrong.length >= 3
+  const [before, after] = item.cloze.split('___')
+
   return (
     <div className="exercise-card">
-      <div className="exercise-prompt">{STR.exercises.qcmPrompt}</div>
-      <div className="exercise-question">« {item.translation} »</div>
+      <div className="exercise-prompt">{grammar ? STR.exercises.qcmContextPrompt : STR.exercises.qcmPrompt}</div>
+      {grammar ? (
+        <>
+          <div className="exercise-question" lang="fr">
+            {before}
+            <span className="blank">____</span>
+            {after}
+          </div>
+          <div className="exercise-hint">{item.example_translation}</div>
+        </>
+      ) : (
+        <div className="exercise-question">« {item.translation} »</div>
+      )}
       <div className="choices">
         {choices.map((choice) => (
           <button key={choice} onClick={() => onAnswer({ correct: choice === item.word })}>

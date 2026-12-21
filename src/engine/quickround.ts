@@ -10,6 +10,12 @@ export interface QuickCard {
   match: boolean
   /** La bonne forme, pour la correction. */
   answer: string
+  /**
+   * Cartes de grammaire : la phrase avec la forme proposée, et sa traduction.
+   * Sans phrase, « est née » / « est né » seraient tous deux justes pour « was born ».
+   */
+  sentence?: string
+  meaning?: string
 }
 
 /**
@@ -23,11 +29,12 @@ export function makeQuickCard(
   rng: () => number = Math.random,
 ): QuickCard {
   const base = { itemId: item.id, gloss: item.translation, answer: item.word }
-  if (rng() < 0.5) return { ...base, form: item.word, match: true }
   if (item.wrong.length > 0) {
-    const form = item.wrong[Math.floor(rng() * item.wrong.length)]
-    return { ...base, form, match: false }
+    const ok = rng() < 0.5
+    const form = ok ? item.word : item.wrong[Math.floor(rng() * item.wrong.length)]
+    return { ...base, form, match: ok, sentence: item.cloze.replace('___', form), meaning: item.example_translation }
   }
+  if (rng() < 0.5) return { ...base, form: item.word, match: true }
   const pool = others.filter((o) => o.word !== item.word)
   if (pool.length === 0) return { ...base, form: item.word, match: true }
   return { ...base, form: pool[Math.floor(rng() * pool.length)].word, match: false }

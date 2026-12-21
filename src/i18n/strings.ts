@@ -30,6 +30,7 @@ const FR = {
   },
   exercises: {
     qcmPrompt: 'Comment dit-on…',
+    qcmContextPrompt: 'Quelle forme complète la phrase ?',
     clozePrompt: 'Complète la phrase :',
     typePrompt: 'Écris en {lang} :',
     typePlaceholder: 'Tape ta réponse…',
@@ -304,7 +305,7 @@ const FR = {
   quick: {
     button: 'Manche rapide (60 s)',
     title: 'Manche rapide',
-    rules: 'La forme correspond-elle au sens ? Balaie à droite si oui, à gauche si non. 60 secondes, autant de cartes que tu peux.',
+    rules: 'La phrase est-elle correcte (ou la forme correspond-elle au sens) ? Balaie à droite si oui, à gauche si non. 60 secondes, autant de cartes que tu peux.',
     go: 'C’est parti',
     yes: 'Oui',
     no: 'Non',
@@ -415,6 +416,7 @@ const EN: typeof FR = {
   },
   exercises: {
     qcmPrompt: 'How do you say…',
+    qcmContextPrompt: 'Which form completes the sentence?',
     clozePrompt: 'Complete the sentence:',
     typePrompt: 'Type it in {lang}:',
     typePlaceholder: 'Type your answer…',
@@ -689,7 +691,7 @@ const EN: typeof FR = {
   quick: {
     button: 'Quick round (60 s)',
     title: 'Quick round',
-    rules: 'Does the form match the meaning? Swipe right for yes, left for no. 60 seconds, as many cards as you can.',
+    rules: 'Is the sentence correct (or does the form match the meaning)? Swipe right for yes, left for no. 60 seconds, as many cards as you can.',
     go: 'Let’s go',
     yes: 'Yes',
     no: 'No',

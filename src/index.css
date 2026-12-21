@@ -854,3 +854,8 @@ button {
 .oral-points, .oral-check { padding-left: 18px; font-size: 0.88rem; line-height: 1.55; margin: 6px 0 12px; }
 .oral-check { list-style: none; padding-left: 0; display: grid; gap: 6px; }
 .oral-audio { width: 100%; margin: 10px 0; }
+
+.swipe-sentence { font-size: 1.25rem; font-weight: 600; line-height: 1.4; color: var(--gold-300); }
+.missed-example { font-size: 0.85rem; font-style: italic; }
+.missed-translation { font-size: 0.78rem; color: var(--steel-200); }
+.missed-list li { margin-bottom: 6px; }

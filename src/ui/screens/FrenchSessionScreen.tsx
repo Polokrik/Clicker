@@ -96,7 +96,9 @@ export function FrenchSessionScreen({ onClose }: { onClose: () => void }) {
               <ul className="missed-list">
                 {missed.map((m) => (
                   <li key={m.id}>
-                    <strong>{m.chunk}</strong> <span>{m.translation}</span>
+                    <strong>{m.chunk}</strong>
+                    <div className="missed-example" lang="fr">{m.example}</div>
+                    <div className="missed-translation">{m.example_translation}</div>
                   </li>
                 ))}
               </ul>

@@ -9,9 +9,10 @@ const item = (id: string, word: string, wrong: string[] = []): Item =>
   }) as Item
 
 describe('quick round', () => {
-  it('vrai : la bonne forme', () => {
-    const c = makeQuickCard(item('1', 'un problème', ['une problème']), [], () => 0.1)
-    expect(c).toMatchObject({ match: true, form: 'un problème', answer: 'un problème' })
+  it('vrai : la bonne forme, dans sa phrase (contexte nécessaire pour la grammaire)', () => {
+    const it1 = { ...item('1', 'un problème', ['une problème']), cloze: "Il y a ___ ici.", example_translation: 'There is a problem here.' }
+    const c = makeQuickCard(it1, [], () => 0.1)
+    expect(c).toMatchObject({ match: true, form: 'un problème', sentence: 'Il y a un problème ici.', meaning: 'There is a problem here.' })
   })
 
   it('faux : une mauvaise réponse type quand elle existe', () => {
