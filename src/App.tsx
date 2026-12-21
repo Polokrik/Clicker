@@ -14,21 +14,26 @@ import { VeinsScreen } from './ui/screens/VeinsScreen'
 import { WorkshopScreen } from './ui/screens/WorkshopScreen'
 import { LessonScreen } from './ui/screens/LessonScreen'
 import { PlacementScreen } from './ui/screens/PlacementScreen'
+import { CivicScreen } from './ui/screens/CivicScreen'
 import { QuickRoundScreen } from './ui/screens/QuickRoundScreen'
 import { ChallengeScreen, type ChallengeStart } from './ui/screens/ChallengeScreen'
 import { challengeFromHash } from './engine/challenge'
 import { WelcomeBackModal } from './ui/WelcomeBackModal'
 
-type Tab = 'forge' | 'rack' | 'veins' | 'workshop'
+type Tab = 'forge' | 'rack' | 'veins' | 'workshop' | 'civic'
 
 /** En mode étude, des icônes neutres (révision, progrès, leçons, réglages). */
-const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop' }
+const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop', civic: 'civic' }
 
-const TABS: { id: Tab }[] = [{ id: 'forge' }, { id: 'rack' }, { id: 'veins' }, { id: 'workshop' }]
+const GAME_TABS: Tab[] = ['forge', 'rack', 'veins', 'workshop']
+/** Parcours étude : l'examen civique en premier, puis la langue. */
+const STUDY_TABS: Tab[] = ['civic', 'forge', 'rack', 'veins', 'workshop']
+const TABS = isStudy ? STUDY_TABS : GAME_TABS
 
 export default function App() {
   const { loaded, init, player, lesson, tickPassive } = useGame()
-  const [tab, setTab] = useState<Tab>('forge')
+  const [tab, setTab] = useState<Tab>(isStudy ? 'civic' : 'forge')
+  const [civicFocus, setCivicFocus] = useState(false)
   // Lien de défi reçu (#c=…), uniquement si son pack existe.
   const [incoming] = useState(() => {
     const c = challengeFromHash(location.hash)
@@ -119,6 +124,7 @@ export default function App() {
               onOpenQuick={() => setQuickOpen(true)}
             />
           )}
+          {tab === 'civic' && <CivicScreen onFocus={setCivicFocus} />}
           {tab === 'rack' && <RackScreen />}
           {tab === 'veins' && <VeinsScreen />}
           {tab === 'workshop' && <WorkshopScreen
@@ -130,16 +136,16 @@ export default function App() {
         </>
       )}
 
-      {!lesson && !placementOpen && !challenge && !quickOpen && (
+      {!lesson && !placementOpen && !challenge && !quickOpen && !(tab === 'civic' && civicFocus) && (
         <nav className="tabbar">
-          {TABS.map(({ id }) => (
+          {TABS.map((id) => (
             <button
               key={id}
               className={tab === id ? 'active' : ''}
               onClick={() => setTab(id)}
             >
               <TabIcon name={isStudy ? STUDY_ICON[id] : id} />
-              {STR.tabs[id]}
+              {id === 'civic' ? STR.civic.tab : STR.tabs[id]}
               {id === 'forge' && dueCount > 0 && <span className="badge">{dueCount}</span>}
             </button>
           ))}

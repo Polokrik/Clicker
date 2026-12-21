@@ -62,6 +62,11 @@ export interface PlayerState {
   /** Historique du jour pour la limite new_per_day. */
   newIntroducedToday: { date: string; count: number }
   stats: { reviewsTotal: number; reviewsCorrect: number; sessionStart: number }
+  /** Examen civique (parcours étude) : mémoire par exercice et historique des examens blancs. */
+  civic?: {
+    items: Record<string, ItemState>
+    mocks: { date: number; correct: number; total: number; passed: boolean; durationMs: number; byDomain: Record<string, { correct: number; total: number }> }[]
+  }
   /** Dernier test de niveau (optionnel : absent sur les anciennes sauvegardes). */
   placement?: {
     date: number

@@ -68,6 +68,10 @@ déposer un nouveau dossier de pack, zéro changement de code.
   items Trempés+ (enclume, plafond hors-ligne étendu par la cheminée).
   Les upgrades n'achètent jamais de la connaissance.
 
+### Parcours citoyenneté
+
+Référentiel de l'examen civique, sources officielles et état d'avancement : [`docs/citizenship/README.md`](docs/citizenship/README.md).
+
 ### Illustrations
 
 Les PNG d'origine sont dans `art-src/` (hors site déployé). `python3 scripts/optimize-art.py`

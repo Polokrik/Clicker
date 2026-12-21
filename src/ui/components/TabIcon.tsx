@@ -11,6 +11,8 @@ const PATHS: Record<string, string> = {
   // parcours étude : flèches de révision, barres de progrès, livre ouvert
   review: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
   progress: 'M5 20v-8M12 20V6M19 20v-11',
+  // fronton : institutions
+  civic: 'M4 20h16M6 17v-6M10 17v-6M14 17v-6M18 17v-6M3 10l9-6 9 6z',
   lessons: 'M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5zM12 6.5v13',
 }
 

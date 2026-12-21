@@ -1,0 +1,1831 @@
+{
+  "source_id": "SRC-QUESTIONS",
+  "sha256": "482f5d9f91f0fd33e0726800022c66bd6bac6f8edadd0a2492820a7b5eb2bed6",
+  "bytes": 324368,
+  "imported_at": "2026-12-21",
+  "note": "Intitulés officiels publiés, sans propositions ni corrigés officiels. Les entrées 'manual_from_image' sont des transcriptions à revérifier.",
+  "counts": {
+    "principes_valeurs": 38,
+    "institutions_politique": 57,
+    "droits_devoirs": 37,
+    "histoire_geo_culture": 83,
+    "societe_francaise": 44
+  },
+  "extraction_issues": [],
+  "items": [
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Complétez les paroles de la Marseillaise \"Allons enfants de la patrie...\"",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-001"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Dans le cadre d'un entretien d'embauche, que peut-on demander au candidat ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-002"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Déclarer ses revenus aux services fiscaux est :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-003"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "En France, les impôts permettent de financer les dépenses publiques. Quelle proposition est correcte ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-004"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "La liberté d'association est :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-005"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "La liberté d'expression sur les réseaux sociaux en France est :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-006"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Lequel de ces prénoms évoque un symbole de la République ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-007"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Lequel de ces symboles représente la République française ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-008"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Où peut-on voir la devise de la République ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-009"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Lesquels sont des symboles officiels de la République française ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-010"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Peut-on brûler publiquement un drapeau français ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-011"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Quand la sécurité sociale a-t-elle été établie en France ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-012"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que commémore la fête nationale ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-013"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que porte Marianne sur la tête ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-014"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Quel symbole de la République peut-on voir sur les maillots de l'équipe de France de football ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-015"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Quelle est la devise de la République française ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-016"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Qu'est-ce que la liberté d'association ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-017"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Qu'est-ce qu'une liberté ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-018"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Sur quel document peut-on voir Marianne ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-019"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Une des valeurs de la devise républicaine est l'Égalité. Qu'est-ce que cela signifie ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-020"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Une personne peut-elle changer librement de religion en France ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-021"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que peut faire un usager du service public dans une mairie ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-022"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "En France, il est possible pour l'État de financer :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-023"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "En quelle année la loi de séparation des Églises et de l'État a-t-elle été votée ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-024"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que dit la loi de 1905 ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-025"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que garantit le principe de laïcité ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-026"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Quel jour célèbre-t-on officiellement la laïcité en France ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-027"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Que signifie le mot \"fraternité\" dans la devise française ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-principes_valeurs-028"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Selon la Constitution, la France est une République...",
+      "extraction": "manual_from_image",
+      "id": "OFF-principes_valeurs-029"
+    },
+    {
+      "page": 1,
+      "domain": "principes_valeurs",
+      "text": "Selon le principe de laïcité, que signifie la neutralité de l'État ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-principes_valeurs-030"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Quel symbole religieux peut être porté dans une école publique dans le respect de la laïcité ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-031"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Quel terme désigne précisément la haine ou les préjugés contre les Juifs ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-032"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Quel texte est considéré comme le texte fondateur de la laïcité ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-033"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Quelle institution française doit rester neutre en matière de religion ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-034"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Qu'est-ce que la laïcité ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-035"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "À l'école, la charte de la laïcité permet de :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-036"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Qui doit respecter et veiller à la neutralité religieuse dans les services publics ?",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-037"
+    },
+    {
+      "page": 2,
+      "domain": "principes_valeurs",
+      "text": "Une personne déclare ne croire en aucun dieu. On peut dire :",
+      "extraction": "text",
+      "id": "OFF-principes_valeurs-038"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Comment est désigné le Premier ministre ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-001"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui peut se présenter aux élections présidentielles ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-002"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "À qui appartient la souveraineté nationale ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-003"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui est élu lors des élections municipales ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-004"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "L'inscription sur les listes électorales est :",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-005"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelle condition est nécessaire pour voter aux élections présidentielles ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-006"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelle condition faut-il remplir pour être candidat aux élections municipales ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-007"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Parmi ces autorités, laquelle est élue ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-008"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelles sont les fonctions du maire ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-009"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui peut se présenter aux élections présidentielles ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-010",
+      "duplicate_of": "OFF-institutions_politique-002"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Une personne, n'ayant pas d'accès à internet, veut s'inscrire sur les listes électorales pour pouvoir voter aux prochaines élections politiques. Où peut-elle s'inscrire ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-011"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "À quel âge peut-on devenir électeur ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-012"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "En France, est-ce obligatoire de voter ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-013"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "A-t-on le droit de ne pas respecter une loi ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-014"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Comment sont désignés les députés ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-015"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui vote les lois ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-016"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "La séparation des pouvoirs est un principe fondamental. Quels sont les trois pouvoirs concernés ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-017"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qu'est-ce que l'État de droit ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-018"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelles sont les durées du mandat du conseil municipal et du maire ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-019"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui est élu lors des élections législatives ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-020"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelle est la durée du mandat du Président de la République française ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-021"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelle est la durée du mandat des députés ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-022"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Quelle est la durée du mandat des sénateurs ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-023"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui dirige l'action du gouvernement ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-024"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "En France, est-ce possible d'adhérer à un parti politique ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-025"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui sanctionne l'auteur d'un vol ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-026"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui gère les collèges publics ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-027"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Qui gère les écoles primaires et maternelles publiques ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-028"
+    },
+    {
+      "page": 3,
+      "domain": "institutions_politique",
+      "text": "Comment sont désignés les maires ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-029"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quelle collectivité territoriale est responsable des transports régionaux ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-030"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quelle est l'une des voies possibles pour modifier la Constitution ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-031"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Qui assure l'intérim du président de la République en cas de décès ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-032"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est le rôle du Conseil constitutionnel ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-033"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quelle condition est obligatoire pour se présenter à l'élection présidentielle ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-034"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Combien y a-t-il de départements en France ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-035"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Comment est organisé le découpage administratif de la France ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-036"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Qui représente l'État dans un département ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-037"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est le rôle du Président de la République ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-038"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est le rôle du Premier ministre ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-039"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est le rôle du Défenseur des droits ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-040"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "En quelle année la citoyenneté européenne a-t-elle été créée ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-041"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Qui a composé l'hymne de l'Union européenne ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-042"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quand est célébrée la journée de l'Europe ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-043"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Où est le siège de la Banque centrale européenne ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-044"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Où est le siège de la Commission européenne ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-045"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Qui siège au Parlement européen ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-046"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Combien d'États font partie de l'Union européenne au 1er janvier 2025 ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-047"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "En quelle année le traité de Maastricht, qui marque la fondation de l'Union européenne, a-t-il été signé ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-048"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel traité concerne la construction de l'Union européenne ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-049"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel État a quitté l'Union Européenne en 2020 ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-050"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est l'hymne de l'Union Européenne ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-051"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "De quoi est composé le drapeau européen ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-052"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Qui élit les députés européens ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-053"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Où est le siège du Parlement européen ?",
+      "extraction": "text",
+      "id": "OFF-institutions_politique-054"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quel est le dernier État à avoir intégré l'Union Européenne en 2013 ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-institutions_politique-055"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Les citoyens de l'Union européenne peuvent-ils voter aux élections locales dans un autre État de l'Union ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-institutions_politique-056"
+    },
+    {
+      "page": 4,
+      "domain": "institutions_politique",
+      "text": "Quelle est la devise de l'Union européenne ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-institutions_politique-057"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "À quoi sert le droit de grève ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-001"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Au nom de quoi l'État justifie-t-il la restriction des droits ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-002"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Laquelle de ces citations est inscrite dans la Déclaration des Droits de l'Homme et du Citoyen de 1789 ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-003"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "L'article 4 de la Déclaration des droits de l'homme et du citoyen affirme que \"la liberté consiste à pouvoir faire tout ce qui ne nuit pas à autrui\". Qu'est-ce que cela signifie ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-004"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Que dit l'article 1er de la Constitution française ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-005"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Que garantit la liberté de la presse ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-006"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Que permet la liberté de circulation ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-007"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Que signifie être citoyen d'un État ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-008"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Que sont les droits fondamentaux ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-009"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Quel droit protège une personne contre une arrestation arbitraire ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-010"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Quel est le texte fondateur établissant les droits et les devoirs de chaque citoyen ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-011"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Quel texte affirme que tous les hommes naissent libres et égaux en droits ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-012"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Quelle situation est une atteinte à la dignité humaine ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-013"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Qu'est-ce que la liberté d'expression ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-014"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Suite à une interpellation par la police, il est possible de :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-015"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Tous les citoyens français ont-ils une religion ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-016"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "À quel âge est la majorité numérique en France ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-017"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Dans lequel de ces endroits est-on autorisé à fumer ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-018"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "En France, la conduite sans permis d'une moto est :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-019"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "En quoi consiste le devoir de solidarité ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-020"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Est-ce légal d'être marié à plusieurs personnes en même temps ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-021"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Est-ce obligatoire de déclarer ses impôts chaque année en France ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-022"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Est-il obligatoire de porter secours à une personne en danger ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-023"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Être juré d'assises est :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-024"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "La vente d'alcool en France est interdite aux personnes de moins de :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-025"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Le non-respect du code de la route est :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-026"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Lequel de ces crimes ou délits peut entrainer la privation des droits civils et politiques par un juge ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-027"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Pour obtenir une carte d'identité, il faut :",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-028"
+    },
+    {
+      "page": 5,
+      "domain": "droits_devoirs",
+      "text": "Pour quel motif peut-on limiter la liberté d'expression ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-029"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Que doit faire un citoyen s'il est appelé à être juré dans un procès d'assises ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-030"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Quel est l'âge de la majorité civile en France ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-031"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Quel est l'un des devoirs principaux d'un citoyen français ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-032"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Quelle est l'infraction la plus grave ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-033"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Qu'est-ce que la citoyenneté numérique ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-034"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Qu'est-ce que le devoir de mémoire ?",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-035"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Une personne est privée de ses droits civils et politiques pendant 5 ans suite à une condamnation. Parmi ces propositions laquelle est correcte ? Pendant 5 ans,...",
+      "extraction": "text",
+      "id": "OFF-droits_devoirs-036"
+    },
+    {
+      "page": 6,
+      "domain": "droits_devoirs",
+      "text": "Qui peut être appelé à faire partie d'un jury d'assises en France ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-droits_devoirs-037"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Parmi ces textes, lequel a été adopté sous Napoléon Ier ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-001"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Qui a été président de la Ve République ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-002"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Que signifie la date du 14 juillet pour les Français ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-003"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Lequel de ces pays est un pays fondateur de l'Union Européenne ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-004"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Dans quelle région est située une partie des plages du débarquement ayant permis d'engager la libération de la France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-005"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Dans quelle ville les rois de France étaient-ils couronnés ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-006"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quel roi de France a été guillotiné pendant la Révolution française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-007"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "En quelle année a débuté la Révolution française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-008"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "En quelle année Napoléon Ier est-il devenu empereur ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-009"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Lequel de ces personnages a un lien avec la République française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-010"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "De quand date l'appel à la résistance du général de Gaulle ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-011"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Qu'est-ce que la Shoah ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-012"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quel pays a été une colonie française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-013"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Depuis quand les Français élisent-ils le président de la République au suffrage universel direct ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-014"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "En quelle année l'Union européenne a-t-elle été fondée?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-015"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quand a eu lieu la Seconde guerre mondiale ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-016"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quand a eu lieu la Première guerre mondiale ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-017"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Sous quel président a été abolie la peine de mort en France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-018"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Que célèbre-t-on le 8 mai ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-019"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle est la première étape de la construction européenne en 1951 ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-020"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était une figure de la Résistance française pendant la Seconde Guerre mondiale ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-021"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Le 11 novembre est un jour férié. À quoi correspond cette date ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-022"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Depuis quand l'esclavage a-t-il été aboli en France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-023"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Qui a aboli l'esclavage en France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-024"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Depuis quelle année l'école publique est-elle gratuite ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-025"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "En 1944, qu'est-ce qui a changé pour les femmes ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-026"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est l'objectif des lois scolaires de la IIIe République ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-027"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Pourquoi l'année 1958 est importante pour la France ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-028"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Simone Veil est une figure importante de l'histoire française. Elle a notamment :",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-029"
+    },
+    {
+      "page": 7,
+      "domain": "histoire_geo_culture",
+      "text": "Qui a rendu l'école gratuite, laïque et obligatoire ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-030"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle organisation a été créée en 1945 après la Seconde Guerre mondiale ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-031"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "En quelle année l'euro est-il devenu la monnaie officielle de la France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-032"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Lors de la seconde guerre mondiale, à quelle date la ville de Paris a-t-elle été libérée ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-033"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel était le principal port français impliqué dans la traite négrière au XVIIIe siècle ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-034"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel célèbre philosophe des Lumières a dénoncé l'esclavage ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-035"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel peintre est français ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-036"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel plat est une spécialité de la cuisine française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-037"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Marie Curie ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-038"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui a peint \"La liberté guidant le peuple\" ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-039"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Dans quel grand musée parisien est exposée la Joconde ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-040"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel château célèbre se trouve près de Paris et symbolise le pouvoir royal de Louis XIV ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-041"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Où peut-on voir des peintures préhistoriques en France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-042"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel peintre célèbre a peint les Nymphéas ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-043"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Pendant quelles journées peut-on visiter gratuitement des lieux culturels en France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-044"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Que symbolise le 1er mai ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-045"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Monsieur Rouget de Lisle ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-046"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "À quelle occasion a été construite la Tour Eiffel ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-047"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle chaîne de montagnes est située entre la France et l'Italie ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-048"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Molière ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-049"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Charles Baudelaire ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-050"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était George Sand ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-051"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Simone de Beauvoir ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-052"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Albert Camus ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-053"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Marguerite Yourcenar ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-054"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Paul Cézanne ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-055"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Auguste Rodin ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-056"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était un célèbre compositeur français ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-057"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Qui était Auguste Renoir ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-058"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quel musée est situé à Paris ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-059"
+    },
+    {
+      "page": 8,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle œuvre a été écrite par Victor Hugo ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-060"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel monument historique se trouve sur une île en Normandie ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-061"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle ville française fait partie des 10 plus grandes métropoles du pays ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-062"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle île fait partie des Antilles françaises ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-063"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle île est française ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-064"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle est la plus haute montagne de France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-065"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle île française est située dans l'océan indien ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-066"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel département français a une frontière avec le Brésil ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-067"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "De quelle ville française décolle la fusée Ariane ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-068"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle mer ou océan borde la France métropolitaine ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-069"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle île est un département d'outre-mer français ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-070"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Qu'est-ce que la France d'outre-mer ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-071"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle est la population approximative de la France en 2025 ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-072"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est le principal port maritime de France ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-073"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Combien y a-t-il de régions en France métropolitaine ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-074"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle île française se trouve au sud-est du continent africain ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-075"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est le chef-lieu de la région Auvergne-Rhône-Alpes ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-076"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est le chef-lieu de la région Bretagne ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-077"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est le chef-lieu de la région Provence-Alpes-Côte d'Azur ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-078"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel est le 101ème département français depuis 2011 ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-079"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle région française est réputée pour ses stations de ski ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-080"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quel fleuve traverse Paris ?",
+      "extraction": "text",
+      "id": "OFF-histoire_geo_culture-081"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle mer se situe entre la France et l'Angleterre ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-082"
+    },
+    {
+      "page": 9,
+      "domain": "histoire_geo_culture",
+      "text": "Quelle chaîne de montagnes est située entre la France et l'Espagne ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-histoire_geo_culture-083"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Où faut-il déclarer la naissance d'un enfant ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-001"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quelle action peut réaliser le locataire d'un logement sans l'autorisation du propriétaire ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-002"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quel mariage est reconnu légalement ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-003"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Le stationnement sur une place réservée aux personnes handicapées :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-004"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Si une machine à laver est cassée, il est possible de :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-005"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Dans quel cas faut-il déclarer son enfant au service d'état civil ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-006"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quand faut-il déclarer son enfant au service d'état civil ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-007"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quel numéro d'urgence permet d'appeler la police ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-008"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quel numéro d'urgence permet d'appeler le SAMU ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-009"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Auprès de quelle institution les parents peuvent inscrire leurs enfants à l'école publique ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-010"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "En cas de divorce, qui exerce l'autorité parentale ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-011"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quelle aide permet aux personnes qui ont des difficultés financières d'avoir un avocat ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-012"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Qui peut demander le divorce de personnes mariées ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-013"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Auprès de quel organisme faut-il demander le remboursement des frais de santé ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-014"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "La contraception :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-015"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "À quoi sert la carte Vitale ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-016"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "À quoi sert une mutuelle santé ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-017"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Qu'est-ce que le tiers payant ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-018"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "L'inscription à l'Assurance maladie est :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-019"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "L'avortement est-il possible en France ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-020"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Travailler sans être déclaré est :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-021"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Qu'est-ce que le SMIC ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-022"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quelle est la première démarche à réaliser pour chercher un emploi ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-023"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quelle est la durée légale du temps de travail par semaine ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-024"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Qui peut demander un congé parental d'éducation ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-025"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Une personne étrangère, en situation régulière, peut créer son entreprise :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-026"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Une femme peut-elle créer son entreprise ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-027"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quels sont les textes qui définissent les règles au travail ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-028"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Quelles sont les affaires traitées par le conseil de prud'hommes ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-029"
+    },
+    {
+      "page": 10,
+      "domain": "societe_francaise",
+      "text": "Qu'est-ce que le principe de confidentialité dans le domaine de la santé ?",
+      "extraction": "manual_from_image",
+      "id": "OFF-societe_francaise-030"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Qui a le droit de se syndiquer ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-031"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Est-il possible de licencier une femme enceinte ou en congé maternité, en raison de sa grossesse ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-032"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "L'instruction des enfants est obligatoire de :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-033"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Des parents ne respectent pas l'obligation d'instruction pour leurs enfants. Quelle sanction maximale risquent-ils ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-034"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Quelle est la définition de l'autorité parentale ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-035"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Quel motif d'absence est accepté par l'école ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-036"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Jusqu'à quel âge l'école est-elle obligatoire ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-037"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "À quel âge commence l'instruction obligatoire des enfants ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-038"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Comment s'appellent les établissements scolaires que les élèves intègrent après l'école élémentaire ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-039"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "En tant que parent d'élève, il est possible de :",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-040"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Quelle instruction est prévue pour les enfants qui ne parlent pas français ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-041"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "S'agissant de l'accueil des enfants en situation de handicap à l'école, laquelle des propositions est vraie ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-042"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Depuis le 1er juillet 2021, quelle est la durée du congé paternité ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-043"
+    },
+    {
+      "page": 11,
+      "domain": "societe_francaise",
+      "text": "Est-ce possible de punir physiquement ses enfants ?",
+      "extraction": "text",
+      "id": "OFF-societe_francaise-044"
+    }
+  ]
+}

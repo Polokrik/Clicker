@@ -83,6 +83,8 @@ interface GameState {
   setNewPerDay: (n: number) => void
   finishPlacement: (placement: NonNullable<PlayerState['placement']>) => void
   addSparks: (n: number) => void
+  answerCivic: (exerciseId: string, correct: boolean) => void
+  recordCivicMock: (mock: NonNullable<PlayerState['civic']>['mocks'][number]) => void
 }
 
 function freshPlayer(): PlayerState {
@@ -375,6 +377,24 @@ export const useGame = create<GameState>((set, get) => {
     quitLesson: () => {
       set({ lesson: null })
       get().refreshQueue()
+    },
+
+    answerCivic: (exerciseId, correct) => {
+      const { player } = get()
+      const civic = player.civic ?? { items: {}, mocks: [] }
+      const prev = civic.items[exerciseId] ?? newItemState()
+      const next = applyReview(prev, correct ? Rating.Good : Rating.Again)
+      const updated: PlayerState = { ...player, civic: { ...civic, items: { ...civic.items, [exerciseId]: next } } }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    recordCivicMock: (mock) => {
+      const { player } = get()
+      const civic = player.civic ?? { items: {}, mocks: [] }
+      const updated: PlayerState = { ...player, civic: { ...civic, mocks: [...civic.mocks, mock].slice(-20) } }
+      set({ player: updated })
+      void persistSave(updated)
     },
 
     addSparks: (n) => {
