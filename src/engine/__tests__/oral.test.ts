@@ -22,3 +22,14 @@ describe('audio de compréhension orale', () => {
     for (const d of listeningDocs) if (d.audio) expect(files, d.id).toContain(d.audio)
   })
 })
+
+describe('épreuve de compréhension orale (format TCF)', () => {
+  it('25 questions, niveaux croissants, documents groupés', async () => {
+    const { buildGroupedTest } = await import('../reading')
+    const items = buildGroupedTest(listeningDocs, 25)
+    expect(items).toHaveLength(25)
+    const lv = items.map((i) => ['A2', 'B1', 'B2'].indexOf(i.text.level))
+    expect([...lv].sort((a, b) => a - b)).toEqual(lv)
+    expect(new Set(items.map((i) => i.text.id)).size).toBe(listeningDocs.length)
+  })
+})

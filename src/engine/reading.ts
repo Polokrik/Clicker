@@ -25,8 +25,20 @@ export interface TestItem {
  * on retire des questions au hasard en gardant au moins une question par texte.
  */
 export function buildReadingTest(texts: ReadingText[], count: number, rng: () => number = Math.random): TestItem[] {
-  const ordered = [...texts].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level))
-  const items: TestItem[] = ordered.flatMap((text) => text.questions.map((question) => ({ text, question })))
+  return buildGroupedTest(texts, count, rng) as TestItem[]
+}
+
+/**
+ * Version générique (textes ou documents sonores) : supports triés par niveau, questions
+ * d'un même support groupées, réduction aléatoire en gardant au moins une question par support.
+ */
+export function buildGroupedTest<S extends { id: string; level: string; questions: Q[] }, Q>(
+  sources: S[],
+  count: number,
+  rng: () => number = Math.random,
+): { text: S; question: Q }[] {
+  const ordered = [...sources].sort((a, b) => LEVELS.indexOf(a.level as 'A2') - LEVELS.indexOf(b.level as 'A2'))
+  const items = ordered.flatMap((text) => text.questions.map((question) => ({ text, question })))
   while (items.length > count) {
     const removable = items
       .map((it, i) => ({ it, i }))
@@ -44,7 +56,10 @@ export interface ReadingScore {
   bySkill: Record<string, { correct: number; total: number }>
 }
 
-export function scoreReading(items: TestItem[], answers: (string | null)[]): ReadingScore {
+export function scoreReading(
+  items: { text: { level: string }; question: { answer: string; skill: string } }[],
+  answers: (string | null)[],
+): ReadingScore {
   const s: ReadingScore = { correct: 0, total: items.length, byLevel: {}, bySkill: {} }
   items.forEach(({ text, question }, i) => {
     const ok = answers[i] === question.answer

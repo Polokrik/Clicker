@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { STR } from '../../i18n/strings'
+import { useGame } from '../../store/gameStore'
+import { buildGroupedTest, scoreReading, type ReadingScore } from '../../engine/reading'
 import { listeningDocs, speakingPrompts, type ListeningDoc, type SpeakingPrompt } from '../../oral'
 
-type View = { kind: 'home' } | { kind: 'listen'; id: string } | { kind: 'speak'; id: string }
+type View = { kind: 'home' } | { kind: 'listen'; id: string } | { kind: 'speak'; id: string } | { kind: 'test' }
 
 /**
  * Lecture d'un document : le MP3 s'il existe, sinon la voix du téléphone, segment par
@@ -52,6 +54,7 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
   const home = () => setView({ kind: 'home' })
   if (view.kind === 'listen') return <Listen doc={listeningDocs.find((d) => d.id === view.id)!} onDone={home} />
   if (view.kind === 'speak') return <Speak p={speakingPrompts.find((p) => p.id === view.id)!} onDone={home} />
+  if (view.kind === 'test') return <ListeningTest onDone={home} />
 
   return (
     <div className="screen civic">
@@ -62,6 +65,9 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
       <p className="civic-disclaimer">{STR.oral.disclaimer}</p>
       <section className="shop-section">
         <h2>{STR.oral.listening}</h2>
+        <button className="primary-btn" style={{ marginBottom: 10 }} onClick={() => setView({ kind: 'test' })}>
+          {STR.oral.testTcf}
+        </button>
         {[...listeningDocs].sort((a, b) => a.level.localeCompare(b.level)).map((d) => (
           <button key={d.id} className="civic-notion" onClick={() => setView({ kind: 'listen', id: d.id })}>
             <span className="civic-notion-title" lang="fr">
@@ -307,6 +313,157 @@ function Speak({ p, onDone }: { p: SpeakingPrompt; onDone: () => void }) {
           </div>
         </>
       )}
+    </div>
+  )
+}
+
+const CO_TEST = { questions: 25, minutes: 20 }
+
+/**
+ * Épreuve au format TCF : 25 questions en 20 min, documents de difficulté croissante,
+ * chacun entendu UNE seule fois, aucune correction ni transcription avant la fin.
+ */
+function ListeningTest({ onDone }: { onDone: () => void }) {
+  const { recordReadingTest } = useGame()
+  const [items] = useState(() =>
+    buildGroupedTest<ListeningDoc, ListeningDoc['questions'][number]>(listeningDocs, CO_TEST.questions),
+  )
+  const docs = useMemo(() => items.map((i) => i.text).filter((d, i, all) => all.indexOf(d) === i), [items])
+  // Ordre des propositions mélangé une fois (la bonne réponse est la 1re dans les données).
+  const [order] = useState(() =>
+    Object.fromEntries(items.map((i) => [i.question.id, [...i.question.choices].sort(() => Math.random() - 0.5)])),
+  )
+  const [docIndex, setDocIndex] = useState(0)
+  const [heard, setHeard] = useState<Record<string, 'playing' | 'done'>>({})
+  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [score, setScore] = useState<ReadingScore | null>(null)
+  const startedAt = useRef(Date.now())
+  const [now, setNow] = useState(Date.now())
+  const stop = useRef<() => void>(() => undefined)
+  const limit = CO_TEST.minutes * 60_000
+  const left = Math.max(0, limit - (now - startedAt.current))
+
+  function finish() {
+    stop.current()
+    const s = scoreReading(items, items.map((i) => answers[i.question.id] ?? null))
+    recordReadingTest({ date: Date.now(), format: 'tcf-co', correct: s.correct, total: s.total, durationMs: Date.now() - startedAt.current, byLevel: s.byLevel })
+    setScore(s)
+  }
+
+  useEffect(() => {
+    if (score) return
+    const t = setInterval(() => setNow(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [score])
+  useEffect(() => {
+    if (!score && left === 0) finish()
+  })
+  useEffect(() => () => stop.current(), [])
+
+  if (score) {
+    return (
+      <div className="screen civic">
+        <h2 className="civic-title">{STR.oral.testTitle}</h2>
+        <p className="civic-score">
+          <strong>
+            {score.correct}/{score.total}
+          </strong>
+        </p>
+        <p className="muted">{STR.reading.trainingOnly}</p>
+        <h3 className="civic-subtitle">{STR.reading.byLevel}</h3>
+        {Object.entries(score.byLevel).map(([k, r]) => (
+          <div key={k} className="rule-row">
+            <div className="rule-head">
+              <span>{k}</span>
+              <span>
+                {r.correct}/{r.total}
+              </span>
+            </div>
+            <div className="civic-bar" aria-hidden>
+              <span style={{ width: `${(100 * r.correct) / r.total}%` }} />
+            </div>
+          </div>
+        ))}
+        <h3 className="civic-subtitle">{STR.reading.corrections}</h3>
+        {items.map(({ text: d, question: q }) =>
+          answers[q.id] === q.answer ? null : (
+            <div key={q.id} className={`feedback ko civic-correction`} lang="fr" style={{ marginBottom: 12 }}>
+              <div className="civic-domain-label">{d.title}</div>
+              <h3>{q.prompt}</h3>
+              <div className="correction">{q.answer}</div>
+              <p className="civic-explanation">{q.explanation}</p>
+              <p className="muted">
+                {STR.reading.evidence} « {q.evidence} »
+              </p>
+            </div>
+          ),
+        )}
+        <button className="primary-btn" style={{ marginTop: 16 }} onClick={onDone}>
+          {STR.oral.back}
+        </button>
+      </div>
+    )
+  }
+
+  const doc = docs[docIndex]
+  const qs = items.filter((i) => i.text.id === doc.id).map((i) => i.question)
+  const state = heard[doc.id]
+  const last = docIndex === docs.length - 1
+  const clock = `${Math.floor(left / 60_000)}:${String(Math.floor((left % 60_000) / 1000)).padStart(2, '0')}`
+  const before = items.findIndex((i) => i.text.id === doc.id)
+  return (
+    <div className="screen civic">
+      <div className="lesson-header">
+        <span className="phase">
+          {STR.oral.testTitle} · {docIndex + 1}/{docs.length}
+        </span>
+        <span className="civic-timer">{clock}</span>
+      </div>
+      <div className="reading-kind">
+        {doc.kind} · {doc.level}
+      </div>
+      <button
+        className="primary-btn"
+        disabled={!!state}
+        onClick={() => {
+          setHeard((h) => ({ ...h, [doc.id]: 'playing' }))
+          stop.current = playDoc(doc, () => setHeard((h) => ({ ...h, [doc.id]: 'done' })))
+        }}
+      >
+        {state === 'playing' ? STR.oral.playing : state === 'done' ? STR.oral.heardOnce : `▶ ${STR.oral.playOnce}`}
+      </button>
+      {qs.map((q, i) => (
+        <div key={q.id} style={{ marginTop: 14 }}>
+          <div className="exercise-question reading-prompt" lang="fr">
+            {before + i + 1}. {q.prompt}
+          </div>
+          <div className="choices" lang="fr">
+            {order[q.id].map((c) => (
+              <button
+                key={c}
+                disabled={!state}
+                className={answers[q.id] === c ? 'selected' : ''}
+                aria-pressed={answers[q.id] === c}
+                onClick={() => setAnswers((a) => ({ ...a, [q.id]: c }))}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <button
+        className="primary-btn"
+        style={{ marginTop: 16 }}
+        disabled={!state}
+        onClick={() => {
+          stop.current()
+          if (last) finish()
+          else setDocIndex(docIndex + 1)
+        }}
+      >
+        {last ? STR.reading.finish : STR.oral.nextDoc}
+      </button>
     </div>
   )
 }
