@@ -18,6 +18,7 @@ import { CivicScreen } from './ui/screens/CivicScreen'
 import { FrenchSessionScreen } from './ui/screens/FrenchSessionScreen'
 import { ReadingScreen } from './ui/screens/ReadingScreen'
 import { WritingScreen } from './ui/screens/WritingScreen'
+import { OralScreen } from './ui/screens/OralScreen'
 import { QuickRoundScreen } from './ui/screens/QuickRoundScreen'
 import { ChallengeScreen, type ChallengeStart } from './ui/screens/ChallengeScreen'
 import { challengeFromHash } from './engine/challenge'
@@ -50,6 +51,7 @@ export default function App() {
   const [dailyOpen, setDailyOpen] = useState(false)
   const [readingOpen, setReadingOpen] = useState(false)
   const [writingOpen, setWritingOpen] = useState(false)
+  const [oralOpen, setOralOpen] = useState(false)
   const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen() && !incoming)
 
   useEffect(() => {
@@ -115,6 +117,8 @@ export default function App() {
         <LessonScreen />
       ) : challenge ? (
         <ChallengeScreen start={challenge} onClose={closeChallenge} />
+      ) : oralOpen ? (
+        <OralScreen onClose={() => setOralOpen(false)} />
       ) : writingOpen ? (
         <WritingScreen onClose={() => setWritingOpen(false)} />
       ) : readingOpen ? (
@@ -143,7 +147,7 @@ export default function App() {
           )}
           {tab === 'civic' && <CivicScreen onFocus={setCivicFocus} />}
           {tab === 'rack' && <RackScreen />}
-          {tab === 'veins' && <VeinsScreen onOpenReading={() => setReadingOpen(true)} onOpenWriting={() => setWritingOpen(true)} />}
+          {tab === 'veins' && <VeinsScreen onOpenReading={() => setReadingOpen(true)} onOpenWriting={() => setWritingOpen(true)} onOpenOral={() => setOralOpen(true)} />}
           {tab === 'workshop' && <WorkshopScreen
               onReplayTutorial={() => setTutorialOpen(true)}
               onOpenPlacement={() => setPlacementOpen(true)}
@@ -153,7 +157,7 @@ export default function App() {
         </>
       )}
 
-      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !readingOpen && !writingOpen && !(tab === 'civic' && civicFocus) && (
+      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !readingOpen && !writingOpen && !oralOpen && !(tab === 'civic' && civicFocus) && (
         <nav className="tabbar">
           {TABS.map((id) => (
             <button

@@ -786,7 +786,7 @@ button {
 .civic-domain-label { font-size: 0.75rem; color: var(--steel-200); margin-bottom: 6px; }
 .civic-question .exercise-question { font-size: 1.05rem; line-height: 1.45; text-align: left; }
 .civic-question .choices button { text-align: left; line-height: 1.35; }
-.civic-question .choices button.selected { border-color: var(--ember-500); box-shadow: inset 0 0 0 1px var(--ember-500); }
+.choices button.selected { border-color: var(--ember-500); box-shadow: inset 0 0 0 1px var(--ember-500); }
 .civic-correction { text-align: left; margin-top: 12px; }
 .civic-explanation { font-size: 0.88rem; line-height: 1.5; margin: 8px 0; }
 .civic-link { display: inline-block; font-size: 0.82rem; color: var(--ember-500); margin-top: 4px; }
@@ -803,8 +803,8 @@ button {
 .civic-acq.published { color: var(--st-shaky, #b7791f); }
 .civic-hash { font-size: 0.7rem; color: var(--steel-200); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.civic-question .choices button.is-right { border-color: var(--success); box-shadow: inset 0 0 0 2px var(--success); opacity: 1; }
-.civic-question .choices button.is-wrong { border-color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); opacity: 1; }
+.choices button.is-right { border-color: var(--success); box-shadow: inset 0 0 0 2px var(--success); opacity: 1; }
+.choices button.is-wrong { border-color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); opacity: 1; }
 .intro-other { margin-top: 14px; font-size: 0.8rem; color: var(--steel-200); text-decoration: underline; }
 .lang-title { line-height: 1.5; }
 .resting.forge-stage .miner { margin: min(27vh, 230px) auto 0; }
@@ -848,3 +848,9 @@ button {
 .writing-model ul { padding-left: 18px; font-size: 0.85rem; line-height: 1.5; }
 .writing-history { padding: 8px 0; border-bottom: 1px solid var(--steel-700); font-size: 0.85rem; }
 .writing-history p { white-space: pre-wrap; margin-top: 6px; color: var(--steel-200); }
+
+/* ── Oral ───────────────────────────────────────────────────────────────── */
+.oral-line { font-size: 0.9rem; line-height: 1.5; margin-bottom: 6px; }
+.oral-points, .oral-check { padding-left: 18px; font-size: 0.88rem; line-height: 1.55; margin: 6px 0 12px; }
+.oral-check { list-style: none; padding-left: 0; display: grid; gap: 6px; }
+.oral-audio { width: 100%; margin: 10px 0; }

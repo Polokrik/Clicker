@@ -1,0 +1,313 @@
+{
+  "note": "Scripts originaux, rédigés par l'application (brouillon). « audio » reste vide tant que l'enregistrement n'est pas généré : l'app lit alors le texte avec la voix du téléphone.",
+  "review_status": "draft",
+  "written_at": "2026-12-21",
+  "voices": {
+    "F1": "femme, voix posée",
+    "F2": "femme, voix plus jeune",
+    "M1": "homme, voix posée",
+    "M2": "homme, voix de journaliste"
+  },
+  "documents": [
+    {
+      "id": "gare-annonce",
+      "level": "A2",
+      "kind": "Annonce",
+      "title": "Annonce en gare",
+      "segments": [
+        {
+          "voice": "F1",
+          "text": "Mesdames et messieurs, le train TER numéro 8 6 4 2 à destination de Rouen, prévu au départ à 14 h 10, partira avec un retard d'environ vingt minutes. Il partira voie 3 au lieu de la voie 5. Nous vous prions de nous excuser pour la gêne occasionnée."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "gare-annonce-q1",
+          "skill": "detail",
+          "prompt": "De quelle voie le train partira-t-il ?",
+          "choices": [
+            "Voie 3.",
+            "Voie 5.",
+            "Voie 8.",
+            "Voie 10."
+          ],
+          "answer": "Voie 3.",
+          "explanation": "Le train part « voie 3 au lieu de la voie 5 ».",
+          "evidence": "Il partira voie 3 au lieu de la voie 5"
+        },
+        {
+          "id": "gare-annonce-q2",
+          "skill": "detail",
+          "prompt": "Quel est le problème annoncé ?",
+          "choices": [
+            "Un retard d'environ vingt minutes.",
+            "Le train est supprimé.",
+            "Le train part plus tôt.",
+            "La destination a changé."
+          ],
+          "answer": "Un retard d'environ vingt minutes.",
+          "explanation": "L'annonce parle d'un retard, pas d'une suppression.",
+          "evidence": "partira avec un retard d'environ vingt minutes"
+        }
+      ]
+    },
+    {
+      "id": "cabinet-message",
+      "level": "A2",
+      "kind": "Message vocal",
+      "title": "Message du cabinet médical",
+      "segments": [
+        {
+          "voice": "F2",
+          "text": "Bonjour, ici le cabinet du docteur Lemaire. Votre rendez-vous de jeudi 9 heures doit être déplacé, car le docteur sera absent. Nous vous proposons vendredi à 11 heures. Merci de nous rappeler au 04 76 12 34 56 pour confirmer. Bonne journée."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "cabinet-message-q1",
+          "skill": "intention",
+          "prompt": "Pourquoi le cabinet appelle-t-il ?",
+          "choices": [
+            "Pour changer l'heure du rendez-vous.",
+            "Pour annuler tous les rendez-vous de la semaine.",
+            "Pour donner des résultats d'analyse.",
+            "Pour demander un paiement."
+          ],
+          "answer": "Pour changer l'heure du rendez-vous.",
+          "explanation": "Le rendez-vous « doit être déplacé » et une autre date est proposée.",
+          "evidence": "Votre rendez-vous de jeudi 9 heures doit être déplacé"
+        },
+        {
+          "id": "cabinet-message-q2",
+          "skill": "detail",
+          "prompt": "Que doit faire la personne ?",
+          "choices": [
+            "Rappeler pour confirmer le nouveau rendez-vous.",
+            "Venir jeudi à 9 heures.",
+            "Envoyer un courriel.",
+            "Ne rien faire."
+          ],
+          "answer": "Rappeler pour confirmer le nouveau rendez-vous.",
+          "explanation": "Le message demande de rappeler « pour confirmer ».",
+          "evidence": "Merci de nous rappeler au 04 76 12 34 56 pour confirmer"
+        }
+      ]
+    },
+    {
+      "id": "mairie-dialogue",
+      "level": "B1",
+      "kind": "Dialogue",
+      "title": "À l'accueil de la mairie",
+      "segments": [
+        {
+          "voice": "M1",
+          "text": "Bonjour madame, je viens d'arriver dans la commune et je voudrais inscrire mon fils à l'école."
+        },
+        {
+          "voice": "F1",
+          "text": "Bonjour monsieur. Il faut d'abord remplir ce formulaire. Vous avez un justificatif de domicile récent ?"
+        },
+        {
+          "voice": "M1",
+          "text": "Oui, j'ai une facture d'électricité du mois dernier. Et son carnet de vaccination, il faut l'apporter ?"
+        },
+        {
+          "voice": "F1",
+          "text": "Oui, avec le livret de famille ou un acte de naissance. Ensuite, la mairie vous enverra un certificat d'inscription, et vous prendrez rendez-vous avec le directeur de l'école."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "mairie-dialogue-q1",
+          "skill": "detail",
+          "prompt": "Quel document le père a-t-il pour prouver son adresse ?",
+          "choices": [
+            "Une facture d'électricité.",
+            "Un contrat de travail.",
+            "Un passeport.",
+            "Une quittance de loyer."
+          ],
+          "answer": "Une facture d'électricité.",
+          "explanation": "Il répond qu'il a « une facture d'électricité du mois dernier ».",
+          "evidence": "j'ai une facture d'électricité du mois dernier"
+        },
+        {
+          "id": "mairie-dialogue-q2",
+          "skill": "detail",
+          "prompt": "Quelle est la dernière étape de l'inscription ?",
+          "choices": [
+            "Prendre rendez-vous avec le directeur de l'école.",
+            "Remplir le formulaire.",
+            "Faire vacciner l'enfant.",
+            "Payer les frais de scolarité."
+          ],
+          "answer": "Prendre rendez-vous avec le directeur de l'école.",
+          "explanation": "Après le certificat d'inscription, il faut voir le directeur.",
+          "evidence": "vous prendrez rendez-vous avec le directeur de l'école"
+        }
+      ]
+    },
+    {
+      "id": "radio-velo",
+      "level": "B1",
+      "kind": "Reportage",
+      "title": "Le vélo en ville",
+      "segments": [
+        {
+          "voice": "M2",
+          "text": "Dans notre ville, le nombre de cyclistes a doublé en cinq ans. Pour la municipalité, c'est le résultat des nouvelles pistes cyclables, plus larges et séparées des voitures. Mais tout le monde n'est pas satisfait : certains commerçants regrettent la disparition de places de stationnement devant leur magasin. La mairie promet un parking supplémentaire à l'entrée du centre d'ici l'été."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "radio-velo-q1",
+          "skill": "main_idea",
+          "prompt": "Selon la municipalité, pourquoi y a-t-il plus de cyclistes ?",
+          "choices": [
+            "Grâce aux nouvelles pistes cyclables séparées des voitures.",
+            "Parce que l'essence est plus chère.",
+            "Grâce à un parking à l'entrée du centre.",
+            "Parce que les commerçants l'ont demandé."
+          ],
+          "answer": "Grâce aux nouvelles pistes cyclables séparées des voitures.",
+          "explanation": "La municipalité attribue la hausse aux nouvelles pistes, « plus larges et séparées des voitures ».",
+          "evidence": "c'est le résultat des nouvelles pistes cyclables"
+        },
+        {
+          "id": "radio-velo-q2",
+          "skill": "detail",
+          "prompt": "Que regrettent certains commerçants ?",
+          "choices": [
+            "La disparition de places de stationnement.",
+            "Le bruit des vélos.",
+            "La fermeture du centre-ville.",
+            "Le prix des pistes cyclables."
+          ],
+          "answer": "La disparition de places de stationnement.",
+          "explanation": "« Mais » introduit l'avis des commerçants mécontents.",
+          "evidence": "certains commerçants regrettent la disparition de places de stationnement"
+        }
+      ]
+    },
+    {
+      "id": "interview-benevolat",
+      "level": "B2",
+      "kind": "Interview",
+      "title": "Une association d'aide alimentaire",
+      "segments": [
+        {
+          "voice": "F1",
+          "text": "Vous dirigez une association d'aide alimentaire. Qu'est-ce qui a changé ces dernières années ?"
+        },
+        {
+          "voice": "M1",
+          "text": "Le profil des personnes accueillies, surtout. Il y a dix ans, nous recevions principalement des personnes sans emploi. Aujourd'hui, nous voyons arriver des salariés, des étudiants, des retraités : des gens qui travaillent mais n'arrivent plus à finir le mois."
+        },
+        {
+          "voice": "F1",
+          "text": "Et vos bénévoles, eux, sont-ils assez nombreux ?"
+        },
+        {
+          "voice": "M1",
+          "text": "Paradoxalement, oui. Les jeunes retraités s'engagent beaucoup. Ce qui nous manque, ce sont plutôt des locaux adaptés et des véhicules pour récupérer les dons. Sans cela, nous devons refuser des marchandises, ce qui est absurde."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "interview-benevolat-q1",
+          "skill": "main_idea",
+          "prompt": "Selon le responsable, qu'est-ce qui a surtout changé ?",
+          "choices": [
+            "Le profil des personnes accueillies.",
+            "Le nombre de bénévoles.",
+            "Le type de produits distribués.",
+            "Les horaires de l'association."
+          ],
+          "answer": "Le profil des personnes accueillies.",
+          "explanation": "Il répond d'emblée : « Le profil des personnes accueillies, surtout. »",
+          "evidence": "Le profil des personnes accueillies, surtout"
+        },
+        {
+          "id": "interview-benevolat-q2",
+          "skill": "inference",
+          "prompt": "Pourquoi emploie-t-il le mot « paradoxalement » ?",
+          "choices": [
+            "Parce que les bénévoles sont nombreux alors que l'association manque d'autres moyens.",
+            "Parce que les bénévoles sont trop jeunes.",
+            "Parce qu'il n'y a plus de bénévoles.",
+            "Parce que les retraités refusent de s'engager."
+          ],
+          "answer": "Parce que les bénévoles sont nombreux alors que l'association manque d'autres moyens.",
+          "explanation": "On s'attendrait à un manque de bénévoles ; ce sont en fait les locaux et les véhicules qui manquent.",
+          "evidence": "Ce qui nous manque, ce sont plutôt des locaux adaptés et des véhicules"
+        },
+        {
+          "id": "interview-benevolat-q3",
+          "skill": "opinion",
+          "prompt": "Que pense-t-il du fait de refuser des marchandises ?",
+          "choices": [
+            "C'est absurde.",
+            "C'est normal.",
+            "C'est rare.",
+            "C'est obligatoire."
+          ],
+          "answer": "C'est absurde.",
+          "explanation": "Il qualifie lui-même la situation d'« absurde ».",
+          "evidence": "ce qui est absurde"
+        }
+      ]
+    },
+    {
+      "id": "debat-ecrans",
+      "level": "B2",
+      "kind": "Débat",
+      "title": "Faut-il limiter les écrans chez les enfants ?",
+      "segments": [
+        {
+          "voice": "F2",
+          "text": "Je suis pédiatre, et je constate chaque jour les effets d'une exposition excessive aux écrans : troubles du sommeil, difficultés de concentration. Je recommande d'éviter les écrans avant trois ans."
+        },
+        {
+          "voice": "M2",
+          "text": "Je ne nie pas ces risques, mais je crois qu'il faut distinguer les usages. Regarder un documentaire avec ses parents n'a rien à voir avec passer des heures seul devant des vidéos. L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable."
+        }
+      ],
+      "audio": null,
+      "questions": [
+        {
+          "id": "debat-ecrans-q1",
+          "skill": "opinion",
+          "prompt": "Sur quel point les deux intervenants sont-ils d'accord ?",
+          "choices": [
+            "L'exposition excessive aux écrans présente des risques.",
+            "Il faut interdire totalement les écrans.",
+            "Les documentaires sont dangereux.",
+            "Les enfants doivent regarder seuls des vidéos."
+          ],
+          "answer": "L'exposition excessive aux écrans présente des risques.",
+          "explanation": "Le second intervenant commence par « Je ne nie pas ces risques » : il reconnaît le constat de la pédiatre.",
+          "evidence": "Je ne nie pas ces risques"
+        },
+        {
+          "id": "debat-ecrans-q2",
+          "skill": "main_idea",
+          "prompt": "Que défend le second intervenant ?",
+          "choices": [
+            "Un accompagnement des usages plutôt qu'une interdiction totale.",
+            "L'interdiction des écrans avant trois ans.",
+            "L'usage libre des écrans à tout âge.",
+            "La suppression des documentaires."
+          ],
+          "answer": "Un accompagnement des usages plutôt qu'une interdiction totale.",
+          "explanation": "Il oppose « l'interdiction totale » (irréaliste) et « l'accompagnement » (indispensable).",
+          "evidence": "L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable"
+        }
+      ]
+    }
+  ]
+}

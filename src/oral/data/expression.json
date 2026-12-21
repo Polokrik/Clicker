@@ -1,0 +1,141 @@
+{
+  "note": "Sujets originaux, rédigés par l'application (brouillon), aux formats TCF IRN, TEF IRN et DELF B2.",
+  "review_status": "draft",
+  "written_at": "2026-12-21",
+  "prompts": [
+    {
+      "id": "tcf-eo1-presentation",
+      "format": "tcf",
+      "task": "t1",
+      "label": "Tâche 1 — Entretien dirigé",
+      "minutes": 3,
+      "prep_minutes": 0,
+      "prompt": "L'examinateur vous pose des questions sur vous : présentez-vous, parlez de votre parcours, de votre travail ou de vos études, et de votre vie en France.",
+      "points": [
+        "Nom, origine, depuis quand vous vivez en France",
+        "Votre travail ou vos études",
+        "Votre vie quotidienne, vos loisirs",
+        "Vos projets"
+      ],
+      "expressions": [
+        "Je m'appelle … et je vis en France depuis …",
+        "Actuellement, je travaille comme … / je suis en formation de …",
+        "Ce qui me plaît le plus ici, c'est …",
+        "À l'avenir, j'aimerais …"
+      ]
+    },
+    {
+      "id": "tcf-eo2-salle",
+      "format": "tcf",
+      "task": "t2",
+      "label": "Tâche 2 — Exercice en interaction",
+      "minutes": 3.5,
+      "prep_minutes": 0,
+      "prompt": "Vous voulez vous inscrire à un cours de français du soir dans une association. L'examinateur joue le rôle de la personne de l'accueil. Posez-lui des questions pour obtenir toutes les informations utiles (horaires, prix, niveau, inscription).",
+      "points": [
+        "Saluer et présenter sa demande",
+        "Poser des questions variées (horaires, prix, niveaux, durée)",
+        "Réagir aux réponses, demander des précisions",
+        "Conclure poliment"
+      ],
+      "expressions": [
+        "Bonjour, je souhaiterais des renseignements sur …",
+        "Pourriez-vous me dire … ?",
+        "Est-ce qu'il faut … ?",
+        "Et si je ne suis pas disponible le …, est-ce possible de … ?",
+        "Je vous remercie, je vais réfléchir / je m'inscris."
+      ]
+    },
+    {
+      "id": "tcf-eo3-transports",
+      "format": "tcf",
+      "task": "t3",
+      "label": "Tâche 3 — Exprimer un point de vue",
+      "minutes": 3.5,
+      "prep_minutes": 0,
+      "prompt": "« Les transports en commun devraient être gratuits pour tous. » Qu'en pensez-vous ? Donnez votre opinion et justifiez-la avec des exemples.",
+      "points": [
+        "Annoncer clairement votre position",
+        "Donner deux ou trois arguments",
+        "Illustrer par un exemple",
+        "Évoquer l'argument contraire",
+        "Conclure"
+      ],
+      "expressions": [
+        "À mon avis, …",
+        "D'abord, … Ensuite, …",
+        "Par exemple, dans ma ville, …",
+        "On pourrait objecter que …, mais …",
+        "Pour conclure, …"
+      ]
+    },
+    {
+      "id": "tef-eoa-voyage",
+      "format": "tef",
+      "task": "a",
+      "label": "Section A — Téléphoner pour obtenir des informations",
+      "minutes": 5,
+      "prep_minutes": 0,
+      "prompt": "Vous avez vu une annonce pour un voyage organisé de trois jours en Bretagne. Vous téléphonez à l'agence. Précisez votre demande et posez un maximum de questions (programme, prix, transport, hébergement, conditions d'annulation). L'examinateur joue le rôle de l'employé.",
+      "points": [
+        "Se présenter et dire pourquoi on appelle",
+        "Poser au moins 8 à 10 questions variées",
+        "Utiliser des formes de politesse (conditionnel)",
+        "Reformuler pour vérifier",
+        "Conclure l'appel"
+      ],
+      "expressions": [
+        "Bonjour, je vous appelle au sujet de …",
+        "Est-ce que le prix comprend … ?",
+        "Pourriez-vous m'indiquer … ?",
+        "Si j'ai bien compris, …",
+        "Que se passe-t-il si je dois annuler ?"
+      ]
+    },
+    {
+      "id": "tef-eob-demenager",
+      "format": "tef",
+      "task": "b",
+      "label": "Section B — Aider un(e) ami(e) à prendre une décision",
+      "minutes": 5,
+      "prep_minutes": 0,
+      "prompt": "Votre ami hésite : il a trouvé un appartement plus grand mais loin de son travail, ou il peut rester dans son petit appartement en centre-ville. Il vous demande conseil. Présentez les avantages et les inconvénients, puis aidez-le à décider. L'examinateur joue le rôle de l'ami et vous oppose des objections.",
+      "points": [
+        "Montrer qu'on a compris la situation",
+        "Présenter avantages et inconvénients",
+        "Répondre aux objections",
+        "Donner un conseil argumenté"
+      ],
+      "expressions": [
+        "Je comprends que tu hésites, parce que …",
+        "L'avantage, c'est que … ; en revanche, …",
+        "Tu dis que …, mais as-tu pensé à … ?",
+        "À ta place, je …",
+        "Ce qui compte vraiment, c'est …"
+      ]
+    },
+    {
+      "id": "delf-po-associations",
+      "format": "delf",
+      "task": "po",
+      "label": "Monologue suivi + exercice en interaction",
+      "minutes": 20,
+      "prep_minutes": 30,
+      "prompt": "Document de départ (court article fictif) : « De plus en plus de communes demandent aux habitants de participer à des budgets participatifs : chacun peut proposer et voter des projets pour son quartier. » Dégagez le problème posé, présentez votre opinion de façon argumentée, puis défendez-la face aux questions de l'examinateur.",
+      "points": [
+        "Introduire le thème et dégager la problématique",
+        "Annoncer un plan (2 ou 3 parties)",
+        "Argumenter avec des exemples",
+        "Conclure",
+        "En interaction : défendre son point de vue, nuancer, réfuter"
+      ],
+      "expressions": [
+        "Ce document soulève la question suivante : …",
+        "Dans un premier temps, … ; dans un second temps, …",
+        "Prenons l'exemple de …",
+        "Je vous accorde que …, néanmoins …",
+        "En définitive, …"
+      ]
+    }
+  ]
+}
