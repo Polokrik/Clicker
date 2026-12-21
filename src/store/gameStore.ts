@@ -94,6 +94,8 @@ interface GameState {
   ) => { grade: Rating; sparks: number }
   recordCivicMock: (mock: NonNullable<PlayerState['civic']>['mocks'][number]) => void
   recordReading: (answers: { id: string; correct: boolean }[]) => void
+  saveWritingDraft: (promptId: string, text: string) => void
+  submitWriting: (attempt: NonNullable<PlayerState['writing']>['attempts'][number]) => void
   recordReadingTest: (test: NonNullable<PlayerState['reading']>['tests'][number]) => void
 }
 
@@ -413,6 +415,24 @@ export const useGame = create<GameState>((set, get) => {
       const prev = civic.items[exerciseId] ?? newItemState()
       const next = applyReview(prev, correct ? Rating.Good : Rating.Again)
       const updated: PlayerState = { ...player, civic: { ...civic, items: { ...civic.items, [exerciseId]: next } } }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    saveWritingDraft: (promptId, text) => {
+      const { player } = get()
+      const writing = player.writing ?? { drafts: {}, attempts: [] }
+      const updated: PlayerState = { ...player, writing: { ...writing, drafts: { ...writing.drafts, [promptId]: text } } }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    submitWriting: (attempt) => {
+      const { player } = get()
+      const writing = player.writing ?? { drafts: {}, attempts: [] }
+      const drafts = { ...writing.drafts }
+      delete drafts[attempt.promptId]
+      const updated: PlayerState = { ...player, writing: { drafts, attempts: [...writing.attempts, attempt].slice(-40) } }
       set({ player: updated })
       void persistSave(updated)
     },

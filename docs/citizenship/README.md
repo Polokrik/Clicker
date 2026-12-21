@@ -18,7 +18,8 @@ exigences en fin de document).
 | Français : 6 règles B2 (connecteurs, hypothèse, discours rapporté, relatifs, écrit formel, subjonctif avancé), 48 cartes | Fait, **rédigé par l'application, à relire** | `src/content/packs/en-fr/veins/b2_*.json` |
 | Français : séance du jour (~12 min : révisions, règle du jour, exercices corrigés) | Fait | `src/engine/frenchSession.ts` |
 | Français : compréhension écrite, 12 textes originaux A2 → B2, 28 QCM justifiés par un extrait du texte ; épreuves chronométrées formats TCF (25 q / 35 min) et TEF (20 q / 30 min) | Fait, **rédigé par l'application, à relire** | `src/reading/data/fr.json` |
-| Français B2 : compréhension orale, expression écrite et orale | **Non commencé** | — |
+| Français : expression écrite, 12 sujets originaux aux formats TCF IRN (3 tâches), TEF IRN (sections A/B) et DELF B2 (250 mots), simulation chronométrée, vérifications automatiques (longueur, connecteurs, registre, langage SMS, répétitions), auto-évaluation sur les 5 critères publics du DELF, modèle de réponse | Fait, **rédigé par l'application, à relire** ; pas de correction automatique de la langue | `src/writing/data/fr.json` |
+| Français B2 : compréhension orale, expression orale | **Non commencé** (nécessite de l'audio) | — |
 | Entretien d'assimilation | **Non commencé** | — |
 | Veille réglementaire automatisée | **Non commencé** | — |
 

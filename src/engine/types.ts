@@ -72,6 +72,11 @@ export interface PlayerState {
     results: Record<string, { correct: boolean; at: number }>
     tests: { date: number; format: string; correct: number; total: number; durationMs: number; byLevel: Record<string, { correct: number; total: number }> }[]
   }
+  /** Expression écrite : brouillons en cours et productions rendues (texte conservé). */
+  writing?: {
+    drafts: Record<string, string>
+    attempts: { promptId: string; date: number; words: number; text: string; self: Record<string, number> }[]
+  }
   /** Dernier test de niveau (optionnel : absent sur les anciennes sauvegardes). */
   placement?: {
     date: number

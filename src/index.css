@@ -827,3 +827,24 @@ button {
 .segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
 .segmented button { padding: 10px; border-radius: 10px; border: 1px solid var(--steel-600); color: var(--steel-200); font-weight: 600; font-size: 0.88rem; }
 .segmented button.active { border-color: var(--ember-500); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ember-500); }
+
+/* ── Expression écrite ──────────────────────────────────────────────────── */
+.writing-prompt { font-size: 0.98rem; line-height: 1.5; margin: 6px 0; }
+.writing-prompt-short { font-weight: 500; font-size: 0.85rem; line-height: 1.4; }
+.writing-area { width: 100%; min-height: 40vh; padding: 12px; border-radius: 10px; border: 1px solid var(--steel-600); background: var(--steel-800); color: var(--ink); font: inherit; font-size: 1rem; line-height: 1.55; resize: vertical; margin-top: 8px; }
+.writing-count { text-align: right; font-family: var(--font-mono); font-size: 0.85rem; color: var(--danger); margin: 4px 0 10px; }
+.writing-count.ok { color: var(--success); }
+.writing-own { white-space: pre-wrap; font-size: 0.92rem; line-height: 1.55; }
+.writing-checks { list-style: none; display: grid; gap: 6px; font-size: 0.86rem; }
+.writing-checks .ok { color: var(--success); }
+.writing-checks .ko { color: var(--danger); }
+.writing-criterion { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--steel-700); font-size: 0.88rem; }
+.writing-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.writing-levels button { border: 1px solid var(--steel-600); border-radius: 8px; padding: 6px; font-size: 0.8rem; color: var(--steel-200); }
+.writing-levels button.active { border-color: var(--ember-500); color: var(--ink); font-weight: 700; }
+.writing-model { margin: 16px 0; border: 1px solid var(--steel-700); border-radius: 10px; padding: 10px 12px; }
+.writing-model summary { font-weight: 700; cursor: pointer; color: var(--ember-500); }
+.writing-model h4 { font-size: 0.85rem; margin: 10px 0 4px; }
+.writing-model ul { padding-left: 18px; font-size: 0.85rem; line-height: 1.5; }
+.writing-history { padding: 8px 0; border-bottom: 1px solid var(--steel-700); font-size: 0.85rem; }
+.writing-history p { white-space: pre-wrap; margin-top: 6px; color: var(--steel-200); }
