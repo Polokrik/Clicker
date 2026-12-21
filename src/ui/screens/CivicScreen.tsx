@@ -515,3 +515,61 @@ function SourcesList({ onBack }: { onBack: () => void }) {
     </div>
   )
 }
+
+/** Onglet Progrès, partie civique : maîtrise par notion et historique des examens blancs. */
+export function CivicProgress() {
+  const { player } = useGame()
+  const progress = player.civic?.items ?? {}
+  const mocks = player.civic?.mocks ?? []
+  return (
+    <div>
+      <section className="shop-section">
+        <h2>{STR.progress.mocks}</h2>
+        {mocks.length === 0 ? (
+          <p className="muted">{STR.progress.noMock}</p>
+        ) : (
+          [...mocks].reverse().slice(0, 5).map((m) => (
+            <div key={m.date} className="rule-row">
+              <div className="rule-head">
+                <span>{new Date(m.date).toLocaleDateString(UI_LANG)}</span>
+                <span className={m.passed ? '' : 'weak'}>
+                  {m.correct}/{m.total}
+                </span>
+              </div>
+              <div className="civic-bar" aria-hidden>
+                <span style={{ width: `${(100 * m.correct) / m.total}%` }} />
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+      <section className="shop-section">
+        <h2>{STR.progress.notions}</h2>
+        {domains.map((d) => (
+          <div key={d.id} className="civic-domain">
+            <h3>{domainLabel(d.id)}</h3>
+            {notions
+              .filter((n) => n.domain === d.id)
+              .map((n) => {
+                const m = notionMastery(n.id, exercises, progress)
+                return (
+                  <div key={n.id} className="civic-notion">
+                    <span className="civic-notion-title" lang="fr">
+                      {n.title}
+                    </span>
+                    <span className="civic-notion-meta">
+                      {m.pct} % · {m.seen}/{m.total} {STR.civic.seen}
+                      {m.fragile > 0 && <span className="civic-fragile"> · {m.fragile} ✗</span>}
+                    </span>
+                    <span className="civic-bar" aria-hidden>
+                      <span style={{ width: `${m.pct}%` }} />
+                    </span>
+                  </div>
+                )
+              })}
+          </div>
+        ))}
+      </section>
+    </div>
+  )
+}

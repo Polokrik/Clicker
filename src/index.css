@@ -813,3 +813,17 @@ button {
 .daily-bar { width: 100%; text-align: left; display: grid; gap: 2px; padding: 12px 14px; margin-bottom: 14px; border-radius: 12px; border: 1px solid var(--ember-500); background: var(--steel-800); }
 .daily-bar strong { color: var(--ember-500); font-size: 0.95rem; }
 .daily-bar span { font-size: 0.78rem; color: var(--steel-200); }
+
+/* ── Compréhension écrite ───────────────────────────────────────────────── */
+.reading-text { background: var(--steel-800); border: 1px solid var(--steel-700); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+.reading-text h3 { font-size: 1rem; margin: 2px 0 8px; }
+.reading-text p { font-size: 0.95rem; line-height: 1.6; }
+.reading-text mark { background: rgb(255 209 102 / 0.45); color: inherit; border-radius: 3px; padding: 0 2px; }
+.reading-kind { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--steel-200); }
+.reading-prompt { text-align: left; font-size: 1rem; margin: 6px 0 10px; }
+.entry-card { width: 100%; text-align: left; display: grid; gap: 2px; padding: 12px 14px; margin-bottom: 16px; border-radius: 12px; border: 1px solid var(--ember-500); background: var(--steel-800); }
+.entry-card strong { color: var(--ember-500); }
+.entry-card span { font-size: 0.78rem; color: var(--steel-200); }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+.segmented button { padding: 10px; border-radius: 10px; border: 1px solid var(--steel-600); color: var(--steel-200); font-weight: 600; font-size: 0.88rem; }
+.segmented button.active { border-color: var(--ember-500); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ember-500); }

@@ -6,13 +6,17 @@ import { ScreenTip } from '../components/ScreenTip'
 import { weakVeins } from '../../engine/mastery'
 
 /** Les Filons : carte des veines, arbre de progression (§7). */
-export function VeinsScreen() {
+export function VeinsScreen({ onOpenReading }: { onOpenReading: () => void }) {
   const { player, unlockVein, startLesson } = useGame()
   const weak = new Set(player.placement ? weakVeins(player.placement.results) : [])
 
   return (
     <div className="screen">
       <ScreenTip id="veins" text={STR.tips.veins} />
+      <button className="entry-card" onClick={onOpenReading}>
+        <strong>{STR.reading.entry}</strong>
+        <span>{STR.reading.entryHint}</span>
+      </button>
       {activePack.filons.map((filon) => (
         <section key={filon.id} className="filon">
           <h2>{filon.name}</h2>

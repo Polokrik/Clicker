@@ -8,6 +8,8 @@ import { STR, UI_LANG } from '../../i18n/strings'
 import { Ingot } from '../components/Ingot'
 import { ScreenTip } from '../components/ScreenTip'
 import { Phonetic } from '../components/Phonetic'
+import { CivicProgress } from './CivicScreen'
+import { appGoal } from '../../mode'
 import { reportHref } from '../report'
 
 /** Le Râtelier : la mémoire, règle par règle, avec l'urgence de chaque lingot. */
@@ -15,6 +17,7 @@ export function RackScreen() {
   const { player } = useGame()
   const [selected, setSelected] = useState<string | null>(null)
   const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [part, setPart] = useState<'french' | 'civic'>(appGoal === 'civic' ? 'civic' : 'french')
 
   const rules = useMemo(() => {
     const now = new Date()
@@ -58,6 +61,17 @@ export function RackScreen() {
   return (
     <div className="screen">
       <ScreenTip id="rack" text={STR.tips.rack} />
+      <div className="segmented" role="tablist">
+        {(['french', 'civic'] as const).map((p) => (
+          <button key={p} role="tab" aria-selected={part === p} className={part === p ? 'active' : ''} onClick={() => setPart(p)}>
+            {STR.progress[p]}
+          </button>
+        ))}
+      </div>
+      {part === 'civic' ? (
+        <CivicProgress />
+      ) : (
+      <>
       <div className="shop-section">
         <h2>{STR.rack.title}</h2>
         {rules.length > 0 && (
@@ -126,6 +140,9 @@ export function RackScreen() {
             </section>
           )
         })
+      )}
+
+      </>
       )}
 
       {sel && (

@@ -93,6 +93,8 @@ interface GameState {
     exercise: ExerciseType,
   ) => { grade: Rating; sparks: number }
   recordCivicMock: (mock: NonNullable<PlayerState['civic']>['mocks'][number]) => void
+  recordReading: (answers: { id: string; correct: boolean }[]) => void
+  recordReadingTest: (test: NonNullable<PlayerState['reading']>['tests'][number]) => void
 }
 
 function freshPlayer(): PlayerState {
@@ -411,6 +413,24 @@ export const useGame = create<GameState>((set, get) => {
       const prev = civic.items[exerciseId] ?? newItemState()
       const next = applyReview(prev, correct ? Rating.Good : Rating.Again)
       const updated: PlayerState = { ...player, civic: { ...civic, items: { ...civic.items, [exerciseId]: next } } }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    recordReading: (answers) => {
+      const { player } = get()
+      const reading = player.reading ?? { results: {}, tests: [] }
+      const results = { ...reading.results }
+      for (const a of answers) results[a.id] = { correct: a.correct, at: Date.now() }
+      const updated: PlayerState = { ...player, reading: { ...reading, results } }
+      set({ player: updated })
+      void persistSave(updated)
+    },
+
+    recordReadingTest: (test) => {
+      const { player } = get()
+      const reading = player.reading ?? { results: {}, tests: [] }
+      const updated: PlayerState = { ...player, reading: { ...reading, tests: [...reading.tests, test].slice(-20) } }
       set({ player: updated })
       void persistSave(updated)
     },

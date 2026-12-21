@@ -1,0 +1,507 @@
+{
+  "note": "Textes et questions originaux, rédigés par l'application (statut brouillon). Inspirés des types de documents et de questions des épreuves de compréhension écrite (TCF IRN, TEF IRN, DELF B2), sans reprendre aucun sujet officiel.",
+  "review_status": "draft",
+  "written_at": "2026-12-21",
+  "texts": [
+    {
+      "id": "mairie-fermeture",
+      "level": "A2",
+      "kind": "Affiche",
+      "title": "Mairie de Saint-Aubin",
+      "body": "Fermeture exceptionnelle le lundi 3 mars. L'accueil rouvrira le mardi 4 mars à 8 h 30. Pour les urgences d'état civil, appelez le 01 23 45 67 89.",
+      "questions": [
+        {
+          "id": "mairie-fermeture-q1",
+          "skill": "detail",
+          "prompt": "Que se passe-t-il le lundi 3 mars ?",
+          "choices": [
+            "La mairie est fermée.",
+            "La mairie ouvre à 8 h 30.",
+            "La mairie organise une fête.",
+            "L'état civil change de numéro."
+          ],
+          "answer": "La mairie est fermée.",
+          "explanation": "Le document annonce une « fermeture exceptionnelle » ce jour-là.",
+          "evidence": "Fermeture exceptionnelle le lundi 3 mars"
+        }
+      ]
+    },
+    {
+      "id": "sms-retard",
+      "level": "A2",
+      "kind": "Message",
+      "title": "SMS",
+      "body": "Salut Inès, je suis en retard, le bus est en panne. Commence la réunion sans moi, j'arrive dans vingt minutes. Bises, Karim",
+      "questions": [
+        {
+          "id": "sms-retard-q1",
+          "skill": "intention",
+          "prompt": "Pourquoi Karim écrit-il ce message ?",
+          "choices": [
+            "Pour prévenir qu'il arrivera en retard.",
+            "Pour annuler la réunion.",
+            "Pour demander à Inès de venir le chercher.",
+            "Pour proposer une autre date."
+          ],
+          "answer": "Pour prévenir qu'il arrivera en retard.",
+          "explanation": "Karim demande de commencer sans lui : la réunion a bien lieu, il arrivera plus tard.",
+          "evidence": "Commence la réunion sans moi, j'arrive dans vingt minutes"
+        }
+      ]
+    },
+    {
+      "id": "annonce-studio",
+      "level": "A2",
+      "kind": "Petite annonce",
+      "title": "À louer",
+      "body": "Studio de 25 m², 2e étage sans ascenseur, proche gare. Loyer : 520 € charges comprises. Libre au 1er avril. Animaux non acceptés.",
+      "questions": [
+        {
+          "id": "annonce-studio-q1",
+          "skill": "detail",
+          "prompt": "Pourquoi ce logement ne convient-il pas à une personne qui a un chien ?",
+          "choices": [
+            "Les animaux ne sont pas acceptés.",
+            "Il est trop loin de la gare.",
+            "Il n'est libre qu'en mai.",
+            "Le loyer n'inclut pas les charges."
+          ],
+          "answer": "Les animaux ne sont pas acceptés.",
+          "explanation": "La dernière phrase de l'annonce interdit les animaux.",
+          "evidence": "Animaux non acceptés"
+        },
+        {
+          "id": "annonce-studio-q2",
+          "skill": "detail",
+          "prompt": "Le loyer de 520 € …",
+          "choices": [
+            "comprend les charges.",
+            "ne comprend pas les charges.",
+            "est payé tous les trois mois.",
+            "augmente au 1er avril."
+          ],
+          "answer": "comprend les charges.",
+          "explanation": "« Charges comprises » signifie que les charges sont incluses dans les 520 €.",
+          "evidence": "520 € charges comprises"
+        }
+      ]
+    },
+    {
+      "id": "mediatheque",
+      "level": "A2",
+      "kind": "Horaires",
+      "title": "Médiathèque Jules-Verne",
+      "body": "Du mardi au samedi : 10 h – 18 h. Le mercredi : jusqu'à 20 h. Fermée le dimanche et le lundi. Prêt gratuit pour les habitants de la commune sur présentation d'un justificatif de domicile.",
+      "questions": [
+        {
+          "id": "mediatheque-q1",
+          "skill": "detail",
+          "prompt": "Que faut-il présenter pour emprunter gratuitement ?",
+          "choices": [
+            "Un justificatif de domicile.",
+            "Une carte d'étudiant.",
+            "Un passeport.",
+            "Une carte bancaire."
+          ],
+          "answer": "Un justificatif de domicile.",
+          "explanation": "Le prêt est gratuit pour les habitants qui prouvent leur adresse.",
+          "evidence": "sur présentation d'un justificatif de domicile"
+        },
+        {
+          "id": "mediatheque-q2",
+          "skill": "detail",
+          "prompt": "Quel jour peut-on aller à la médiathèque à 19 h ?",
+          "choices": [
+            "Le mercredi.",
+            "Le lundi.",
+            "Le samedi.",
+            "Le dimanche."
+          ],
+          "answer": "Le mercredi.",
+          "explanation": "Le mercredi, la médiathèque reste ouverte jusqu'à 20 h ; les autres jours, elle ferme à 18 h.",
+          "evidence": "Le mercredi : jusqu'à 20 h"
+        }
+      ]
+    },
+    {
+      "id": "ecole-sortie",
+      "level": "B1",
+      "kind": "Courriel",
+      "title": "Message de l'école",
+      "body": "Madame, Monsieur, nous vous informons que la sortie au musée prévue le jeudi 12 mai est reportée au jeudi 19 mai en raison d'une grève des transports. Les autorisations déjà signées restent valables. Merci de prévoir un pique-nique pour votre enfant. Cordialement, M. Durand, directeur.",
+      "questions": [
+        {
+          "id": "ecole-sortie-q1",
+          "skill": "detail",
+          "prompt": "Pourquoi la sortie change-t-elle de date ?",
+          "choices": [
+            "À cause d'une grève des transports.",
+            "Parce que le musée est fermé.",
+            "Parce que le directeur est absent.",
+            "À cause de la météo."
+          ],
+          "answer": "À cause d'une grève des transports.",
+          "explanation": "Le report est expliqué par « en raison d'une grève des transports ».",
+          "evidence": "en raison d'une grève des transports"
+        },
+        {
+          "id": "ecole-sortie-q2",
+          "skill": "inference",
+          "prompt": "Les parents qui ont déjà signé l'autorisation doivent…",
+          "choices": [
+            "ne rien signer de nouveau.",
+            "signer une nouvelle autorisation.",
+            "venir à l'école le 12 mai.",
+            "payer un supplément."
+          ],
+          "answer": "ne rien signer de nouveau.",
+          "explanation": "Les autorisations « restent valables » : elles servent aussi pour la nouvelle date.",
+          "evidence": "Les autorisations déjà signées restent valables"
+        }
+      ]
+    },
+    {
+      "id": "covoiturage",
+      "level": "B1",
+      "kind": "Article",
+      "title": "Le covoiturage gagne du terrain",
+      "body": "Dans notre région, de plus en plus de salariés partagent leur voiture pour aller au travail. Une application mise en place par la communauté de communes permet de trouver un conducteur en quelques minutes. Les passagers paient une petite participation, mais les trajets de moins de 20 kilomètres sont gratuits pour eux, car la collectivité rembourse les conducteurs. Selon les responsables du projet, le dispositif réduit les embouteillages aux heures de pointe. Certains utilisateurs regrettent toutefois le manque de conducteurs le soir.",
+      "questions": [
+        {
+          "id": "covoiturage-q1",
+          "skill": "detail",
+          "prompt": "Pour un passager, un trajet de 15 kilomètres…",
+          "choices": [
+            "est gratuit.",
+            "coûte une petite participation.",
+            "est remboursé par l'employeur.",
+            "n'est pas possible avec l'application."
+          ],
+          "answer": "est gratuit.",
+          "explanation": "Les trajets de moins de 20 km sont gratuits pour les passagers, la collectivité payant les conducteurs.",
+          "evidence": "les trajets de moins de 20 kilomètres sont gratuits pour eux"
+        },
+        {
+          "id": "covoiturage-q2",
+          "skill": "detail",
+          "prompt": "Quel problème les utilisateurs signalent-ils ?",
+          "choices": [
+            "Il y a trop peu de conducteurs le soir.",
+            "L'application est trop lente.",
+            "Les trajets sont trop chers.",
+            "Les embouteillages ont augmenté."
+          ],
+          "answer": "Il y a trop peu de conducteurs le soir.",
+          "explanation": "« Toutefois » introduit la limite du dispositif : le manque de conducteurs le soir.",
+          "evidence": "Certains utilisateurs regrettent toutefois le manque de conducteurs le soir"
+        }
+      ]
+    },
+    {
+      "id": "benevolat",
+      "level": "B1",
+      "kind": "Témoignage",
+      "title": "Samira, 34 ans, bénévole",
+      "body": "J'ai commencé à faire du bénévolat dans une association d'aide aux devoirs il y a deux ans. Au départ, je voulais surtout rencontrer des gens dans mon nouveau quartier. Aujourd'hui, ce qui me motive le plus, c'est de voir les enfants reprendre confiance en eux. Je ne donne que deux heures par semaine, mais j'ai l'impression d'être vraiment utile.",
+      "questions": [
+        {
+          "id": "benevolat-q1",
+          "skill": "detail",
+          "prompt": "Quelle était la première motivation de Samira ?",
+          "choices": [
+            "Rencontrer des gens dans son nouveau quartier.",
+            "Trouver un emploi d'enseignante.",
+            "Aider ses propres enfants.",
+            "Occuper ses week-ends."
+          ],
+          "answer": "Rencontrer des gens dans son nouveau quartier.",
+          "explanation": "« Au départ » renvoie à sa motivation de départ, différente de celle d'aujourd'hui.",
+          "evidence": "Au départ, je voulais surtout rencontrer des gens dans mon nouveau quartier"
+        },
+        {
+          "id": "benevolat-q2",
+          "skill": "main_idea",
+          "prompt": "Qu'est-ce qui motive Samira aujourd'hui ?",
+          "choices": [
+            "Voir les enfants reprendre confiance en eux.",
+            "Rencontrer de nouveaux voisins.",
+            "Obtenir une reconnaissance officielle.",
+            "Donner davantage de temps."
+          ],
+          "answer": "Voir les enfants reprendre confiance en eux.",
+          "explanation": "Le texte oppose « au départ » et « aujourd'hui » : sa motivation a évolué.",
+          "evidence": "ce qui me motive le plus, c'est de voir les enfants reprendre confiance en eux"
+        }
+      ]
+    },
+    {
+      "id": "reglement-residence",
+      "level": "B1",
+      "kind": "Règlement",
+      "title": "Résidence Les Tilleuls",
+      "body": "Les poubelles doivent être sorties la veille du ramassage, après 19 h. Le local à vélos est réservé aux résidents ; merci de ne pas y laisser de poussettes. Tout bruit excessif est interdit entre 22 h et 7 h. En cas de fuite d'eau, prévenez immédiatement le gardien.",
+      "questions": [
+        {
+          "id": "reglement-residence-q1",
+          "skill": "detail",
+          "prompt": "Quand faut-il sortir les poubelles ?",
+          "choices": [
+            "La veille du ramassage, après 19 h.",
+            "Le jour du ramassage, avant 7 h.",
+            "Après 22 h.",
+            "Quand le gardien le demande."
+          ],
+          "answer": "La veille du ramassage, après 19 h.",
+          "explanation": "Le règlement fixe à la fois le jour (la veille) et l'heure (après 19 h).",
+          "evidence": "la veille du ramassage, après 19 h"
+        },
+        {
+          "id": "reglement-residence-q2",
+          "skill": "detail",
+          "prompt": "Que doit faire un résident qui constate une fuite d'eau ?",
+          "choices": [
+            "Prévenir le gardien tout de suite.",
+            "Appeler les pompiers.",
+            "Attendre le lendemain matin.",
+            "Écrire au syndic."
+          ],
+          "answer": "Prévenir le gardien tout de suite.",
+          "explanation": "« Immédiatement » indique qu'il ne faut pas attendre.",
+          "evidence": "En cas de fuite d'eau, prévenez immédiatement le gardien"
+        }
+      ]
+    },
+    {
+      "id": "teletravail",
+      "level": "B2",
+      "kind": "Tribune",
+      "title": "Télétravail : organiser plutôt qu'opposer",
+      "body": "Depuis quelques années, le télétravail s'est installé dans de nombreuses entreprises. Ses partisans y voient une liberté nouvelle : moins de temps perdu dans les transports, une meilleure concentration, un équilibre plus facile entre vie professionnelle et vie familiale. Pourtant, il serait naïf de n'y voir que des avantages. Travailler seul chez soi, c'est aussi risquer l'isolement et voir s'effacer la frontière entre bureau et domicile. Les salariés les plus jeunes, qui apprennent leur métier au contact de leurs collègues, en sont souvent les premières victimes. À mon sens, la solution ne consiste ni à généraliser le télétravail ni à l'interdire, mais à l'organiser : deux ou trois jours par semaine, avec un droit réel à la déconnexion.",
+      "questions": [
+        {
+          "id": "teletravail-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle est la position de l'auteur ?",
+          "choices": [
+            "Il faut organiser le télétravail, sans le généraliser ni l'interdire.",
+            "Il faut généraliser le télétravail.",
+            "Il faut interdire le télétravail.",
+            "Le télétravail ne pose aucun problème."
+          ],
+          "answer": "Il faut organiser le télétravail, sans le généraliser ni l'interdire.",
+          "explanation": "La dernière phrase, introduite par « À mon sens », donne la position de l'auteur.",
+          "evidence": "la solution ne consiste ni à généraliser le télétravail ni à l'interdire, mais à l'organiser"
+        },
+        {
+          "id": "teletravail-q2",
+          "skill": "inference",
+          "prompt": "Pourquoi les jeunes salariés seraient-ils les plus touchés ?",
+          "choices": [
+            "Parce qu'ils apprennent leur métier au contact de leurs collègues.",
+            "Parce qu'ils habitent loin de l'entreprise.",
+            "Parce qu'ils sont moins concentrés.",
+            "Parce qu'ils refusent la déconnexion."
+          ],
+          "answer": "Parce qu'ils apprennent leur métier au contact de leurs collègues.",
+          "explanation": "La relative « qui apprennent leur métier au contact de leurs collègues » explique pourquoi l'isolement les pénalise.",
+          "evidence": "qui apprennent leur métier au contact de leurs collègues"
+        },
+        {
+          "id": "teletravail-q3",
+          "skill": "vocabulary",
+          "prompt": "Dans le texte, « il serait naïf de n'y voir que des avantages » signifie que…",
+          "choices": [
+            "ce serait une vision trop simple de la situation.",
+            "les avantages sont plus nombreux que les inconvénients.",
+            "les partisans du télétravail mentent.",
+            "personne ne connaît les avantages du télétravail."
+          ],
+          "answer": "ce serait une vision trop simple de la situation.",
+          "explanation": "« Naïf » qualifie un jugement trop simple ; « pourtant » annonce les limites du télétravail.",
+          "evidence": "il serait naïf de n'y voir que des avantages"
+        },
+        {
+          "id": "teletravail-q4",
+          "skill": "opinion",
+          "prompt": "Laquelle de ces phrases exprime une opinion de l'auteur, et non un fait ?",
+          "choices": [
+            "« À mon sens, la solution ne consiste ni à généraliser le télétravail ni à l'interdire. »",
+            "« Depuis quelques années, le télétravail s'est installé dans de nombreuses entreprises. »",
+            "« Ses partisans y voient une liberté nouvelle. »",
+            "« Travailler seul chez soi, c'est aussi risquer l'isolement. »"
+          ],
+          "answer": "« À mon sens, la solution ne consiste ni à généraliser le télétravail ni à l'interdire. »",
+          "explanation": "« À mon sens » marque un avis personnel. Les autres phrases décrivent une situation ou rapportent l'avis d'autres personnes.",
+          "evidence": "À mon sens"
+        }
+      ]
+    },
+    {
+      "id": "circuits-courts",
+      "level": "B2",
+      "kind": "Article",
+      "title": "Circuits courts : un bilan nuancé",
+      "body": "Les circuits courts, qui limitent à un seul le nombre d'intermédiaires entre le producteur et le consommateur, connaissent un succès croissant. Marchés de producteurs, paniers hebdomadaires ou magasins collectifs promettent des produits plus frais et une rémunération plus juste pour les agriculteurs. Plusieurs études nuancent cependant l'idée selon laquelle ils seraient toujours meilleurs pour l'environnement : un consommateur qui parcourt vingt kilomètres en voiture pour acheter quelques légumes peut émettre davantage de gaz à effet de serre qu'un camion livrant un supermarché. L'intérêt écologique dépend donc largement de l'organisation des déplacements.",
+      "questions": [
+        {
+          "id": "circuits-courts-q1",
+          "skill": "detail",
+          "prompt": "D'après le texte, un circuit court se définit par…",
+          "choices": [
+            "un seul intermédiaire au maximum entre producteur et consommateur.",
+            "des produits uniquement biologiques.",
+            "une distance de moins de vingt kilomètres.",
+            "la vente en supermarché."
+          ],
+          "answer": "un seul intermédiaire au maximum entre producteur et consommateur.",
+          "explanation": "La définition est donnée dans la relative de la première phrase.",
+          "evidence": "qui limitent à un seul le nombre d'intermédiaires entre le producteur et le consommateur"
+        },
+        {
+          "id": "circuits-courts-q2",
+          "skill": "main_idea",
+          "prompt": "Quelle idée le texte nuance-t-il ?",
+          "choices": [
+            "Que les circuits courts sont toujours meilleurs pour l'environnement.",
+            "Que les produits des circuits courts sont plus frais.",
+            "Que les agriculteurs y sont mieux payés.",
+            "Que les circuits courts ont du succès."
+          ],
+          "answer": "Que les circuits courts sont toujours meilleurs pour l'environnement.",
+          "explanation": "« Cependant » introduit la nuance : l'avantage écologique n'est pas automatique.",
+          "evidence": "nuancent cependant l'idée selon laquelle ils seraient toujours meilleurs pour l'environnement"
+        },
+        {
+          "id": "circuits-courts-q3",
+          "skill": "structure",
+          "prompt": "Dans la dernière phrase, « donc » introduit…",
+          "choices": [
+            "une conclusion.",
+            "une cause.",
+            "une opposition.",
+            "un exemple."
+          ],
+          "answer": "une conclusion.",
+          "explanation": "« Donc » tire la conséquence de l'exemple du consommateur qui prend sa voiture.",
+          "evidence": "L'intérêt écologique dépend donc largement"
+        },
+        {
+          "id": "circuits-courts-q4",
+          "skill": "intention",
+          "prompt": "Quelle est l'intention principale de l'auteur ?",
+          "choices": [
+            "Présenter les avantages des circuits courts tout en montrant une limite.",
+            "Convaincre de ne plus acheter en supermarché.",
+            "Faire la publicité d'un marché de producteurs.",
+            "Dénoncer les agriculteurs."
+          ],
+          "answer": "Présenter les avantages des circuits courts tout en montrant une limite.",
+          "explanation": "Le texte présente d'abord les promesses des circuits courts, puis les nuance : c'est un bilan, pas un plaidoyer.",
+          "evidence": "connaissent un succès croissant"
+        }
+      ]
+    },
+    {
+      "id": "lettre-pietonnisation",
+      "level": "B2",
+      "kind": "Lettre",
+      "title": "Lettre à la maire",
+      "body": "Madame la Maire, j'ai appris par la presse que le centre-ville deviendrait entièrement piéton à partir de septembre. Si je comprends le souci de réduire la pollution, je m'inquiète des conséquences pour les commerçants et pour les personnes âgées, qui ne peuvent pas toujours se déplacer à pied ou à vélo. Ne serait-il pas possible de prévoir une navette gratuite et quelques places de stationnement réservées ? Une concertation avec les habitants me semblerait indispensable avant toute décision définitive.",
+      "questions": [
+        {
+          "id": "lettre-pietonnisation-q1",
+          "skill": "intention",
+          "prompt": "Quel est le but de cette lettre ?",
+          "choices": [
+            "Demander des aménagements et une concertation avant la décision.",
+            "Féliciter la maire pour sa décision.",
+            "Annoncer l'ouverture d'un commerce.",
+            "Exiger l'annulation immédiate du projet."
+          ],
+          "answer": "Demander des aménagements et une concertation avant la décision.",
+          "explanation": "L'auteur propose des solutions (navette, stationnement) et réclame une concertation : il ne demande pas l'annulation.",
+          "evidence": "Une concertation avec les habitants me semblerait indispensable"
+        },
+        {
+          "id": "lettre-pietonnisation-q2",
+          "skill": "inference",
+          "prompt": "L'auteur est-il opposé à l'objectif de réduire la pollution ?",
+          "choices": [
+            "Non : il le comprend, mais s'inquiète des conséquences.",
+            "Oui : il pense que la pollution n'existe pas.",
+            "Oui : il veut garder les voitures partout.",
+            "Il ne donne aucun avis."
+          ],
+          "answer": "Non : il le comprend, mais s'inquiète des conséquences.",
+          "explanation": "« Si je comprends… » est une concession : il accepte l'objectif avant d'exprimer son inquiétude.",
+          "evidence": "Si je comprends le souci de réduire la pollution"
+        },
+        {
+          "id": "lettre-pietonnisation-q3",
+          "skill": "vocabulary",
+          "prompt": "Dans la lettre, une « concertation » est…",
+          "choices": [
+            "une discussion pour tenir compte de l'avis de chacun avant de décider.",
+            "un concert organisé par la mairie.",
+            "une décision prise par la maire seule.",
+            "un vote obligatoire de tous les habitants."
+          ],
+          "answer": "une discussion pour tenir compte de l'avis de chacun avant de décider.",
+          "explanation": "Le mot désigne un échange organisé avant une « décision définitive ».",
+          "evidence": "Une concertation avec les habitants"
+        }
+      ]
+    },
+    {
+      "id": "ecrans-sommeil",
+      "level": "B2",
+      "kind": "Article de vulgarisation",
+      "title": "Écrans et sommeil",
+      "body": "Les écrans sont souvent accusés de nuire au sommeil. La lumière bleue qu'ils émettent retarderait la production de mélatonine, l'hormone qui prépare l'endormissement. Pourtant, selon plusieurs chercheurs, ce n'est pas tant la lumière qui pose problème que le contenu : un fil d'actualité ou un jeu vidéo maintient le cerveau en éveil bien plus qu'une lumière faible. Plutôt que d'acheter des lunettes filtrantes, mieux vaudrait donc fixer une heure à partir de laquelle on cesse les activités stimulantes.",
+      "questions": [
+        {
+          "id": "ecrans-sommeil-q1",
+          "skill": "main_idea",
+          "prompt": "Selon les chercheurs cités, quel est le principal problème ?",
+          "choices": [
+            "Le contenu stimulant des écrans.",
+            "La lumière bleue des écrans.",
+            "Le manque de lunettes filtrantes.",
+            "La taille des écrans."
+          ],
+          "answer": "Le contenu stimulant des écrans.",
+          "explanation": "La structure « ce n'est pas tant… que… » met l'accent sur le contenu plutôt que sur la lumière.",
+          "evidence": "ce n'est pas tant la lumière qui pose problème que le contenu"
+        },
+        {
+          "id": "ecrans-sommeil-q2",
+          "skill": "vocabulary",
+          "prompt": "Le conditionnel dans « retarderait » indique que l'information est…",
+          "choices": [
+            "présentée avec prudence, comme non certaine.",
+            "située dans le futur.",
+            "une demande polie.",
+            "totalement fausse."
+          ],
+          "answer": "présentée avec prudence, comme non certaine.",
+          "explanation": "Le conditionnel sert ici à rapporter une affirmation sans la prendre à son compte.",
+          "evidence": "retarderait la production de mélatonine"
+        },
+        {
+          "id": "ecrans-sommeil-q3",
+          "skill": "detail",
+          "prompt": "Quel conseil le texte donne-t-il ?",
+          "choices": [
+            "Arrêter les activités stimulantes à partir d'une heure fixée.",
+            "Acheter des lunettes filtrantes.",
+            "Ne plus jamais utiliser d'écran.",
+            "Lire les actualités avant de dormir."
+          ],
+          "answer": "Arrêter les activités stimulantes à partir d'une heure fixée.",
+          "explanation": "« Plutôt que » écarte les lunettes filtrantes au profit d'une heure limite.",
+          "evidence": "fixer une heure à partir de laquelle on cesse les activités stimulantes"
+        }
+      ]
+    }
+  ]
+}

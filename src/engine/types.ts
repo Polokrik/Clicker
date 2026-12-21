@@ -67,6 +67,11 @@ export interface PlayerState {
     items: Record<string, ItemState>
     mocks: { date: number; correct: number; total: number; passed: boolean; durationMs: number; byDomain: Record<string, { correct: number; total: number }> }[]
   }
+  /** Compréhension écrite : dernière réponse par question et historique des épreuves chronométrées. */
+  reading?: {
+    results: Record<string, { correct: boolean; at: number }>
+    tests: { date: number; format: string; correct: number; total: number; durationMs: number; byLevel: Record<string, { correct: number; total: number }> }[]
+  }
   /** Dernier test de niveau (optionnel : absent sur les anciennes sauvegardes). */
   placement?: {
     date: number

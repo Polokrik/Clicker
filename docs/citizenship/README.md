@@ -17,7 +17,8 @@ exigences en fin de document).
 | Français : test de niveau A2 → B2 (une question par règle) | Fait ; ouvre directement le niveau suivant | `src/ui/screens/PlacementScreen.tsx` |
 | Français : 6 règles B2 (connecteurs, hypothèse, discours rapporté, relatifs, écrit formel, subjonctif avancé), 48 cartes | Fait, **rédigé par l'application, à relire** | `src/content/packs/en-fr/veins/b2_*.json` |
 | Français : séance du jour (~12 min : révisions, règle du jour, exercices corrigés) | Fait | `src/engine/frenchSession.ts` |
-| Français B2 : compréhension écrite et orale, expression écrite et orale (formats TCF / TEF / DELF) | **Non commencé** | — |
+| Français : compréhension écrite, 12 textes originaux A2 → B2, 28 QCM justifiés par un extrait du texte ; épreuves chronométrées formats TCF (25 q / 35 min) et TEF (20 q / 30 min) | Fait, **rédigé par l'application, à relire** | `src/reading/data/fr.json` |
+| Français B2 : compréhension orale, expression écrite et orale | **Non commencé** | — |
 | Entretien d'assimilation | **Non commencé** | — |
 | Veille réglementaire automatisée | **Non commencé** | — |
 

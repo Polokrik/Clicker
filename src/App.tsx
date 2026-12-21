@@ -16,6 +16,7 @@ import { LessonScreen } from './ui/screens/LessonScreen'
 import { PlacementScreen } from './ui/screens/PlacementScreen'
 import { CivicScreen } from './ui/screens/CivicScreen'
 import { FrenchSessionScreen } from './ui/screens/FrenchSessionScreen'
+import { ReadingScreen } from './ui/screens/ReadingScreen'
 import { QuickRoundScreen } from './ui/screens/QuickRoundScreen'
 import { ChallengeScreen, type ChallengeStart } from './ui/screens/ChallengeScreen'
 import { challengeFromHash } from './engine/challenge'
@@ -26,8 +27,8 @@ type Tab = 'forge' | 'rack' | 'veins' | 'workshop' | 'civic'
 /** En mode étude, des icônes neutres (révision, progrès, leçons, réglages). */
 const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop', civic: 'civic' }
 
-/** L'examen civique est présent dans les deux formats ; il passe en premier si c'est l'objectif choisi. */
-const TABS: Tab[] = appGoal === 'civic' ? ['civic', 'forge', 'rack', 'veins', 'workshop'] : ['forge', 'rack', 'veins', 'workshop', 'civic']
+/** Révisions, examen civique, progression (français / civique), leçons, réglages — dans les deux formats. */
+const TABS: Tab[] = ['forge', 'civic', 'rack', 'veins', 'workshop']
 
 export default function App() {
   const { loaded, init, player, lesson, tickPassive } = useGame()
@@ -46,6 +47,7 @@ export default function App() {
   const [placementOpen, setPlacementOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
   const [dailyOpen, setDailyOpen] = useState(false)
+  const [readingOpen, setReadingOpen] = useState(false)
   const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen() && !incoming)
 
   useEffect(() => {
@@ -111,6 +113,8 @@ export default function App() {
         <LessonScreen />
       ) : challenge ? (
         <ChallengeScreen start={challenge} onClose={closeChallenge} />
+      ) : readingOpen ? (
+        <ReadingScreen onClose={() => setReadingOpen(false)} />
       ) : dailyOpen ? (
         <FrenchSessionScreen onClose={() => setDailyOpen(false)} />
       ) : quickOpen ? (
@@ -135,7 +139,7 @@ export default function App() {
           )}
           {tab === 'civic' && <CivicScreen onFocus={setCivicFocus} />}
           {tab === 'rack' && <RackScreen />}
-          {tab === 'veins' && <VeinsScreen />}
+          {tab === 'veins' && <VeinsScreen onOpenReading={() => setReadingOpen(true)} />}
           {tab === 'workshop' && <WorkshopScreen
               onReplayTutorial={() => setTutorialOpen(true)}
               onOpenPlacement={() => setPlacementOpen(true)}
@@ -145,7 +149,7 @@ export default function App() {
         </>
       )}
 
-      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !(tab === 'civic' && civicFocus) && (
+      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !readingOpen && !(tab === 'civic' && civicFocus) && (
         <nav className="tabbar">
           {TABS.map((id) => (
             <button
