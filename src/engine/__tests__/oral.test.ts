@@ -15,3 +15,10 @@ describe('oral', () => {
     expect([delf.minutes, delf.prep_minutes]).toEqual([20, 30])
   })
 })
+
+describe('audio de compréhension orale', () => {
+  it('chaque document déclaré avec un audio a son fichier MP3 dans public/', () => {
+    const files = Object.keys(import.meta.glob('../../../public/audio/co/*.mp3')).map((f) => f.replace('../../../public/', ''))
+    for (const d of listeningDocs) if (d.audio) expect(files, d.id).toContain(d.audio)
+  })
+})

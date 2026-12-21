@@ -1,5 +1,5 @@
 {
-  "note": "Scripts originaux, rédigés par l'application (brouillon). « audio » reste vide tant que l'enregistrement n'est pas généré : l'app lit alors le texte avec la voix du téléphone.",
+  "note": "Scripts originaux, rédigés par l'application (brouillon). Audio généré par Paul avec Voice Studio (M1 : sa voix TTS ; M2, F1, F2 : voix du catalogue), 2026-12-21.",
   "review_status": "draft",
   "written_at": "2026-12-21",
   "voices": {
@@ -20,7 +20,7 @@
           "text": "Mesdames et messieurs, le train TER numéro 8 6 4 2 à destination de Rouen, prévu au départ à 14 h 10, partira avec un retard d'environ vingt minutes. Il partira voie 3 au lieu de la voie 5. Nous vous prions de nous excuser pour la gêne occasionnée."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/gare-annonce.mp3",
       "questions": [
         {
           "id": "gare-annonce-q1",
@@ -63,7 +63,7 @@
           "text": "Bonjour, ici le cabinet du docteur Lemaire. Votre rendez-vous de jeudi 9 heures doit être déplacé, car le docteur sera absent. Nous vous proposons vendredi à 11 heures. Merci de nous rappeler au 04 76 12 34 56 pour confirmer. Bonne journée."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/cabinet-message.mp3",
       "questions": [
         {
           "id": "cabinet-message-q1",
@@ -118,7 +118,7 @@
           "text": "Oui, avec le livret de famille ou un acte de naissance. Ensuite, la mairie vous enverra un certificat d'inscription, et vous prendrez rendez-vous avec le directeur de l'école."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/mairie-dialogue.mp3",
       "questions": [
         {
           "id": "mairie-dialogue-q1",
@@ -161,7 +161,7 @@
           "text": "Dans notre ville, le nombre de cyclistes a doublé en cinq ans. Pour la municipalité, c'est le résultat des nouvelles pistes cyclables, plus larges et séparées des voitures. Mais tout le monde n'est pas satisfait : certains commerçants regrettent la disparition de places de stationnement devant leur magasin. La mairie promet un parking supplémentaire à l'entrée du centre d'ici l'été."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/radio-velo.mp3",
       "questions": [
         {
           "id": "radio-velo-q1",
@@ -216,7 +216,7 @@
           "text": "Paradoxalement, oui. Les jeunes retraités s'engagent beaucoup. Ce qui nous manque, ce sont plutôt des locaux adaptés et des véhicules pour récupérer les dons. Sans cela, nous devons refuser des marchandises, ce qui est absurde."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/interview-benevolat.mp3",
       "questions": [
         {
           "id": "interview-benevolat-q1",
@@ -277,7 +277,7 @@
           "text": "Je ne nie pas ces risques, mais je crois qu'il faut distinguer les usages. Regarder un documentaire avec ses parents n'a rien à voir avec passer des heures seul devant des vidéos. L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/debat-ecrans.mp3",
       "questions": [
         {
           "id": "debat-ecrans-q1",
