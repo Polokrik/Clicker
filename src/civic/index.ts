@@ -34,6 +34,8 @@ const SourceSchema = z.object({
   notes: z.string(),
   sha256: z.string().optional(),
   bytes: z.number().optional(),
+  /** Copie du document dans le dépôt (docs/citizenship/sources). */
+  local_copy: z.string().optional(),
 })
 export type Source = z.infer<typeof SourceSchema>
 

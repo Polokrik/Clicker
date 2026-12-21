@@ -49,10 +49,14 @@ exigences en fin de document).
 
 ## Sources
 
-Les PDF ne sont **pas** stockés dans ce dépôt (public) : seuls leur lien, leur empreinte et leur taille
-le sont. Raisons : les mentions légales du ministère encadrent la reproduction, les sujets des
-certificateurs sont protégés, et le CECR n'autorise que des extraits de 500 mots maximum, hors usage
-commercial.
+Copies conservées dans [`sources/`](sources/) (documents publics, librement accessibles, rangés avec
+leur provenance) : questions de connaissance, Livret du citoyen, Charte des droits et devoirs,
+manuel du candidat FEI. Crédits : ministère de l'Intérieur (DGEF) et France Éducation international.
+Les empreintes SHA-256 ci-dessous permettent de vérifier qu'une copie est identique à l'original.
+
+Non copiés : le CECR (son propre texte n'autorise que des extraits de 500 mots, « © Conseil de
+l'Europe ») et les exemples d'épreuves TEF (sujets du certificateur ; le cahier de référence demande
+de ne pas les recopier). Seuls leur lien et leur empreinte figurent ici.
 
 | Document | Organisme | URL | Acquisition | Empreinte · taille |
 |---|---|---|---|---|

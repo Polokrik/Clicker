@@ -94,11 +94,12 @@
       "status": "in_force",
       "checked_at": "2026-12-21",
       "acquisition": "validated",
-      "rights": "Reproduction encadrée par les mentions légales du ministère (non lues : HTTP 403) — usage non commercial à vérifier",
+      "rights": "Reproduction encadrée par les mentions légales du ministère (non lues : HTTP 403) — usage non commercial à vérifier — document public librement accessible, copie conservée avec mention de la source",
       "notes": "Téléchargement validé : HTTP 200, application/pdf, 324 368 octets, 11 pages, SHA-256 ci-dessous. Intitulés seuls, sans propositions ni corrigés. 15 intitulés en image transcrits à la main. Empreinte identique au fichier fourni par l'utilisateur.",
       "sha256": "482f5d9f91f0fd33e0726800022c66bd6bac6f8edadd0a2492820a7b5eb2bed6",
       "bytes": 324368,
-      "mime": "application/pdf"
+      "mime": "application/pdf",
+      "local_copy": "docs/citizenship/sources/examen-civique-naturalisation-questions-de-connaissance-20251212.pdf"
     },
     {
       "id": "SRC-MANUEL-FEI",
@@ -110,11 +111,12 @@
       "status": "in_force",
       "checked_at": "2026-12-21",
       "acquisition": "validated",
-      "rights": "Document du certificateur : diffusion à vérifier, conservé hors du dépôt public",
+      "rights": "Document du certificateur : diffusion à vérifier — document public librement accessible, copie conservée avec mention de la source",
       "notes": "Fourni par l'utilisateur. 44 pages. Annexe n°1 (p. 28-31) = référentiel des 14 notions, en images ; p. 6 = répartition des 40 questions par notion (image).",
       "sha256": "0355bccee80f825f80b33a9ead9c1a0388170fa84e630090ac881ab9bb0ccc4a",
       "bytes": 5249722,
-      "mime": "application/pdf"
+      "mime": "application/pdf",
+      "local_copy": "docs/citizenship/sources/manuel-candidat-examen-civique-fei-2026-09.pdf"
     },
     {
       "id": "SRC-LIVRET",
@@ -126,11 +128,12 @@
       "status": "in_force",
       "checked_at": "2026-12-21",
       "acquisition": "validated",
-      "rights": "Mentions légales du ministère (à vérifier)",
+      "rights": "Mentions légales du ministère (à vérifier) — document public librement accessible, copie conservée avec mention de la source",
       "notes": "Fourni par l'utilisateur. 83 pages, texte en images (OCR nécessaire avant exploitation).",
       "sha256": "064327e3b784f7731d718a830dcc838ca7d9290fe3485620d79dcbae368a0a6e",
       "bytes": 18144067,
-      "mime": "application/pdf"
+      "mime": "application/pdf",
+      "local_copy": "docs/citizenship/sources/livret-du-citoyen-2026.pdf"
     },
     {
       "id": "SRC-CHARTE",
@@ -142,11 +145,12 @@
       "status": "in_force",
       "checked_at": "2026-12-21",
       "acquisition": "validated",
-      "rights": "Mentions légales du ministère (à vérifier)",
+      "rights": "Mentions légales du ministère (à vérifier) — document public librement accessible, copie conservée avec mention de la source",
       "notes": "Fourni par l'utilisateur. 2 pages en images (OCR nécessaire). Référence pour l'entretien d'assimilation.",
       "sha256": "6223c742c585379158eb8f31c386a9cf9b0fe64d09180e69f8602cc1f2fa1680",
       "bytes": 2848058,
-      "mime": "application/pdf"
+      "mime": "application/pdf",
+      "local_copy": "docs/citizenship/sources/charte-des-droits-et-devoirs-du-citoyen-francais.pdf"
     },
     {
       "id": "SRC-FICHES",
