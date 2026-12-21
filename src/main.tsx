@@ -8,7 +8,19 @@ import { useGame } from './store/gameStore'
 import { activePack, packs } from './content'
 import { STR } from './i18n/strings'
 
-registerSW({ immediate: true })
+// Mise à jour automatique : le nouveau service worker prend la main et la page se recharge.
+// On vérifie aussi toutes les heures et au retour sur l'app (une PWA installée reste ouverte longtemps).
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, registration) {
+    if (!registration) return
+    const check = () => void registration.update().catch(() => undefined)
+    setInterval(check, 60 * 60 * 1000)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') check()
+    })
+  },
+})
 
 // Interface de debug minimale (roadmap M1) : état du jeu et contenu en console.
 declare global {
