@@ -805,3 +805,6 @@ button {
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .civic-question .choices button.is-right { border-color: var(--success); box-shadow: inset 0 0 0 2px var(--success); opacity: 1; }
 .civic-question .choices button.is-wrong { border-color: var(--danger); box-shadow: inset 0 0 0 2px var(--danger); opacity: 1; }
+.intro-other { margin-top: 14px; font-size: 0.8rem; color: var(--steel-200); text-decoration: underline; }
+.lang-title { line-height: 1.5; }
+.resting.forge-stage .miner { margin: min(27vh, 230px) auto 0; }

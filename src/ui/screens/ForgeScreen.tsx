@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { isStudy } from '../../mode'
+import { appGoal, isStudy } from '../../mode'
 import { openVeins } from '../../store/gameStore'
 import { useGame } from '../../store/gameStore'
 import { activePack } from '../../content'
@@ -90,11 +90,19 @@ export function ForgeScreen({
             <>
               <h2>{STR.forge.firstTitle}</h2>
               <p>{STR.forge.firstHint}</p>
-              <button className="primary-btn" onClick={() => startLesson(firstVein.id)}>
-                {STR.forge.firstVein}
-              </button>
-              <button className="ghost-btn" style={{ marginTop: 12 }} onClick={onOpenPlacement}>
+              {/* Objectif « apprendre le français » : le test de niveau passe en premier. */}
+              <button
+                className={appGoal === 'french' ? 'primary-btn' : 'ghost-btn'}
+                onClick={onOpenPlacement}
+              >
                 {STR.placement.cta}
+              </button>
+              <button
+                className={appGoal === 'french' ? 'ghost-btn' : 'primary-btn'}
+                style={{ marginTop: 12 }}
+                onClick={() => startLesson(firstVein.id)}
+              >
+                {STR.forge.firstVein}
               </button>
             </>
           ) : (

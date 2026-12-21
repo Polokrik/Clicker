@@ -5,7 +5,7 @@ import { isDue } from './engine/scheduler'
 import { STR, UI_LANG } from './i18n/strings'
 import { Tutorial, tutorialSeen } from './ui/Tutorial'
 import { LanguagePicker } from './ui/LanguagePicker'
-import { isStudy } from './mode'
+import { appGoal, isStudy } from './mode'
 import { activePackId, choosePack, needsLanguageChoice, packs } from './content'
 import { TabIcon } from './ui/components/TabIcon'
 import { ForgeScreen } from './ui/screens/ForgeScreen'
@@ -25,14 +25,12 @@ type Tab = 'forge' | 'rack' | 'veins' | 'workshop' | 'civic'
 /** En mode étude, des icônes neutres (révision, progrès, leçons, réglages). */
 const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop', civic: 'civic' }
 
-const GAME_TABS: Tab[] = ['forge', 'rack', 'veins', 'workshop']
-/** Parcours étude : l'examen civique en premier, puis la langue. */
-const STUDY_TABS: Tab[] = ['civic', 'forge', 'rack', 'veins', 'workshop']
-const TABS = isStudy ? STUDY_TABS : GAME_TABS
+/** L'examen civique est présent dans les deux formats ; il passe en premier si c'est l'objectif choisi. */
+const TABS: Tab[] = appGoal === 'civic' ? ['civic', 'forge', 'rack', 'veins', 'workshop'] : ['forge', 'rack', 'veins', 'workshop', 'civic']
 
 export default function App() {
   const { loaded, init, player, lesson, tickPassive } = useGame()
-  const [tab, setTab] = useState<Tab>(isStudy ? 'civic' : 'forge')
+  const [tab, setTab] = useState<Tab>(appGoal === 'civic' ? 'civic' : 'forge')
   const [civicFocus, setCivicFocus] = useState(false)
   // Lien de défi reçu (#c=…), uniquement si son pack existe.
   const [incoming] = useState(() => {

@@ -6,6 +6,7 @@
 export type AppMode = 'game' | 'study'
 
 const MODE_KEY = 'forge-mode'
+const GOAL_KEY = 'forge-goal'
 const PACK_KEY = 'forge-pack'
 
 function storedMode(): AppMode {
@@ -17,11 +18,25 @@ function storedMode(): AppMode {
 }
 
 export const appMode: AppMode = storedMode()
+
+/** Objectif principal choisi à l'accueil : il décide de l'écran d'ouverture. */
+export type Goal = 'french' | 'civic'
+
+function storedGoal(): Goal {
+  try {
+    return localStorage.getItem(GOAL_KEY) === 'civic' ? 'civic' : 'french'
+  } catch {
+    return 'french'
+  }
+}
+
+export const appGoal: Goal = storedGoal()
 export const isStudy = appMode === 'study'
 
 /** Mémorise le parcours (et éventuellement le pack) puis recharge. */
-export function chooseMode(mode: AppMode, packId?: string): void {
+export function chooseMode(mode: AppMode, packId?: string, goal?: Goal): void {
   try {
+    if (goal) localStorage.setItem(GOAL_KEY, goal)
     localStorage.setItem(MODE_KEY, mode)
     if (packId) localStorage.setItem(PACK_KEY, packId)
   } catch {

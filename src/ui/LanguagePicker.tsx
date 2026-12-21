@@ -1,55 +1,46 @@
 import { useState } from 'react'
 import { packs } from '../content'
-import { chooseMode } from '../mode'
-import { Miner } from './components/Miner'
+import { chooseMode, type Goal } from '../mode'
 
-/** Ce que dit un locuteur de chaque langue source, dans sa propre langue. */
-const I_SPEAK: Record<string, string> = {
-  en: 'I speak English',
-  fr: 'Je parle français',
-  hi: 'मैं हिन्दी बोलता हूँ',
-}
-
-/** Pack du parcours citoyenneté : apprendre le français. */
-function studyPackId(): string {
+/** Pack « apprendre le français » (interface en anglais pour l'instant). */
+function frenchPackId(): string {
   return packs['en-fr'] ? 'en-fr' : (Object.values(packs).find((p) => p.targetLang === 'fr')?.id ?? Object.keys(packs)[0])
 }
 
 /**
- * Premier lancement, en deux temps et bilingue (l'interface n'a pas encore de
- * langue) : 1) le parcours — jeu ou préparation sérieuse à la citoyenneté ;
- * 2) pour le jeu, la langue (celle du navigateur en premier).
+ * Premier lancement, bilingue (l'interface n'a pas encore de langue), en deux
+ * questions : 1) l'objectif — apprendre le français ou préparer l'examen civique ;
+ * 2) le format — normal (sobre) ou jeu. Les deux restent modifiables dans les réglages.
  */
 export function LanguagePicker() {
-  const [step, setStep] = useState<'path' | 'language'>('path')
-  const browser = (typeof navigator !== 'undefined' ? navigator.language : 'en').slice(0, 2)
-  const options = Object.values(packs).sort(
-    (a, b) => Number(b.sourceLang === browser) - Number(a.sourceLang === browser),
-  )
+  const [goal, setGoal] = useState<Goal | null>(null)
 
-  if (step === 'path') {
+  if (!goal) {
     return (
       <div className="app">
         <div className="screen lang-picker">
-          <h1 className="intro-title">Welcome · Bienvenue</h1>
-          <p className="lang-title">What brings you here? · Qu’est-ce qui t’amène ?</p>
+          <h1 className="intro-title">Bienvenue · Welcome</h1>
+          <p className="lang-title">Naturalisation française : que voulez-vous préparer ?<br />French citizenship: what do you want to prepare?</p>
           <div className="lang-options">
-            <button className="lang-option path-study" onClick={() => chooseMode('study', studyPackId())}>
-              <span className="lang-pair">STUDY · ÉTUDE</span>
-              <span className="lang-name">Prepare for French citizenship</span>
-              <span className="lang-name-alt">Préparer la citoyenneté française</span>
-              <span className="lang-sub">
-                Structured French lessons and reviews, no game elements. Civic-knowledge module in preparation.
-              </span>
+            <button className="lang-option path-study" onClick={() => setGoal('french')}>
+              <span className="lang-pair">1 · FRANÇAIS · FRENCH</span>
+              <span className="lang-name">Apprendre le français</span>
+              <span className="lang-name-alt">Learn French</span>
+              <span className="lang-sub">Test de niveau, puis leçons et révisions jusqu’au niveau de l’examen. · Level test, then lessons and reviews up to exam level.</span>
             </button>
-            <button className="lang-option" onClick={() => setStep('language')}>
-              <span className="lang-pair">GAME · JEU</span>
-              <span className="lang-name">Learn by playing</span>
-              <span className="lang-name-alt">Apprendre en jouant</span>
-              <span className="lang-sub">Word Forge: short game sessions, French ↔ English.</span>
+            <button className="lang-option path-study" onClick={() => setGoal('civic')}>
+              <span className="lang-pair">2 · EXAMEN CIVIQUE · CIVIC EXAM</span>
+              <span className="lang-name">Préparer l’examen civique</span>
+              <span className="lang-name-alt">Prepare the civic exam</span>
+              <span className="lang-sub">Les 14 notions officielles, séances du jour et examens blancs de 40 questions. · The 14 official notions, daily sessions and 40-question mock exams.</span>
             </button>
           </div>
-          <p className="intro-note">You can switch later in Settings · Modifiable ensuite dans les réglages</p>
+          <p className="intro-note">Les deux restent accessibles ensuite · Both stay available afterwards</p>
+          {packs['fr-en'] && (
+            <button className="intro-other" onClick={() => chooseMode('game', 'fr-en', 'french')}>
+              Je parle français et je veux apprendre l’anglais (jeu Word Forge)
+            </button>
+          )}
         </div>
       </div>
     )
@@ -58,22 +49,24 @@ export function LanguagePicker() {
   return (
     <div className="app">
       <div className="screen lang-picker">
-        <Miner pose="idle" height={150} />
-        <h1>Word Forge</h1>
-        <p className="lang-title">Choose your language · Choisis ta langue</p>
+        <h1 className="intro-title">Quel format ? · Which format?</h1>
         <div className="lang-options">
-          {options.map((pack) => (
-            <button key={pack.id} className="lang-option" onClick={() => chooseMode('game', pack.id)}>
-              <span className="lang-pair">
-                {pack.sourceLang.toUpperCase()} → {pack.targetLang.toUpperCase()}
-              </span>
-              <span className="lang-name">{pack.name}</span>
-              <span className="lang-sub">{I_SPEAK[pack.sourceLang] ?? pack.sourceLang}</span>
-            </button>
-          ))}
+          <button className="lang-option path-study" onClick={() => chooseMode('study', frenchPackId(), goal)}>
+            <span className="lang-pair">NORMAL · STANDARD</span>
+            <span className="lang-name">Format normal</span>
+            <span className="lang-name-alt">Standard format</span>
+            <span className="lang-sub">Sobre, sans éléments de jeu. · Plain, no game elements.</span>
+          </button>
+          <button className="lang-option" onClick={() => chooseMode('game', frenchPackId(), goal)}>
+            <span className="lang-pair">JEU · GAME</span>
+            <span className="lang-name">Format jeu</span>
+            <span className="lang-name-alt">Game format</span>
+            <span className="lang-sub">Le même contenu, avec une mascotte, des récompenses et des défis. · Same content, with a mascot, rewards and challenges.</span>
+          </button>
         </div>
-        <button className="ghost-btn" style={{ marginTop: 16 }} onClick={() => setStep('path')}>
-          ← Back · Retour
+        <p className="intro-note">Modifiable dans les réglages · You can change it in Settings</p>
+        <button className="ghost-btn" style={{ marginTop: 12 }} onClick={() => setGoal(null)}>
+          ← Retour · Back
         </button>
       </div>
     </div>

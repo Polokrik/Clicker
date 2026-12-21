@@ -187,9 +187,9 @@
       "version": null,
       "status": "in_force",
       "checked_at": "2026-12-21",
-      "acquisition": "published",
+      "acquisition": "accessible",
       "rights": "Sujets protégés : ne pas recopier",
-      "notes": "Module B2 non commencé."
+      "notes": "Page lue le 2026-12-21 : CO 25 QCM 20 min ; CE 25 QCM 35 min ; EE 3 tâches 30 min (30-60, 40-90, 40-90 mots) ; EO 3 tâches 10 min ; total 1 h 35 ; évalue jusqu'au B2 ; attestation 2 ans ; recorrections suspendues depuis le 1/09/2026."
     },
     {
       "id": "SRC-TEF-IRN",
@@ -208,14 +208,14 @@
       "id": "SRC-DELF-B2",
       "title": "DELF B2 — France Éducation international",
       "organisation": "France Éducation international",
-      "url": "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2",
+      "url": "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-b2/exemples-sujets",
       "kind": "certifier",
       "version": null,
       "status": "in_force",
       "checked_at": "2026-12-21",
-      "acquisition": "published",
+      "acquisition": "accessible",
       "rights": "Sujets protégés : ne pas recopier",
-      "notes": "Module B2 non commencé."
+      "notes": "Page des exemples lue : 2 formats d'épreuves collectives, exemples avec documents candidat/examinateur/transcription et MP3 (non téléchargés)."
     },
     {
       "id": "SRC-CECR-2021",
@@ -247,6 +247,70 @@
       "notes": "Fourni par l'utilisateur. 25 pages, daté d'avril 2023 : probablement antérieur au format TEF IRN d'avril 2025 (B2). À ne pas utiliser comme format de référence sans contrôle.",
       "sha256": "dd15dc2faab0629fe0edcb9682d614252d9d865442f7ca7c0c82a74cd5417eee",
       "bytes": 2268352,
+      "mime": "application/pdf"
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "in_force",
+      "kind": "certifier",
+      "id": "SRC-TEF-IRN-EE-2025",
+      "title": "TEF IRN — expression écrite : description et exemples (mars 2025)",
+      "organisation": "CCI Paris Île-de-France",
+      "url": "https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2025/03/exemples-epreuves-tefirn-ee.pdf",
+      "version": "2025-03",
+      "acquisition": "validated",
+      "rights": "« © CCI Paris Ile-de-France - Toute reproduction est interdite » (mention lue dans le PDF) : non copié",
+      "notes": "6 pages. Format lu : 2 sections (A : message pour prendre des nouvelles, 40 mots minimum ; B : exposer ses motivations pour convaincre), 30 min, sur ordinateur, deux évaluateurs indépendants. Sujets non recopiés.",
+      "sha256": "24c8112a21800fd498402f71ae83ec0b8c662b9184559da9150365489de4ea20",
+      "bytes": 153122,
+      "mime": "application/pdf"
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "in_force",
+      "kind": "certifier",
+      "id": "SRC-TEF-IRN-EO-2025",
+      "title": "TEF IRN — expression orale : description et exemples (mars 2025)",
+      "organisation": "CCI Paris Île-de-France",
+      "url": "https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2025/03/exemples-epreuves-tefirn-eo.pdf",
+      "version": "2025-03",
+      "acquisition": "validated",
+      "rights": "« Toute reproduction est interdite » : non copié",
+      "notes": "6 pages. Format lu : face à face, 2 sections de 5 min (A : téléphoner pour obtenir des informations ; B : aider un ami à prendre une décision), épreuve enregistrée pour double évaluation.",
+      "sha256": "53e444c51af12ca26de9d47062bcd75b215adf46f30741f272abf628cf39e7a6",
+      "bytes": 241888,
+      "mime": "application/pdf"
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "in_force",
+      "kind": "certifier",
+      "id": "SRC-TEF-NIVEAUX",
+      "title": "TEF — grille d'interprétation des niveaux (CECR)",
+      "organisation": "CCI Paris Île-de-France",
+      "url": "https://www.lefrancaisdesaffaires.fr/wp-content/uploads/2024/10/grille-interpretation-des-niveaux-tef-cecr.pdf",
+      "version": "2024-10",
+      "acquisition": "validated",
+      "rights": "Document du certificateur : non copié",
+      "notes": "2 pages, descripteurs « Vous pouvez… » par niveau.",
+      "sha256": "8d05e284d326914e526571d53743b4b77b1b7445e96405f8824034506942cfbc",
+      "bytes": 80915,
+      "mime": "application/pdf"
+    },
+    {
+      "checked_at": "2026-12-21",
+      "status": "in_force",
+      "kind": "certifier",
+      "id": "SRC-DELF-B2-GRILLE-PE",
+      "title": "DELF B2 — grille d'évaluation de la production écrite",
+      "organisation": "France Éducation international",
+      "url": "https://www.france-education-international.fr/document/grille-pe-b2",
+      "version": null,
+      "acquisition": "validated",
+      "rights": "« Document réservé aux correcteurs » : non copié, critères seulement cités",
+      "notes": "1 page. Critères publiés aussi sur la page des exemples : réalisation de la tâche, cohérence et cohésion, adéquation sociolinguistique, lexique, morphosyntaxe ; 250 mots minimum.",
+      "sha256": "e26eb81554f27173b5fb649fe08ddf9f6297053e08f172760be88b14cb1dd405",
+      "bytes": 105639,
       "mime": "application/pdf"
     }
   ]
