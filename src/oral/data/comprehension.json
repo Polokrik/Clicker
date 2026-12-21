@@ -320,7 +320,7 @@
           "text": "Chers clients, notre magasin fermera exceptionnellement à 19 heures ce soir, en raison d'un inventaire. Les caisses automatiques resteront ouvertes jusqu'à 18 h 45. Merci de votre compréhension."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/supermarche-annonce.mp3",
       "questions": [
         {
           "id": "supermarche-annonce-q1",
@@ -363,7 +363,7 @@
           "text": "Bonjour, c'est le garage Moreau. Votre voiture est prête : le changement des pneus est terminé. Mais nous avons aussi remarqué un problème de freins. Rappelez-nous avant de venir, pour qu'on en parle. Nous sommes ouverts jusqu'à 18 heures."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/repondeur-garage.mp3",
       "questions": [
         {
           "id": "repondeur-garage-q1",
@@ -406,7 +406,7 @@
           "text": "Demain, le temps sera ensoleillé dans le sud du pays, avec des températures jusqu'à 25 degrés. Dans le nord, en revanche, des pluies sont attendues dès le matin. Pensez à prendre un parapluie si vous circulez en Normandie ou dans les Hauts-de-France."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/meteo.mp3",
       "questions": [
         {
           "id": "meteo-q1",
@@ -461,7 +461,7 @@
           "text": "Je vous donne des pastilles, trois par jour maximum. Si ça ne va pas mieux dans quatre jours, il faudra consulter votre médecin traitant."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/pharmacie-dialogue.mp3",
       "questions": [
         {
           "id": "pharmacie-dialogue-q1",
@@ -530,7 +530,7 @@
           "text": "Oui, ou bien la garantie Visale. Vous pouvez visiter samedi matin, si vous voulez."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/agence-logement.mp3",
       "questions": [
         {
           "id": "agence-logement-q1",
@@ -587,7 +587,7 @@
           "text": "Depuis le 1er janvier, dans notre agglomération, tous les emballages se trient : pots de yaourt, barquettes et films plastiques vont désormais dans le bac jaune. Les habitants semblent avoir adopté la consigne, mais le service de collecte constate encore des erreurs : le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet. Un guide du tri sera distribué dans toutes les boîtes aux lettres."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/radio-tri.mp3",
       "questions": [
         {
           "id": "radio-tri-q1",
@@ -656,7 +656,7 @@
           "text": "Je dois respecter un préavis d'un mois, donc à partir du 1er avril."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/entretien-embauche.mp3",
       "questions": [
         {
           "id": "entretien-embauche-q1",
@@ -699,7 +699,7 @@
           "text": "On entend souvent que les anglicismes menacent le français. Pourtant, notre langue a toujours emprunté : « algèbre » vient de l'arabe, « kiosque » du turc. Ce qui devrait nous inquiéter, ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux, celui qui remplace un mot français parfaitement clair. Dire « deadline » quand « échéance » existe n'enrichit pas la langue : cela l'appauvrit."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/chronique-anglicismes.mp3",
       "questions": [
         {
           "id": "chronique-anglicismes-q1",
@@ -764,7 +764,7 @@
           "text": "C'est vrai, il faut l'adapter à chaque secteur. Mais refuser de l'expérimenter serait une erreur."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/debat-semaine.mp3",
       "questions": [
         {
           "id": "debat-semaine-q1",
@@ -819,7 +819,7 @@
           "text": "Mieux que prévu. Mais le vrai succès, ce n'est pas le chiffre d'affaires : c'est que les habitants se retrouvent à nouveau. L'épicerie est devenue un lieu de rencontre."
         }
       ],
-      "audio": null,
+      "audio": "audio/co/interview-epicerie.mp3",
       "questions": [
         {
           "id": "interview-epicerie-q1",
