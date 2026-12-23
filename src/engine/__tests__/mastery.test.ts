@@ -1,3 +1,4 @@
+import { capByComprehension } from '../mastery'
 import { describe, expect, it } from 'vitest'
 import { Rating } from 'ts-fsrs'
 import { applyReview, newItemState } from '../scheduler'
@@ -59,5 +60,21 @@ describe('test de niveau', () => {
   it('liste les règles faibles, la pire d’abord', () => {
     const r = { v1: { correct: 1, total: 2 }, v2: { correct: 0, total: 2 }, v3: { correct: 2, total: 2 } }
     expect(weakVeins(r)).toEqual(['v2'])
+  })
+})
+
+describe('niveau limité par la compréhension', () => {
+  const c = (correct: number) => ({ correct, total: 2 })
+  it('une seule bonne réponse par niveau suffit à le garder', () => {
+    expect(capByComprehension('B2', { A2: c(2), B1: c(1), B2: c(1) })).toBe('B2')
+  })
+  it('aucune bonne réponse à un niveau : on s’arrête juste en dessous', () => {
+    expect(capByComprehension('B2', { A2: c(2), B1: c(1), B2: c(0) })).toBe('B1')
+    expect(capByComprehension('B2', { A2: c(2), B1: c(0), B2: c(1) })).toBe('A2')
+  })
+  it('ne monte jamais le niveau, et n’invente rien si l’écoute est passée', () => {
+    expect(capByComprehension('A2', { A2: c(2), B1: c(2), B2: c(2) })).toBe('A2')
+    expect(capByComprehension(null, { A2: c(2) })).toBeNull()
+    expect(capByComprehension('B2', {})).toBe('B2')
   })
 })

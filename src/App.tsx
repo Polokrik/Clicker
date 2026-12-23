@@ -15,7 +15,11 @@ import { WorkshopScreen } from './ui/screens/WorkshopScreen'
 import { LessonScreen } from './ui/screens/LessonScreen'
 import { PlacementScreen } from './ui/screens/PlacementScreen'
 import { CivicScreen } from './ui/screens/CivicScreen'
-import { FrenchSessionScreen } from './ui/screens/FrenchSessionScreen'
+import { TodayScreen } from './ui/screens/TodayScreen'
+import { PlanScreen } from './ui/screens/PlanScreen'
+import { InterviewScreen } from './ui/screens/InterviewScreen'
+import type { RunKey } from './ui/components/RunControls'
+import type { ReadinessId } from './engine/readiness'
 import { ReadingScreen } from './ui/screens/ReadingScreen'
 import { WritingScreen } from './ui/screens/WritingScreen'
 import { OralScreen } from './ui/screens/OralScreen'
@@ -26,16 +30,23 @@ import { WelcomeBackModal } from './ui/WelcomeBackModal'
 
 type Tab = 'forge' | 'rack' | 'veins' | 'workshop' | 'civic'
 
-/** En mode étude, des icônes neutres (révision, progrès, leçons, réglages). */
-const STUDY_ICON: Record<Tab, string> = { forge: 'review', rack: 'progress', veins: 'lessons', workshop: 'workshop', civic: 'civic' }
+/** En mode étude, des icônes neutres (jour, progrès, leçons, réglages). */
+const STUDY_ICON: Record<Tab, string> = { forge: 'today', rack: 'progress', veins: 'lessons', workshop: 'workshop', civic: 'civic' }
 
-/** Révisions, examen civique, progression (français / civique), leçons, réglages — dans les deux formats. */
+/** Aujourd'hui (ou la forge), examen civique, progression (français / civique), leçons, réglages — dans les deux formats. */
+/** Écrans ouverts par-dessus les onglets. */
+type Overlay = 'today' | 'review' | 'reading' | 'listening' | 'writing' | 'speaking' | 'interview' | 'placement' | 'quick' | 'plan'
+
 const TABS: Tab[] = ['forge', 'civic', 'rack', 'veins', 'workshop']
 
 export default function App() {
   const { loaded, init, player, lesson, tickPassive } = useGame()
-  const [tab, setTab] = useState<Tab>(appGoal === 'civic' ? 'civic' : 'forge')
-  const [civicFocus, setCivicFocus] = useState(false)
+  const [tab, setTab] = useState<Tab>(!isStudy && appGoal === 'civic' ? 'civic' : 'forge')
+  const [overlay, setOverlay] = useState<Overlay | null>(null)
+  /** Une épreuve ou une séance occupe tout l'écran : la barre d'onglets disparaît. */
+  const [focused, setFocused] = useState(false)
+  /** Épreuve en pause à rouvrir directement. */
+  const [resume, setResume] = useState<RunKey | null>(null)
   // Lien de défi reçu (#c=…), uniquement si son pack existe.
   const [incoming] = useState(() => {
     const c = challengeFromHash(location.hash)
@@ -46,12 +57,6 @@ export default function App() {
     incoming && incoming.pack === activePackId ? { mode: 'incoming', challenge: incoming } : null,
   )
   const [challengeDismissed, setChallengeDismissed] = useState(false)
-  const [placementOpen, setPlacementOpen] = useState(false)
-  const [quickOpen, setQuickOpen] = useState(false)
-  const [dailyOpen, setDailyOpen] = useState(false)
-  const [readingOpen, setReadingOpen] = useState(false)
-  const [writingOpen, setWritingOpen] = useState(false)
-  const [oralOpen, setOralOpen] = useState(false)
   const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen() && !incoming)
 
   useEffect(() => {
@@ -80,6 +85,20 @@ export default function App() {
     return null
   }
   if (chooseLanguage) return <LanguagePicker />
+
+  const close = () => {
+    setOverlay(null)
+    setResume(null)
+  }
+  function openRun(key: RunKey) {
+    setResume(key)
+    if (key === 'mock') setTab('civic')
+    else setOverlay(key === 'listening' ? 'listening' : 'reading')
+  }
+  function openSkill(id: ReadinessId) {
+    if (id === 'civic') setTab('civic')
+    else setOverlay(id)
+  }
 
   function closeChallenge() {
     setChallenge(null)
@@ -117,57 +136,66 @@ export default function App() {
         <LessonScreen />
       ) : challenge ? (
         <ChallengeScreen start={challenge} onClose={closeChallenge} />
-      ) : oralOpen ? (
-        <OralScreen onClose={() => setOralOpen(false)} />
-      ) : writingOpen ? (
-        <WritingScreen onClose={() => setWritingOpen(false)} />
-      ) : readingOpen ? (
-        <ReadingScreen onClose={() => setReadingOpen(false)} />
-      ) : dailyOpen ? (
-        <FrenchSessionScreen onClose={() => setDailyOpen(false)} />
-      ) : quickOpen ? (
-        <QuickRoundScreen onClose={() => setQuickOpen(false)} />
-      ) : placementOpen ? (
-        <PlacementScreen
-          onClose={() => setPlacementOpen(false)}
-          onStartDaily={() => {
-            setPlacementOpen(false)
-            setDailyOpen(true)
-          }}
-        />
+      ) : overlay === 'today' ? (
+        <TodayScreen onFocus={setFocused} onOpenPlacement={() => setOverlay('placement')} onOpenPlan={() => setOverlay('plan')} onOpenRun={openRun} onClose={close} />
+      ) : overlay === 'review' ? (
+        <ForgeScreen onClose={close} onOpenVeins={() => (close(), setTab('veins'))} onOpenPlacement={() => setOverlay('placement')} onOpenQuick={() => setOverlay('quick')} onOpenDaily={() => setOverlay('today')} />
+      ) : overlay === 'listening' || overlay === 'speaking' ? (
+        <OralScreen key={overlay} part={overlay} openTest={resume === 'listening'} onClose={close} />
+      ) : overlay === 'writing' ? (
+        <WritingScreen onClose={close} />
+      ) : overlay === 'interview' ? (
+        <InterviewScreen onClose={close} />
+      ) : overlay === 'plan' ? (
+        <PlanScreen onClose={close} />
+      ) : overlay === 'reading' ? (
+        <ReadingScreen openTest={resume} onClose={close} />
+      ) : overlay === 'quick' ? (
+        <QuickRoundScreen onClose={close} />
+      ) : overlay === 'placement' ? (
+        <PlacementScreen onClose={close} onStartDaily={() => (isStudy ? (close(), setTab('forge')) : setOverlay('today'))} />
       ) : (
         <>
-          {tab === 'forge' && (
-            <ForgeScreen
-              onOpenVeins={() => setTab('veins')}
-              onOpenPlacement={() => setPlacementOpen(true)}
-              onOpenQuick={() => setQuickOpen(true)}
-              onOpenDaily={() => setDailyOpen(true)}
+          {tab === 'forge' &&
+            (isStudy ? (
+              <TodayScreen onFocus={setFocused} onOpenPlacement={() => setOverlay('placement')} onOpenPlan={() => setOverlay('plan')} onOpenRun={openRun} />
+            ) : (
+              <ForgeScreen
+                onOpenVeins={() => setTab('veins')}
+                onOpenPlacement={() => setOverlay('placement')}
+                onOpenQuick={() => setOverlay('quick')}
+                onOpenDaily={() => setOverlay('today')}
+              />
+            ))}
+          {tab === 'civic' && <CivicScreen onFocus={setFocused} openMock={resume === 'mock'} />}
+          {tab === 'rack' && <RackScreen onOpen={openSkill} />}
+          {tab === 'veins' && <VeinsScreen onOpen={setOverlay} dueCount={dueCount} />}
+          {tab === 'workshop' && (
+            <WorkshopScreen
+              onReplayTutorial={() => setTutorialOpen(true)}
+              onOpenPlacement={() => setOverlay('placement')}
+              onStartChallenge={(scope) => setChallenge({ mode: 'create', scope })}
+              onOpenQuick={() => setOverlay('quick')}
+              onOpenPlan={() => setOverlay('plan')}
             />
           )}
-          {tab === 'civic' && <CivicScreen onFocus={setCivicFocus} />}
-          {tab === 'rack' && <RackScreen />}
-          {tab === 'veins' && <VeinsScreen onOpenReading={() => setReadingOpen(true)} onOpenWriting={() => setWritingOpen(true)} onOpenOral={() => setOralOpen(true)} />}
-          {tab === 'workshop' && <WorkshopScreen
-              onReplayTutorial={() => setTutorialOpen(true)}
-              onOpenPlacement={() => setPlacementOpen(true)}
-              onStartChallenge={(scope) => setChallenge({ mode: 'create', scope })}
-              onOpenQuick={() => setQuickOpen(true)}
-            />}
         </>
       )}
 
-      {!lesson && !placementOpen && !challenge && !quickOpen && !dailyOpen && !readingOpen && !writingOpen && !oralOpen && !(tab === 'civic' && civicFocus) && (
+      {!lesson && !challenge && !overlay && !focused && (
         <nav className="tabbar">
           {TABS.map((id) => (
             <button
               key={id}
               className={tab === id ? 'active' : ''}
-              onClick={() => setTab(id)}
+              onClick={() => {
+                setResume(null)
+                setTab(id)
+              }}
             >
               <TabIcon name={isStudy ? STUDY_ICON[id] : id} />
               {id === 'civic' ? STR.civic.tab : STR.tabs[id]}
-              {id === 'forge' && dueCount > 0 && <span className="badge">{dueCount}</span>}
+              {!isStudy && id === 'forge' && dueCount > 0 && <span className="badge">{dueCount}</span>}
             </button>
           ))}
         </nav>
@@ -193,7 +221,7 @@ export default function App() {
       {tutorialOpen ? (
         <Tutorial onClose={() => setTutorialOpen(false)} />
       ) : (
-        <WelcomeBackModal />
+        !isStudy && <WelcomeBackModal />
       )}
     </div>
   )

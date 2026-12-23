@@ -11,9 +11,11 @@ import { Phonetic } from '../components/Phonetic'
 import { CivicProgress } from './CivicScreen'
 import { appGoal } from '../../mode'
 import { reportHref } from '../report'
+import { Readiness } from '../components/Readiness'
+import type { ReadinessId } from '../../engine/readiness'
 
 /** Le Râtelier : la mémoire, règle par règle, avec l'urgence de chaque lingot. */
-export function RackScreen() {
+export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
   const { player } = useGame()
   const [selected, setSelected] = useState<string | null>(null)
   const [open, setOpen] = useState<Record<string, boolean>>({})
@@ -61,6 +63,7 @@ export function RackScreen() {
   return (
     <div className="screen">
       <ScreenTip id="rack" text={STR.tips.rack} />
+      {activePack.targetLang === 'fr' && <Readiness onOpen={onOpen} />}
       <div className="segmented" role="tablist">
         {(['french', 'civic'] as const).map((p) => (
           <button key={p} role="tab" aria-selected={part === p} className={part === p ? 'active' : ''} onClick={() => setPart(p)}>

@@ -8,8 +8,8 @@ const PATHS: Record<string, string> = {
   veins: 'M5 6c4-3 10-3 14 0M12 5v15M9.5 20h5',
   // curseurs de réglage
   workshop: 'M5 7h14M5 12h14M5 17h14M9 5v4M15 10v4M8 15v4',
-  // parcours étude : flèches de révision, barres de progrès, livre ouvert
-  review: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+  // parcours étude : jour coché dans l'agenda, barres de progrès, livre ouvert
+  today: 'M5 6h14v14H5zM5 10h14M9 3.5V7M15 3.5V7M9 15l2 2 4-4',
   progress: 'M5 20v-8M12 20V6M19 20v-11',
   // fronton : institutions
   civic: 'M4 20h16M6 17v-6M10 17v-6M14 17v-6M18 17v-6M3 10l9-6 9 6z',

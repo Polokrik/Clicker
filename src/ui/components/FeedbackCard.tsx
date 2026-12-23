@@ -27,16 +27,18 @@ export function FeedbackCard({
 }) {
   const { correct, grade, sparks, item } = feedback
 
-  // Réussite : avance automatiquement, l'échec attend un tap.
+  // On avance tout seul seulement s'il n'y a rien à lire (jeu, bonne réponse sans note) :
+  // une explication qui disparaît avant d'être lue n'apprend rien.
+  const auto = correct && !isStudy && !item.notes
   useEffect(() => {
-    if (!correct) return
+    if (!auto) return
     const timer = setTimeout(onContinue, 1400)
     return () => clearTimeout(timer)
-  }, [correct, onContinue])
+  }, [auto, onContinue])
 
   if (correct) {
     return (
-      <div className="feedback ok" onClick={onContinue}>
+      <div className="feedback ok" onClick={auto ? onContinue : undefined}>
         <div className="feedback-miner">
           <Miner pose={grade === Rating.Easy ? 'cheer' : 'happy'} height={120} />
         </div>
@@ -48,7 +50,13 @@ export function FeedbackCard({
               : STR.forge.correct}
         </h3>
         {!isStudy && <div className="gain">+{sparks} ✦</div>}
+        {isStudy && <div style={{ fontStyle: 'italic', fontSize: '0.9rem' }}>{item.example}</div>}
         {item.notes && <div className="note">{item.notes}</div>}
+        {!auto && (
+          <button className="primary-btn" onClick={onContinue}>
+            {STR.forge.continue}
+          </button>
+        )}
       </div>
     )
   }

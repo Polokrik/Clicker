@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { chosenUiLang } from '../mode'
 import { PackSchema, VeinSchema, type Pack, type Vein } from './schema'
 
 /**
@@ -82,7 +84,32 @@ function storedPackId(): string | null {
 const startId = storedPackId()
 export const activePackId: string =
   startId && packs[startId] ? startId : packs[DEFAULT_PACK_ID] ? DEFAULT_PACK_ID : Object.keys(packs)[0]
-export const activePack: Pack = packs[activePackId]
+
+/**
+ * Traduction facultative des explications d'un pack (noms des règles, notes) :
+ * `packs/<id>/locale.<langue>.json`. Ajouter une langue d'interface = ajouter ce fichier.
+ */
+const LocaleSchema = z.object({
+  filons: z.record(z.string(), z.object({ name: z.string(), description: z.string() })),
+  veins: z.record(z.string(), z.object({ name: z.string(), pattern: z.string().optional(), pattern_note: z.string() })),
+  notes: z.record(z.string(), z.string()),
+})
+const localeModules = import.meta.glob('./packs/*/locale.*.json', { eager: true, import: 'default' })
+
+export function localizePack(pack: Pack, lang: string | null): Pack {
+  const raw = lang && localeModules[`./packs/${pack.id}/locale.${lang}.json`]
+  if (!raw) return pack
+  const t = LocaleSchema.parse(raw)
+  const note = <T extends { id: string; notes?: string }>(item: T): T => (t.notes[item.id] ? { ...item, notes: t.notes[item.id] } : item)
+  return {
+    ...pack,
+    filons: pack.filons.map((f) => ({ ...f, ...t.filons[f.id] })),
+    veins: Object.fromEntries(Object.entries(pack.veins).map(([id, v]) => [id, { ...v, ...t.veins[id], items: v.items.map(note) }])),
+    items: Object.fromEntries(Object.entries(pack.items).map(([id, i]) => [id, note(i)])),
+  }
+}
+
+export const activePack: Pack = localizePack(packs[activePackId], chosenUiLang())
 
 /** Vrai au tout premier lancement (aucun choix mémorisé) : l'app propose alors la langue. */
 export function needsLanguageChoice(): boolean {

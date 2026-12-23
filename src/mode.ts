@@ -8,6 +8,24 @@ export type AppMode = 'game' | 'study'
 const MODE_KEY = 'forge-mode'
 const GOAL_KEY = 'forge-goal'
 const PACK_KEY = 'forge-pack'
+const UI_LANG_KEY = 'forge-ui-lang'
+
+/** Langue d'interface choisie, ou null : on suit alors le pack. */
+export function chosenUiLang(): string | null {
+  try {
+    return localStorage.getItem(UI_LANG_KEY)
+  } catch {
+    return null
+  }
+}
+
+export function rememberUiLang(lang: string): void {
+  try {
+    localStorage.setItem(UI_LANG_KEY, lang)
+  } catch {
+    // stockage indisponible : le choix ne survivra pas au rechargement
+  }
+}
 
 function storedMode(): AppMode {
   try {

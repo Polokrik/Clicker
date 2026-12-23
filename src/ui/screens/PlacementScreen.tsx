@@ -1,73 +1,52 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useGame } from '../../store/gameStore'
 import { activePack } from '../../content'
 import { STR } from '../../i18n/strings'
-import { estimateLevel, type Cefr } from '../../engine/mastery'
+import { capByComprehension, estimateLevel, type Cefr, type PlacementScore } from '../../engine/mastery'
+import { seededOrder } from '../../engine/shuffle'
+import { readingTexts, type ReadingQuestion, type ReadingText } from '../../reading'
+import { listeningDocs, type ListeningDoc } from '../../oral'
+import { playDoc } from '../../audio/playDoc'
 import { QcmExercise } from '../exercises/QcmExercise'
+import { useTimedRun } from '../useTimedRun'
+import { Choices, TextCard } from './ReadingScreen'
 
-interface Question {
-  itemId: string
-  veinId: string
+type Question =
+  | { part: 'grammar'; itemId: string; veinId: string }
+  | { part: 'reading'; text: ReadingText; q: ReadingQuestion }
+  | { part: 'listening'; doc: ListeningDoc; q: ListeningDoc['questions'][number] }
+
+const LEVELS = ['A2', 'B1', 'B2'] as const
+/** Au-delà, un texte est trop long pour un test de départ. */
+const MAX_WORDS = 130
+
+const byId = new Map<string, Question>()
+for (const i of Object.values(activePack.items)) byId.set(i.id, { part: 'grammar', itemId: i.id, veinId: i.vein })
+if (activePack.targetLang === 'fr') {
+  for (const text of readingTexts) for (const q of text.questions) byId.set(q.id, { part: 'reading', text, q })
+  for (const doc of listeningDocs) for (const q of doc.questions) byId.set(q.id, { part: 'listening', doc, q })
 }
 
-/** 2 questions par règle (1 si le pack en compte beaucoup), mélangées. */
-function buildQuestions(rng: () => number = Math.random): Question[] {
+const any = <T,>(list: T[]): T => list[Math.floor(Math.random() * list.length)]
+
+/** Grammaire (1 question par règle, 2 si le pack en compte peu), puis une lecture et une écoute par niveau. */
+function buildQuestions(): string[] {
   const veins = Object.values(activePack.veins)
   const perVein = veins.length <= 8 ? 2 : 1
-  const questions: Question[] = []
-  for (const vein of veins) {
-    const ids = [...vein.items.map((i) => i.id)].sort(() => rng() - 0.5).slice(0, perVein)
-    for (const itemId of ids) questions.push({ itemId, veinId: vein.id })
-  }
-  return questions.sort(() => rng() - 0.5)
+  const seed = Math.random()
+  const grammar = seededOrder(veins.flatMap((v) => seededOrder(v.items.map((i) => i.id), seed).slice(0, perVein)), seed)
+  if (activePack.targetLang !== 'fr') return grammar
+  const reading = LEVELS.map((l) => any(any(readingTexts.filter((t) => t.level === l && t.body.split(/\s+/).length <= MAX_WORDS)).questions).id)
+  const listening = LEVELS.map((l) => any(any(listeningDocs.filter((d) => d.level === l)).questions).id)
+  return [...grammar, ...reading, ...listening]
 }
 
 type Phase = 'intro' | 'quiz' | 'result'
 
-/** Test de niveau : détecte les erreurs types par règle, sans toucher à la mémoire FSRS. */
+/** Test de niveau : grammaire règle par règle, lecture et écoute. Pause possible ; ne touche pas à la mémoire FSRS. */
 export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void; onStartDaily: () => void }) {
-  const { player, finishPlacement, startLesson } = useGame()
-  const [phase, setPhase] = useState<Phase>('intro')
-  const [questions] = useState(buildQuestions)
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState<boolean[]>([])
-
-  const results = useMemo(() => {
-    const r: Record<string, { correct: number; total: number }> = {}
-    questions.forEach((q, i) => {
-      if (answers[i] === undefined) return
-      const cur = (r[q.veinId] ??= { correct: 0, total: 0 })
-      cur.total++
-      if (answers[i]) cur.correct++
-    })
-    return r
-  }, [questions, answers])
-
-  function answer(correct: boolean) {
-    const next = [...answers, correct]
-    setAnswers(next)
-    if (index + 1 < questions.length) {
-      setIndex(index + 1)
-      return
-    }
-    // Dernier tour : on calcule à partir de `next` (le state n'est pas encore à jour).
-    const finalResults: Record<string, { correct: number; total: number }> = {}
-    questions.forEach((q, i) => {
-      const cur = (finalResults[q.veinId] ??= { correct: 0, total: 0 })
-      cur.total++
-      if (next[i]) cur.correct++
-    })
-    const cefr = Object.fromEntries(
-      Object.values(activePack.veins).map((v) => [v.id, v.cefr]),
-    ) as Record<string, Cefr>
-    finishPlacement({
-      date: Date.now(),
-      results: finalResults,
-      level: estimateLevel(finalResults, cefr),
-      missed: questions.filter((_, i) => !next[i]).map((q) => q.itemId),
-    })
-    setPhase('result')
-  }
+  const { player, startLesson } = useGame()
+  const [phase, setPhase] = useState<Phase>(player.runs?.placement ? 'quiz' : 'intro')
 
   if (phase === 'intro') {
     return (
@@ -85,35 +64,10 @@ export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void
       </div>
     )
   }
-
-  if (phase === 'quiz') {
-    const q = questions[index]
-    const item = activePack.items[q.itemId]
-    return (
-      <div className="screen">
-        <div className="lesson-header">
-          <span className="phase">
-            {STR.placement.question} {index + 1} {STR.placement.of} {questions.length}
-          </span>
-          <button className="quit" onClick={onClose}>
-            ✕ {STR.lesson.quit}
-          </button>
-        </div>
-        <div className="heatbar" aria-hidden style={{ marginBottom: 14 }}>
-          <div
-            style={{
-              width: `${(index / questions.length) * 100}%`,
-              background: 'linear-gradient(90deg, var(--ember-600), var(--gold-300))',
-            }}
-          />
-        </div>
-        <QcmExercise key={q.itemId} item={item} onAnswer={({ correct }) => answer(correct)} />
-      </div>
-    )
-  }
+  if (phase === 'quiz') return <Quiz onQuit={onClose} onDone={() => setPhase('result')} />
 
   const placement = player.placement
-  const rows = Object.entries(placement?.results ?? results)
+  const rows = Object.entries(placement?.results ?? {})
     .map(([id, r]) => ({ vein: activePack.veins[id], pct: Math.round((100 * r.correct) / r.total) }))
     .filter((r) => r.vein)
     .sort((a, b) => a.pct - b.pct)
@@ -130,12 +84,31 @@ export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void
             {placement?.level ?? STR.placement.levelNone}
           </strong>
         </div>
-        <p className="muted">{STR.placement.levelNote}</p>
+        {placement?.capped && <p>{STR.placement.capped}</p>}
+        <p className="muted">
+          {activePack.targetLang === 'fr' && `${STR.placement.measured} `}
+          {STR.placement.notMeasured}
+        </p>
       </div>
+
+      {placement?.skills && (
+        <div className="shop-section">
+          <h2>{STR.placement.comprehension}</h2>
+          {(['reading', 'listening'] as const).map((k) => {
+            const r = placement.skills![k]
+            return (
+              <div key={k} className="settings-row">
+                <span>{STR.placement.parts[k]}</span>
+                <strong>{r.total > 0 ? `${r.correct}/${r.total}` : STR.placement.skipped}</strong>
+              </div>
+            )
+          })}
+        </div>
+      )}
 
       <div className="shop-section">
         <h2>{STR.placement.rules}</h2>
-        {rows.map(({ vein, pct }) => (
+        {rows.filter((r) => r.pct < 100).map(({ vein, pct }) => (
           <div key={vein.id} className="rule-row">
             <div className="rule-head">
               <span>{vein.name}</span>
@@ -169,7 +142,7 @@ export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void
       )}
 
       <button className="primary-btn" style={{ marginBottom: 10 }} onClick={onStartDaily}>
-        {STR.daily.button}
+        {STR.today.title}
       </button>
       {weakest && (
         <button
@@ -186,6 +159,112 @@ export function PlacementScreen({ onClose, onStartDaily }: { onClose: () => void
       <button className="ghost-btn" style={{ marginTop: 10, width: '100%' }} onClick={onClose}>
         {STR.placement.done}
       </button>
+    </div>
+  )
+}
+
+function Quiz({ onQuit, onDone }: { onQuit: () => void; onDone: () => void }) {
+  const { finishPlacement } = useGame()
+  const { run, update, finish: stop } = useTimedRun('placement', Infinity, buildQuestions, (id) => byId.has(id))
+  const questions = useMemo(() => run.ids.map((id) => byId.get(id)!), [run.ids])
+  const q = questions[run.index]
+  const [playing, setPlaying] = useState(false)
+  const [heard, setHeard] = useState(false)
+  const stopAudio = useRef<() => void>(() => undefined)
+  useEffect(() => () => stopAudio.current(), [])
+
+  /** Réponses gardées sous forme « ok », « ko » ou « skip » (écoute impossible : non mesurée). */
+  function answer(result: 'ok' | 'ko' | 'skip') {
+    stopAudio.current()
+    setPlaying(false)
+    setHeard(false)
+    const answers = run.answers.map((a, i) => (i === run.index || (result === 'skip' && i > run.index) ? result : a))
+    const next = result === 'skip' ? questions.length : run.index + 1
+    if (next < questions.length) return update({ answers, index: next })
+    stop()
+    conclude(answers)
+  }
+
+  function conclude(answers: (string | null)[]) {
+    const results: Record<string, PlacementScore> = {}
+    const skills = { reading: { correct: 0, total: 0 }, listening: { correct: 0, total: 0 } }
+    const comprehension: Partial<Record<Cefr, PlacementScore>> = {}
+    const missed: string[] = []
+    const add = (s: PlacementScore, ok: boolean) => {
+      s.total++
+      if (ok) s.correct++
+    }
+    questions.forEach((x, i) => {
+      if (answers[i] === 'skip' || answers[i] === null) return
+      const ok = answers[i] === 'ok'
+      if (x.part === 'grammar') {
+        add((results[x.veinId] ??= { correct: 0, total: 0 }), ok)
+        if (!ok) missed.push(x.itemId)
+      } else {
+        add(skills[x.part], ok)
+        add((comprehension[x.part === 'reading' ? x.text.level : x.doc.level] ??= { correct: 0, total: 0 }), ok)
+      }
+    })
+    const cefr = Object.fromEntries(Object.values(activePack.veins).map((v) => [v.id, v.cefr])) as Record<string, Cefr>
+    const grammar = estimateLevel(results, cefr)
+    const level = capByComprehension(grammar, comprehension)
+    finishPlacement({
+      date: Date.now(),
+      results,
+      level,
+      missed,
+      ...(activePack.targetLang === 'fr' && { skills, capped: level !== grammar }),
+    })
+    onDone()
+  }
+
+  return (
+    <div className="screen civic">
+      <div className="lesson-header">
+        <span className="phase">
+          {STR.placement.parts[q.part]} · {run.index + 1}/{questions.length}
+        </span>
+        <button className="quit" onClick={onQuit}>
+          ❚❚ {STR.run.pause}
+        </button>
+      </div>
+      <div className="today-progress" aria-hidden>
+        <span style={{ width: `${(run.index / questions.length) * 100}%` }} />
+      </div>
+      {q.part === 'grammar' && (
+        <QcmExercise key={q.itemId} item={activePack.items[q.itemId]} onAnswer={({ correct }) => answer(correct ? 'ok' : 'ko')} />
+      )}
+      {q.part === 'reading' && <TextCard text={q.text} />}
+      {q.part === 'listening' && (
+        <button
+          className="primary-btn"
+          disabled={playing || heard}
+          onClick={() => {
+            setPlaying(true)
+            stopAudio.current = playDoc(q.doc, () => {
+              setPlaying(false)
+              setHeard(true)
+            })
+          }}
+        >
+          {playing ? STR.oral.playing : heard ? STR.oral.heardOnce : `▶ ${STR.oral.playOnce}`}
+        </button>
+      )}
+      {q.part !== 'grammar' && (
+        <>
+          <div className="exercise-question reading-prompt" lang="fr" style={{ marginTop: 14 }}>
+            {q.q.prompt}
+          </div>
+          <fieldset className="bare" disabled={q.part === 'listening' && !playing && !heard}>
+            <Choices key={q.q.id} q={q.q as ReadingQuestion} seed={run.seed} selected={null} reveal={false} onSelect={(c) => answer(c === q.q.answer ? 'ok' : 'ko')} />
+          </fieldset>
+        </>
+      )}
+      {q.part === 'listening' && (
+        <button className="text-btn" onClick={() => answer('skip')}>
+          {STR.placement.skipListening}
+        </button>
+      )}
     </div>
   )
 }

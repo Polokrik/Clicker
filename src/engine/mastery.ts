@@ -91,3 +91,19 @@ export function weakVeins(results: Record<string, PlacementScore>): string[] {
     .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)
     .map(([id]) => id)
 }
+
+/**
+ * La grammaire seule surestime le niveau : si, à un niveau donné, aucune question de lecture
+ * ni d'écoute n'est réussie, le niveau estimé s'arrête juste en dessous.
+ */
+export function capByComprehension(level: Cefr | null, comprehension: Partial<Record<Cefr, PlacementScore>>): Cefr | null {
+  if (!level) return null
+  let kept: Cefr | null = null
+  for (const l of CEFR_ORDER) {
+    const c = comprehension[l]
+    if (c && c.total > 0 && c.correct === 0) return kept
+    kept = l
+    if (l === level) return level
+  }
+  return level
+}

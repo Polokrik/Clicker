@@ -18,11 +18,14 @@ export function ForgeScreen({
   onOpenPlacement,
   onOpenQuick,
   onOpenDaily,
+  onClose,
 }: {
   onOpenVeins: () => void
   onOpenPlacement: () => void
   onOpenQuick: () => void
   onOpenDaily: () => void
+  /** Révision libre, ouverte depuis les leçons (parcours étude). */
+  onClose?: () => void
 }) {
   const { queue, exercise, servedAt, combo, player, answerForge, refreshQueue, startLesson } =
     useGame()
@@ -31,7 +34,7 @@ export function ForgeScreen({
 
   // Tout premier lancement : aucun lingot, aucune veine terminée → un seul tap pour démarrer.
   const firstVein =
-    Object.keys(player.items).length === 0 && player.completedVeins.length === 0
+    !onClose && Object.keys(player.items).length === 0 && player.completedVeins.length === 0
       ? (openVeins(player).map((id) => activePack.veins[id]).find(Boolean) ?? null)
       : null
 
@@ -59,8 +62,13 @@ export function ForgeScreen({
 
   return (
     <div className="screen">
+      {onClose && (
+        <button className="civic-back" onClick={onClose}>
+          ← {STR.civic.back}
+        </button>
+      )}
       {item && exercise && <ScreenTip id="forge" text={STR.tips.forge} />}
-      {!firstVein && !feedback && (
+      {!firstVein && !feedback && !onClose && (
         <button className="daily-bar" onClick={onOpenDaily}>
           <strong>{STR.daily.button}</strong>
           <span>{STR.daily.hint}</span>
@@ -108,9 +116,12 @@ export function ForgeScreen({
               <button
                 className={appGoal === 'french' ? 'ghost-btn' : 'primary-btn'}
                 style={{ marginTop: 12 }}
-                onClick={appGoal === 'french' ? onOpenDaily : () => startLesson(firstVein.id)}
+                onClick={onOpenDaily}
               >
-                {appGoal === 'french' ? STR.daily.button : STR.forge.firstVein}
+                {STR.daily.button}
+              </button>
+              <button className="text-btn" onClick={() => startLesson(firstVein.id)}>
+                {STR.forge.firstVein}
               </button>
             </>
           ) : (

@@ -1,0 +1,513 @@
+{
+  "review_status": "draft",
+  "note": "Questions originales rédigées par l’application. Aucune liste officielle complète des questions d’entretien n’est publiée.",
+  "checked_at": "2026-12-23",
+  "references": [
+    {
+      "title": "Charte des droits et devoirs du citoyen français",
+      "url": "https://www.immigration.interieur.gouv.fr/sites/dgef/files/2025-04/Charte-des-droits-et-devoirs-du-citoyen-francais.pdf"
+    },
+    {
+      "title": "Livret du citoyen (juillet 2026)",
+      "url": "https://www.immigration.interieur.gouv.fr/sites/dgef/files/medias/documents/2026-07/LIVRET%20DU%20CITOYEN%202026_0.pdf"
+    },
+    {
+      "title": "Décret n° 2025-648 du 15 juillet 2025",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051900519"
+    }
+  ],
+  "themes": {
+    "parcours": "Parcours et motivations",
+    "vie": "Vie en France",
+    "valeurs": "Valeurs de la République",
+    "institutions": "Institutions",
+    "droits": "Droits et devoirs",
+    "histoire": "Histoire et culture",
+    "engagement": "Engagement"
+  },
+  "questions": [
+    {
+      "id": "interview-parcours",
+      "theme": "parcours",
+      "question": "Pouvez-vous vous présenter et raconter votre parcours en France ?",
+      "purpose": "Parler de soi clairement, dans l’ordre, avec des dates.",
+      "points": [
+        "Quand et pourquoi vous êtes venu en France",
+        "Les grandes étapes : ville, travail ou études, famille",
+        "Votre situation aujourd’hui"
+      ],
+      "followups": [
+        "Qu’est-ce qui a été le plus difficile à votre arrivée ?",
+        "Et avant la France, que faisiez-vous ?"
+      ],
+      "expressions": [
+        "Je suis arrivé(e) en France en…",
+        "Depuis cette date, je…",
+        "Aujourd’hui, je travaille comme…"
+      ]
+    },
+    {
+      "id": "interview-motivation",
+      "theme": "parcours",
+      "question": "Pourquoi voulez-vous devenir français ?",
+      "purpose": "Donner des raisons personnelles et sincères, pas une formule apprise.",
+      "points": [
+        "Votre attachement à la France, avec un exemple vécu",
+        "Ce que la nationalité changera pour vous",
+        "Votre envie de participer : voter, vous engager"
+      ],
+      "followups": [
+        "Une carte de résident ne vous suffit pas ?",
+        "Qu’est-ce que cela changera dans votre vie de tous les jours ?"
+      ],
+      "expressions": [
+        "Pour moi, devenir français, c’est…",
+        "Ma vie est ici, parce que…",
+        "Je voudrais pouvoir…"
+      ]
+    },
+    {
+      "id": "interview-avenir",
+      "theme": "parcours",
+      "question": "Comment voyez-vous votre avenir en France ?",
+      "purpose": "Montrer un projet de vie durable en France.",
+      "points": [
+        "Un projet concret : travail, formation, logement",
+        "La place de votre famille ou de vos proches",
+        "Ce que vous faites déjà pour y arriver"
+      ],
+      "followups": [
+        "Envisagez-vous de repartir un jour ?",
+        "Où serez-vous dans dix ans, selon vous ?"
+      ],
+      "expressions": [
+        "D’ici quelques années, j’aimerais…",
+        "Mon projet, c’est de…",
+        "J’ai déjà commencé à…"
+      ]
+    },
+    {
+      "id": "interview-pays-origine",
+      "theme": "parcours",
+      "question": "Quels liens gardez-vous avec votre pays d’origine ?",
+      "purpose": "Répondre simplement : garder des liens est permis.",
+      "points": [
+        "Les liens que vous avez encore : famille, langue, voyages",
+        "La place de la France dans votre vie quotidienne",
+        "Comment les deux vont ensemble pour vous"
+      ],
+      "followups": [
+        "Garderez-vous votre autre nationalité ?",
+        "Quelle langue parlez-vous à la maison ?"
+      ],
+      "expressions": [
+        "Je suis resté(e) en contact avec…",
+        "En même temps, ma vie quotidienne est…",
+        "Les deux font partie de moi."
+      ]
+    },
+    {
+      "id": "interview-quotidien",
+      "theme": "vie",
+      "question": "Racontez-moi une semaine ordinaire de votre vie en France.",
+      "purpose": "Montrer une vie quotidienne en France et parler avec aisance.",
+      "points": [
+        "Votre travail ou vos études",
+        "Vos loisirs et vos sorties",
+        "Les personnes que vous voyez : collègues, voisins, amis"
+      ],
+      "followups": [
+        "Avec qui parlez-vous français pendant la semaine ?",
+        "Que faites-vous le week-end ?"
+      ],
+      "expressions": [
+        "En semaine, je…",
+        "D’habitude, le samedi…",
+        "De temps en temps, nous…"
+      ]
+    },
+    {
+      "id": "interview-actualite",
+      "theme": "vie",
+      "question": "Quel sujet d’actualité en France vous a intéressé récemment ?",
+      "purpose": "Montrer que vous suivez la vie du pays et que vous savez donner un avis.",
+      "points": [
+        "Le sujet, expliqué en deux phrases",
+        "Pourquoi il vous intéresse",
+        "Votre avis, avec une raison"
+      ],
+      "followups": [
+        "Comment vous informez-vous ?",
+        "Que répondez-vous à ceux qui pensent le contraire ?"
+      ],
+      "expressions": [
+        "J’ai suivi…",
+        "Ce qui m’a marqué, c’est…",
+        "À mon avis, … parce que…"
+      ]
+    },
+    {
+      "id": "interview-region",
+      "theme": "vie",
+      "question": "Parlez-moi de la ville ou de la région où vous vivez.",
+      "purpose": "Connaître l’endroit où l’on vit.",
+      "points": [
+        "Où elle se trouve et ce qui la caractérise",
+        "Un lieu, un monument ou une tradition",
+        "Ce que vous y aimez, ce qui pourrait être mieux"
+      ],
+      "followups": [
+        "Comment s’appelle votre maire ?",
+        "Quel endroit conseillez-vous à un visiteur ?"
+      ],
+      "expressions": [
+        "J’habite à…, dans la région…",
+        "La ville est connue pour…",
+        "Ce que je préfère, c’est…"
+      ]
+    },
+    {
+      "id": "interview-demarche",
+      "theme": "vie",
+      "question": "Racontez une démarche administrative que vous avez faite en France.",
+      "purpose": "Montrer que vous savez vous débrouiller avec les administrations.",
+      "points": [
+        "La démarche et l’administration concernée",
+        "Les étapes et les documents demandés",
+        "Une difficulté, et comment vous l’avez réglée"
+      ],
+      "followups": [
+        "Qui vous a aidé ?",
+        "Que feriez-vous autrement aujourd’hui ?"
+      ],
+      "expressions": [
+        "J’ai dû…",
+        "On m’a demandé de fournir…",
+        "Finalement, j’ai réussi à…"
+      ]
+    },
+    {
+      "id": "interview-devise",
+      "theme": "valeurs",
+      "question": "Que signifie pour vous la devise « Liberté, Égalité, Fraternité » ?",
+      "purpose": "Expliquer avec ses mots, et avec des exemples.",
+      "points": [
+        "Liberté : un exemple et sa limite, les droits des autres",
+        "Égalité : la même loi pour tous",
+        "Fraternité : la solidarité, avec un exemple concret"
+      ],
+      "followups": [
+        "Lequel de ces trois mots compte le plus pour vous ?",
+        "Donnez-moi un exemple de fraternité que vous avez vu."
+      ],
+      "expressions": [
+        "La liberté, c’est pouvoir…, à condition de…",
+        "L’égalité veut dire que…",
+        "Par exemple, la Sécurité sociale…"
+      ]
+    },
+    {
+      "id": "interview-laicite",
+      "theme": "valeurs",
+      "question": "Comment expliqueriez-vous la laïcité à quelqu’un qui arrive en France ?",
+      "purpose": "Comprendre la laïcité : liberté de croire ou non, et neutralité de l’État.",
+      "points": [
+        "Chacun est libre de croire, de ne pas croire, de changer de religion",
+        "L’État est neutre : il ne favorise aucune religion",
+        "Les agents publics doivent être neutres dans leur travail",
+        "Un exemple : l’école publique, la mairie"
+      ],
+      "followups": [
+        "La laïcité interdit-elle les religions ?",
+        "Un élève peut-il refuser un cours à cause de sa religion ?"
+      ],
+      "expressions": [
+        "La laïcité garantit…",
+        "L’État ne favorise…",
+        "Concrètement, dans une école publique…"
+      ]
+    },
+    {
+      "id": "interview-egalite-fh",
+      "theme": "valeurs",
+      "question": "Que représente l’égalité entre les femmes et les hommes en France ?",
+      "purpose": "Montrer que vous connaissez et acceptez ce principe.",
+      "points": [
+        "Les mêmes droits : voter, travailler, étudier, divorcer",
+        "Personne n’a besoin de l’accord de son conjoint pour travailler ou ouvrir un compte",
+        "Un exemple dans votre vie ou autour de vous"
+      ],
+      "followups": [
+        "Comment sont prises les décisions chez vous ?",
+        "Existe-t-il encore des inégalités, selon vous ?"
+      ],
+      "expressions": [
+        "Les femmes et les hommes ont…",
+        "Personne ne peut…",
+        "Il reste des progrès à faire, par exemple…"
+      ]
+    },
+    {
+      "id": "interview-situation-voisin",
+      "theme": "valeurs",
+      "question": "Un collègue refuse de serrer la main d’une collègue parce que c’est une femme. Qu’en pensez-vous ?",
+      "purpose": "Appliquer un principe à une situation réelle.",
+      "points": [
+        "Nommer le problème : traiter une personne autrement à cause de son sexe",
+        "Dire votre position clairement et calmement",
+        "Dire ce que vous feriez"
+      ],
+      "followups": [
+        "Et s’il dit que c’est sa liberté ?",
+        "À qui peut-on en parler dans une entreprise ?"
+      ],
+      "expressions": [
+        "À mes yeux, ce n’est pas acceptable, parce que…",
+        "Je lui dirais que…",
+        "Si cela continuait, je…"
+      ]
+    },
+    {
+      "id": "interview-president",
+      "theme": "institutions",
+      "question": "Expliquez-moi le rôle du Président de la République.",
+      "purpose": "Expliquer une institution avec des mots simples.",
+      "points": [
+        "Il est élu par les citoyens, pour cinq ans",
+        "Il est chef de l’État et chef des armées",
+        "Il nomme le Premier ministre",
+        "Il ne vote pas les lois : c’est le Parlement"
+      ],
+      "followups": [
+        "Qui est le Président aujourd’hui ?",
+        "Quelle différence avec le Premier ministre ?"
+      ],
+      "expressions": [
+        "Le Président est élu…",
+        "C’est lui qui…",
+        "En revanche, il ne…"
+      ]
+    },
+    {
+      "id": "interview-lois",
+      "theme": "institutions",
+      "question": "Qui fait les lois en France, et comment ?",
+      "purpose": "Comprendre le rôle du Parlement.",
+      "points": [
+        "Le Parlement : l’Assemblée nationale et le Sénat",
+        "Le texte vient du Gouvernement ou des parlementaires",
+        "Il est discuté, modifié, puis voté",
+        "La loi s’applique à tous"
+      ],
+      "followups": [
+        "Qui élit les députés ?",
+        "Peut-on contester une loi ?"
+      ],
+      "expressions": [
+        "Le texte est d’abord…, puis…",
+        "Une fois votée, la loi…",
+        "Ce sont les députés qui…"
+      ]
+    },
+    {
+      "id": "interview-voter",
+      "theme": "institutions",
+      "question": "Si vous devenez français, voterez-vous ? Pourquoi ?",
+      "purpose": "Montrer l’envie de participer à la vie démocratique.",
+      "points": [
+        "Voter est un droit, et un devoir civique",
+        "Il faut être inscrit sur les listes électorales",
+        "Une élection qui vous intéresse, et pourquoi"
+      ],
+      "followups": [
+        "Pour quelles élections vote-t-on en France ?",
+        "Que pensez-vous des gens qui ne votent pas ?"
+      ],
+      "expressions": [
+        "Oui, parce que…",
+        "C’est une façon de…",
+        "J’attends avec impatience de…"
+      ]
+    },
+    {
+      "id": "interview-europe",
+      "theme": "institutions",
+      "question": "Que vous apporte l’Union européenne dans la vie de tous les jours ?",
+      "purpose": "Situer la France dans l’Union européenne.",
+      "points": [
+        "Un exemple concret : circuler, étudier, travailler, payer en euros",
+        "La France est un pays fondateur",
+        "Les citoyens élisent les députés européens"
+      ],
+      "followups": [
+        "Citez trois pays de l’Union européenne.",
+        "Quand vote-t-on pour l’Europe ?"
+      ],
+      "expressions": [
+        "Grâce à l’Union européenne, on peut…",
+        "Par exemple, …",
+        "La France fait partie de…"
+      ]
+    },
+    {
+      "id": "interview-droit-devoir",
+      "theme": "droits",
+      "question": "Donnez un droit important en France, et le devoir qui va avec.",
+      "purpose": "Relier un droit et un devoir.",
+      "points": [
+        "Un droit précis, par exemple la santé, l’école ou la liberté d’expression",
+        "Le devoir correspondant : cotiser, envoyer ses enfants à l’école, respecter les autres",
+        "Un exemple dans votre vie"
+      ],
+      "followups": [
+        "Que se passe-t-il si on ne respecte pas ce devoir ?",
+        "Quel devoir vous semble le plus difficile ?"
+      ],
+      "expressions": [
+        "On a le droit de…, mais on doit aussi…",
+        "En échange, chacun…",
+        "C’est pour cela que…"
+      ]
+    },
+    {
+      "id": "interview-impots",
+      "theme": "droits",
+      "question": "À quoi servent les impôts, selon vous ?",
+      "purpose": "Comprendre la solidarité nationale.",
+      "points": [
+        "Ils financent les services publics : écoles, hôpitaux, police, routes",
+        "Chacun participe selon ses moyens",
+        "Un service public que vous utilisez"
+      ],
+      "followups": [
+        "Doit-on déclarer ses revenus si on ne paie pas d’impôt ?",
+        "Que risque une personne qui fraude ?"
+      ],
+      "expressions": [
+        "Les impôts servent à…",
+        "Sans eux, il n’y aurait pas…",
+        "C’est normal de…"
+      ]
+    },
+    {
+      "id": "interview-expression",
+      "theme": "droits",
+      "question": "Peut-on tout dire en France ?",
+      "purpose": "Connaître la liberté d’expression et ses limites.",
+      "points": [
+        "La liberté d’expression est un droit fondamental",
+        "On peut critiquer le Gouvernement, une idée ou une religion",
+        "La loi interdit les injures, les menaces et l’incitation à la haine"
+      ],
+      "followups": [
+        "Et sur Internet, est-ce différent ?",
+        "Que faire face à un message raciste ?"
+      ],
+      "expressions": [
+        "En principe, oui, mais…",
+        "La limite, c’est…",
+        "La loi punit…"
+      ]
+    },
+    {
+      "id": "interview-date-histoire",
+      "theme": "histoire",
+      "question": "Quel moment de l’histoire de France vous semble important ? Pourquoi ?",
+      "purpose": "Raconter un évènement et dire ce qu’il a changé.",
+      "points": [
+        "L’évènement et sa date",
+        "Ce qui s’est passé, en deux ou trois phrases",
+        "Ce qu’il change encore aujourd’hui"
+      ],
+      "followups": [
+        "Que fête-t-on le 14 juillet ?",
+        "Quel personnage de cette époque connaissez-vous ?"
+      ],
+      "expressions": [
+        "J’ai choisi…, en…",
+        "À cette époque, …",
+        "Depuis, …"
+      ]
+    },
+    {
+      "id": "interview-personnage",
+      "theme": "histoire",
+      "question": "Parlez-moi d’une personne qui a marqué l’histoire ou la culture françaises.",
+      "purpose": "Présenter un personnage avec des faits simples.",
+      "points": [
+        "Qui c’est, et à quelle époque",
+        "Ce que cette personne a fait",
+        "Pourquoi vous l’avez choisie"
+      ],
+      "followups": [
+        "Où peut-on voir son œuvre ou une trace d’elle ?",
+        "Connaissez-vous une femme qui a marqué l’histoire de France ?"
+      ],
+      "expressions": [
+        "Je voudrais parler de…",
+        "Elle est connue pour…",
+        "Ce que j’admire, c’est…"
+      ]
+    },
+    {
+      "id": "interview-culture",
+      "theme": "histoire",
+      "question": "Quel livre, film, chanson ou plat français aimez-vous ?",
+      "purpose": "Parler d’un goût personnel lié à la culture française.",
+      "points": [
+        "Ce que c’est, et comment vous l’avez découvert",
+        "De quoi il s’agit",
+        "Pourquoi vous l’aimez"
+      ],
+      "followups": [
+        "Le conseilleriez-vous à un ami ? Pourquoi ?",
+        "Quelle fête française aimez-vous ?"
+      ],
+      "expressions": [
+        "Je l’ai découvert grâce à…",
+        "C’est l’histoire de…",
+        "Ça me plaît parce que…"
+      ]
+    },
+    {
+      "id": "interview-participation",
+      "theme": "engagement",
+      "question": "Comment participez-vous à la vie de votre quartier ou de votre ville ?",
+      "purpose": "Donner un exemple concret de participation, même modeste.",
+      "points": [
+        "Un exemple vrai : association, école des enfants, aide aux voisins, sport",
+        "Ce que vous y faites, et depuis quand",
+        "Ce que cela vous apporte"
+      ],
+      "followups": [
+        "Et si vous n’avez pas le temps, comment aider quand même ?",
+        "Quelle association aimeriez-vous rejoindre ?"
+      ],
+      "expressions": [
+        "Je donne un coup de main à…",
+        "Une fois par mois, …",
+        "Grâce à cela, j’ai rencontré…"
+      ]
+    },
+    {
+      "id": "interview-charte",
+      "theme": "engagement",
+      "question": "Vous allez signer la Charte des droits et devoirs du citoyen français. Qu’est-ce que cela signifie pour vous ?",
+      "purpose": "Comprendre le document que l’on signe.",
+      "points": [
+        "Ce que contient la Charte : principes, droits et devoirs",
+        "Signer, c’est s’engager à les respecter",
+        "Un principe de la Charte qui compte pour vous"
+      ],
+      "followups": [
+        "L’avez-vous lue en entier ?",
+        "Quel passage vous a paru difficile ?"
+      ],
+      "expressions": [
+        "En la signant, je m’engage à…",
+        "J’ai retenu surtout…",
+        "Pour moi, ce n’est pas une formalité, parce que…"
+      ]
+    }
+  ]
+}

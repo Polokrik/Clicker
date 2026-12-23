@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { Rating, State } from 'ts-fsrs'
-import type { AnswerOutcome, ExerciseType, PlayerState, RunState, TodayRun } from '../engine/types'
+import type { AnswerOutcome, ExerciseType, PlayerState, RunState, SessionLog, TodayRun } from '../engine/types'
 import { withActivity } from '../engine/activity'
 import { gradeAnswer } from '../engine/grading'
 import {
@@ -102,7 +102,7 @@ interface GameState {
   /** Épreuve en cours : enregistrée à chaque réponse, `null` quand elle est terminée ou abandonnée. */
   saveRun: (key: string, run: RunState | null) => void
   saveToday: (run: TodayRun | null) => void
-  finishToday: (session: NonNullable<PlayerState['sessions']>[number]) => void
+  finishToday: (session: SessionLog) => void
   setExam: (exam: PlayerState['exam'] | null) => void
 }
 

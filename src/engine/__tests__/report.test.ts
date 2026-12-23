@@ -39,6 +39,13 @@ describe('rapport de statistiques', () => {
     expect(r.french.by_rule.find((x) => x.rule === 'gender_traps')).toMatchObject({ items_seen: 1, errors: 1 })
   })
 
+  it('compte les séances, les jours travaillés et les essais oraux', () => {
+    const p = { ...player(), activity: { '2026-12-20': 3, '2026-12-21': 5 }, speaking: [{ id: 'interview-parcours', date: 0 }] }
+    const r = buildStatsReport(p, ctx)
+    expect(r.summary).toMatchObject({ days_worked: 2, speaking_attempts: 1 })
+    expect(r.sessions).toEqual([])
+  })
+
   it('n’inclut les textes rédigés que si on le demande', () => {
     expect(JSON.stringify(buildStatsReport(player(), ctx))).not.toContain('secret')
     expect(JSON.stringify(buildStatsReport(player(), { ...ctx, includeTexts: true }))).toContain('secret')

@@ -87,8 +87,11 @@ export function Explanation({ q, given }: { q: ReadingQuestion; given: string | 
 }
 
 /** Compréhension écrite : entraînement texte par texte, ou épreuve chronométrée au format TCF / TEF. */
-export function ReadingScreen({ onClose }: { onClose: () => void }) {
-  const [view, setView] = useState<View>({ kind: 'home' })
+export function ReadingScreen({ openTest, onClose }: { openTest?: string | null; onClose: () => void }) {
+  const [view, setView] = useState<View>(() => {
+    const format = READING_FORMATS.find((f) => openTest === `reading:${f.id}`)
+    return format ? { kind: 'test', format } : { kind: 'home' }
+  })
   const { player } = useGame()
   const results = player.reading?.results ?? {}
 
@@ -154,65 +157,85 @@ export function ReadingScreen({ onClose }: { onClose: () => void }) {
   )
 }
 
-function Practice({ text, onDone }: { text: ReadingText; onDone: () => void }) {
+/** Un texte et ses questions, corrigées une à une (entraînement et séance du jour). */
+export function ReadingBlock({
+  text,
+  onFinish,
+  finishLabel,
+}: {
+  text: ReadingText
+  onFinish: (correct: number, total: number) => void
+  finishLabel: string
+}) {
   const { recordReading } = useGame()
   const [index, setIndex] = useState(0)
   const [given, setGiven] = useState<string | null>(null)
-  const [answers, setAnswers] = useState<{ id: string; correct: boolean }[]>([])
-  const finished = index >= text.questions.length
-  const q = text.questions[Math.min(index, text.questions.length - 1)]
+  const [correct, setCorrect] = useState(0)
+  const q = text.questions[index]
+  const last = index === text.questions.length - 1
+  return (
+    <>
+      <TextCard text={text} highlight={given !== null ? q.evidence : undefined} />
+      <div className="civic-domain-label">
+        {STR.reading.question} {index + 1}/{text.questions.length} · {STR.reading.skills[q.skill]}
+      </div>
+      <div className="exercise-question reading-prompt" lang="fr">
+        {q.prompt}
+      </div>
+      <Choices
+        key={q.id}
+        q={q}
+        selected={given}
+        reveal={given !== null}
+        onSelect={(c) => {
+          setGiven(c)
+          const ok = c === q.answer
+          if (ok) setCorrect(correct + 1)
+          recordReading([{ id: q.id, correct: ok }])
+        }}
+      />
+      {given !== null && (
+        <>
+          <Explanation q={q} given={given} />
+          <button
+            className="primary-btn"
+            style={{ marginTop: 12 }}
+            onClick={() => {
+              if (last) return onFinish(correct, text.questions.length)
+              setGiven(null)
+              setIndex(index + 1)
+            }}
+          >
+            {last ? finishLabel : STR.reading.next}
+          </button>
+        </>
+      )}
+    </>
+  )
+}
 
+function Practice({ text, onDone }: { text: ReadingText; onDone: () => void }) {
+  const [score, setScore] = useState<{ correct: number; total: number } | null>(null)
   return (
     <div className="screen civic">
       <button className="civic-back" onClick={onDone}>
         ← {STR.reading.back}
       </button>
-      <TextCard text={text} highlight={given !== null && !finished ? q.evidence : undefined} />
-      {finished ? (
+      {score ? (
         <>
+          <TextCard text={text} />
           <p className="civic-score">
-            {STR.reading.textDone} : <strong>{answers.filter((a) => a.correct).length}/{answers.length}</strong>
+            {STR.reading.textDone}{STR.colon}{' '}
+            <strong>
+              {score.correct}/{score.total}
+            </strong>
           </p>
           <button className="primary-btn" onClick={onDone}>
             {STR.reading.back}
           </button>
         </>
       ) : (
-        <>
-          <div className="civic-domain-label">
-            {STR.reading.question} {index + 1}/{text.questions.length} · {STR.reading.skills[q.skill]}
-          </div>
-          <div className="exercise-question reading-prompt" lang="fr">
-            {q.prompt}
-          </div>
-          <Choices
-            key={q.id}
-            q={q}
-            selected={given}
-            reveal={given !== null}
-            onSelect={(c) => {
-              setGiven(c)
-              const a = { id: q.id, correct: c === q.answer }
-              setAnswers((all) => [...all, a])
-              recordReading([a])
-            }}
-          />
-          {given !== null && (
-            <>
-              <Explanation q={q} given={given} />
-              <button
-                className="primary-btn"
-                style={{ marginTop: 12 }}
-                onClick={() => {
-                  setGiven(null)
-                  setIndex(index + 1)
-                }}
-              >
-                {index + 1 < text.questions.length ? STR.reading.next : STR.reading.finish}
-              </button>
-            </>
-          )}
-        </>
+        <ReadingBlock text={text} finishLabel={STR.reading.finish} onFinish={(correct, total) => setScore({ correct, total })} />
       )}
     </div>
   )

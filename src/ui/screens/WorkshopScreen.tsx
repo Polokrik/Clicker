@@ -2,8 +2,8 @@ import { useRef, useState } from 'react'
 import { useGame } from '../../store/gameStore'
 import { UPGRADE_COSTS, type UpgradeId } from '../../engine/economy'
 import { exportSave, resetSave } from '../../store/persist'
-import { STR, UI_LANG } from '../../i18n/strings'
-import { appMode, chooseMode, isStudy } from '../../mode'
+import { STR, UI_LANG, UI_LANGS } from '../../i18n/strings'
+import { appMode, chooseMode, isStudy, rememberUiLang } from '../../mode'
 import { activePack, activePackId, packs, switchPack } from '../../content'
 import { ScreenTip } from '../components/ScreenTip'
 import { reportHref } from '../report'
@@ -32,11 +32,13 @@ export function WorkshopScreen({
   onOpenPlacement,
   onStartChallenge,
   onOpenQuick,
+  onOpenPlan,
 }: {
   onReplayTutorial: () => void
   onOpenPlacement: () => void
   onStartChallenge: (scope: string) => void
   onOpenQuick: () => void
+  onOpenPlan: () => void
 }) {
   const { player, buyUpgrade, importSave, setNewPerDay } = useGame()
   const [confirmReset, setConfirmReset] = useState<'pack' | 'all' | null>(null)
@@ -148,26 +150,59 @@ export function WorkshopScreen({
       )}
 
       <section className="shop-section">
-        <h2>{STR.workshop.stats}</h2>
-        {retention !== null && (
-          <div className="settings-row">
-            <span>{STR.workshop.retention}</span>
-            <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--gold-300)' }}>
-              {retention} % · {player.stats.reviewsTotal} {STR.workshop.reviews}
-            </span>
-          </div>
-        )}
-        <div className="settings-row">
-          <span>{STR.workshop.newPerDay}</span>
-          <input
-            type="number"
-            min={0}
-            max={50}
-            value={player.settings.newPerDay}
-            onChange={(e) => setNewPerDay(Number(e.target.value))}
-          />
+        <h2>{STR.workshop.uiLanguage}</h2>
+        <div className="mode-switch">
+          {UI_LANGS.map((l) => (
+            <button
+              key={l.id}
+              lang={l.id}
+              className={UI_LANG === l.id ? 'active' : ''}
+              aria-pressed={UI_LANG === l.id}
+              onClick={() => {
+                if (UI_LANG === l.id) return
+                rememberUiLang(l.id)
+                location.reload()
+              }}
+            >
+              {l.name}
+            </button>
+          ))}
         </div>
       </section>
+
+      {activePack.targetLang === 'fr' && (
+        <section className="shop-section">
+          <h2>{STR.plan.title}</h2>
+          <button className="ghost-btn" onClick={onOpenPlan}>
+            {STR.plan.entry}
+          </button>
+        </section>
+      )}
+
+      {(!isStudy || retention !== null) && (
+        <section className="shop-section">
+          <h2>{STR.workshop.stats}</h2>
+          {retention !== null && (
+            <div className="settings-row">
+              <span>{STR.workshop.retention}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--gold-300)' }}>
+                {retention} % · {player.stats.reviewsTotal} {STR.workshop.reviews}
+              </span>
+            </div>
+          )}
+          {/* La séance du jour règle elle-même les nouveautés : ce réglage ne concerne que la forge. */}
+          {!isStudy && <div className="settings-row">
+            <span>{STR.workshop.newPerDay}</span>
+            <input
+              type="number"
+              min={0}
+              max={50}
+              value={player.settings.newPerDay}
+              onChange={(e) => setNewPerDay(Number(e.target.value))}
+            />
+          </div>}
+        </section>
+      )}
 
       {Object.keys(packs).length > 1 && (
         <section className="shop-section">

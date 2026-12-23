@@ -1,6 +1,6 @@
 # Parcours citoyenneté — référentiel et état d'avancement
 
-Dernière vérification : 2026-12-21. Cahier de référence : fourni par Paul le 2026-12-21 (synthèse des
+Dernière vérification des sources : 2026-12-21. Dernière mise à jour de cette page : 2026-12-23. Cahier de référence : fourni par Paul le 2026-12-21 (synthèse des
 exigences en fin de document).
 
 ## Ce que contient l'application aujourd'hui
@@ -10,18 +10,21 @@ exigences en fin de document).
 | 14 notions de l'annexe I, avec la colonne « Connaissances » complète | Importé (transcription manuelle d'images, à recontrôler sur Légifrance) | `src/civic/data/notions.json` |
 | Répartition des 40 questions par notion (28 connaissances) et par domaine (12 situations) | Importé (manuel FEI, p. 6) | `src/civic/data/notions.json` |
 | 259 intitulés officiels de questions de connaissance | Importé ; 15 intitulés en image transcrits à la main | `src/civic/data/official-questions.json` |
-| Exercices d'entraînement | 151 (≥ 2× le quota de chaque notion ; 18 situations par domaine), **rédigés par l'application, statut brouillon** | `src/civic/data/exercises.json` |
-| Examen blanc 40 questions / 45 min / 32 pour réussir, répartition exacte | Fait | `src/engine/civic.ts` |
-| Séance du jour (erreurs d'abord, puis notions faibles), répétition espacée | Fait | `src/engine/civic.ts` |
+| Exercices d'entraînement | 317 : 257 sur un intitulé officiel (257 des 259 intitulés) et 60 mises en situation, **rédigés par l'application, statut brouillon** ; un test refuse les QCM où la bonne réponse se devine à sa longueur | `src/civic/data/exercises.json` |
+| Examen blanc 40 questions / 45 min / 32 pour réussir, répartition exacte ; pause et reprise ; évite les questions des examens blancs récents ; notion masquée pendant l'épreuve | Fait | `src/engine/civic.ts` |
+| 10 questions civiques (erreurs d'abord, puis notions faibles), répétition espacée | Fait | `src/engine/civic.ts` |
 | Catalogue des sources avec statut et date de vérification | Fait | `src/civic/data/sources.json` |
-| Français : test de niveau A2 → B2 (une question par règle) | Fait ; ouvre directement le niveau suivant | `src/ui/screens/PlacementScreen.tsx` |
+| Test de niveau A2 → B2 : une question par règle, puis une lecture et une écoute par niveau ; pause et reprise ; le niveau s'arrête sous le premier niveau où la compréhension est entièrement ratée | Fait ; ne mesure ni l'écrit ni l'oral | `src/ui/screens/PlacementScreen.tsx` |
 | Français : 26 règles de l'A2 au B2 (208 cartes), dont 6 règles B2 (connecteurs, hypothèse, discours rapporté, relatifs, écrit formel, subjonctif avancé) et un lot 3 : négation, futur, pronoms compléments, imparfait/passé composé, comparatifs, vocabulaire administratif, passif et gérondif, accord du participe avec avoir | Fait, **rédigé par l'application, à relire** | `src/content/packs/en-fr/veins/b2_*.json` |
-| Français : séance du jour (~12 min : révisions, règle du jour, exercices corrigés) | Fait | `src/engine/frenchSession.ts` |
-| Français : compréhension écrite, 24 textes originaux A2 → B2, 65 QCM justifiés par un extrait du texte ; épreuves chronométrées formats TCF (25 q / 35 min) et TEF (20 q / 30 min), textes tirés au hasard par niveau | Fait, **rédigé par l'application, à relire** | `src/reading/data/fr.json` |
+| Séance « Aujourd'hui » : 3 ou 12 minutes, français et civique mélangés, pause et reprise, durée recalée sur le rythme réel de la personne | Fait | `src/engine/today.ts` |
+| Date d'examen, compte à rebours, rappel quotidien par l'agenda du téléphone (l'app n'a pas de serveur, donc pas de notification) | Fait | `src/engine/reminder.ts` |
+| « Où j'en suis » : un repère par épreuve ; seuils propres à l'application, pas une note officielle | Fait | `src/engine/readiness.ts` |
+| Interface en français simple ou en anglais (noms et explications des 26 règles traduits ; traductions des phrases toujours en anglais) | Fait, **à relire** | `src/content/packs/en-fr/locale.fr.json` |
+| Français : compréhension écrite, 30 textes originaux A2 → B2 (dont 6 textes longs B2), 89 QCM justifiés par un extrait du texte ; épreuves chronométrées formats TCF (25 q / 35 min) et TEF (20 q / 30 min), textes tirés au hasard par niveau | Fait, **rédigé par l'application, à relire** | `src/reading/data/fr.json` |
 | Français : expression écrite, 12 sujets originaux aux formats TCF IRN (3 tâches), TEF IRN (sections A/B) et DELF B2 (250 mots), simulation chronométrée, vérifications automatiques (longueur, connecteurs, registre, langage SMS, répétitions), auto-évaluation sur les 5 critères publics du DELF, modèle de réponse | Fait, **rédigé par l'application, à relire** ; pas de correction automatique de la langue | `src/writing/data/fr.json` |
 | Français : compréhension orale, documents A2 → B2 (annonces, messages, dialogues, reportages, interviews, débats), QCM justifiés par le script, transcription après réponse ; épreuve au format TCF (25 questions, 20 min, une seule écoute par document) | Fait ; 16 documents, 38 QCM ; audio Voice Studio pour les 16 (3,2 Mo, disponibles hors ligne) ; [procédure](audio.md) | `src/oral/data/comprehension.json` |
 | Français : expression orale, 6 sujets (TCF 3 tâches, TEF A/B, DELF monologue + interaction), chrono, préparation, enregistrement local de la voix, liste de vérification, expressions utiles | Fait, **rédigé par l'application, à relire** | `src/oral/data/expression.json` |
-| Entretien d'assimilation | **Non commencé** | — |
+| Entretien d'assimilation : 24 questions ouvertes en 7 thèmes, simulation de 8 questions, enregistrement local, points à vérifier, relances | Fait, **rédigé par l'application, à relire** ; aucune note ; aucune liste officielle complète n'est publiée | `src/interview/data/fr.json` |
 | Veille réglementaire automatisée | **Non commencé** | — |
 
 ## Règles respectées
@@ -31,13 +34,13 @@ exigences en fin de document).
   `original_situation` = mise en situation originale), `origin: application` et `review_status: draft`.
   L'interface affiche ces mentions sur chaque question.
 - Les propositions de réponse officielles ne sont pas publiées : aucune n'est présentée comme telle.
-- Les mises en situation officielles ne sont pas publiques : les 16 situations sont originales.
+- Les mises en situation officielles ne sont pas publiques : les 60 situations sont originales.
 - Un résultat d'examen blanc est présenté comme un entraînement, jamais comme une certification.
 - Un quota d'examen impossible à remplir est signalé, jamais complété par d'autres questions.
 
 ## À faire avant tout usage au-delà de l'entraînement
 
-1. Relire et valider les 151 exercices (passer `review_status` à `validated` exercice par exercice).
+1. Relire et valider les 317 exercices (passer `review_status` à `validated` exercice par exercice).
 2. Recontrôler la transcription de l'annexe I sur le texte Légifrance (accès automatisé refusé : HTTP 403).
 3. Recontrôler les 15 intitulés transcrits depuis des images (`extraction: manual_from_image`).
 4. Lire les mentions légales du ministère (HTTP 403) avant toute republication de leurs documents.
@@ -50,6 +53,8 @@ exigences en fin de document).
   (vérifie l'empreinte SHA-256 ; une empreinte différente signale une nouvelle version du document).
 - Exercices : `python3 -I scripts/civic/write_exercises.py` (chaque intitulé doit exister mot pour mot
   dans la liste officielle, sinon le script s'arrête).
+- Textes, oral et entretien : `scripts/write_reading.py`, `scripts/write_oral.py`, `scripts/write_interview.py`.
+- Nouvelle langue d'interface : une entrée dans `LOCALES` (`src/i18n/strings.ts`) et un fichier `src/content/packs/<pack>/locale.<langue>.json`.
 - Les tests (`npm test`) vérifient la répartition 28 + 12 = 40, les quotas par notion, la provenance
   des exercices et la présence d'une date de vérification sur chaque source.
 

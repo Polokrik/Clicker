@@ -40,6 +40,7 @@ export function buildFrenchSession(
     now?: Date
     maxReviews?: number
     newCount?: number
+    fragileCount?: number
   } = {},
 ): FrenchSessionPlan {
   const now = opts.now ?? new Date()
@@ -48,6 +49,8 @@ export function buildFrenchSession(
 
   const reviews = Object.keys(items)
     .filter((id) => pack.items[id] && itemStatus(items[id], now) === 'due')
+    // Ratés d'abord, puis les plus en retard.
+    .sort((a, b) => Math.sign(items[a].streak) - Math.sign(items[b].streak) || +new Date(items[a].fsrs.due) - +new Date(items[b].fsrs.due))
     .slice(0, maxReviews)
 
   const order = pack.filons.flatMap((f) => f.veins).filter((id) => pack.veins[id])
@@ -70,7 +73,7 @@ export function buildFrenchSession(
   const fragile = Object.keys(items)
     .filter((id) => pack.items[id] && !reviews.includes(id) && !newItems.includes(id) && itemStatus(items[id], now) === 'shaky')
     .sort((a, b) => Number(pack.items[b].vein === veinId) - Number(pack.items[a].vein === veinId))
-    .slice(0, 4)
+    .slice(0, opts.fragileCount ?? 4)
   const practice = [
     ...newItems.map((id) => ({ id, round: 1 as const })),
     ...fragile.map((id) => ({ id, round: 1 as const })),

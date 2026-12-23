@@ -83,8 +83,11 @@ export function buildStatsReport(player: PlayerState, ctx: ReportContext) {
       civic_mock_exams: player.civic?.mocks.length ?? 0,
       reading_tests: player.reading?.tests.length ?? 0,
       writing_submissions: player.writing?.attempts.length ?? 0,
+      speaking_attempts: player.speaking?.length ?? 0,
+      days_worked: Object.keys(player.activity ?? {}).length,
     },
     placement: player.placement ?? null,
+    sessions: player.sessions ?? [],
     civic: { by_notion: civicByNotion, mock_exams: player.civic?.mocks ?? [], questions: civicQuestions },
     french: { by_rule: frenchByRule, items: frenchItems },
     reading: {

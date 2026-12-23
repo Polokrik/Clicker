@@ -4,6 +4,7 @@ import { useGame } from '../../store/gameStore'
 import { buildGroupedTest, LISTENING_TEST, scoreReading, type ReadingScore } from '../../engine/reading'
 import { seededOrder } from '../../engine/shuffle'
 import { playDoc } from '../../audio/playDoc'
+import { useRecorder } from '../../audio/useRecorder'
 import { useTimedRun } from '../useTimedRun'
 import { ResumeCard, RunHeader, RUN_LIMIT_MS } from '../components/RunControls'
 import { listeningDocs, speakingPrompts, type ListeningDoc, type SpeakingPrompt } from '../../oral'
@@ -11,10 +12,11 @@ import { listeningDocs, speakingPrompts, type ListeningDoc, type SpeakingPrompt 
 type View = { kind: 'home' } | { kind: 'listen'; id: string } | { kind: 'speak'; id: string } | { kind: 'test' }
 
 /** Oral : compréhension (écoute + QCM, transcription après coup) et expression (sujet, chrono, enregistrement). */
-export function OralScreen({ onClose }: { onClose: () => void }) {
+export function OralScreen({ part, openTest = false, onClose }: { part: 'listening' | 'speaking'; openTest?: boolean; onClose: () => void }) {
   const { player } = useGame()
-  const [view, setView] = useState<View>({ kind: 'home' })
+  const [view, setView] = useState<View>({ kind: openTest ? 'test' : 'home' } as View)
   const home = () => setView({ kind: 'home' })
+  const results = player.reading?.results ?? {}
   if (view.kind === 'listen') return <Listen doc={listeningDocs.find((d) => d.id === view.id)!} onDone={home} />
   if (view.kind === 'speak') return <Speak p={speakingPrompts.find((p) => p.id === view.id)!} onDone={home} />
   if (view.kind === 'test') return <ListeningTest onDone={home} />
@@ -24,10 +26,10 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
       <button className="civic-back" onClick={onClose}>
         ← {STR.oral.back}
       </button>
-      <h2 className="civic-title">{STR.oral.title}</h2>
+      <h2 className="civic-title">{STR.oral[part]}</h2>
       <p className="civic-disclaimer">{STR.oral.disclaimer}</p>
+      {part === 'listening' && (
       <section className="shop-section">
-        <h2>{STR.oral.listening}</h2>
         {player.runs?.listening ? (
           <ResumeCard runKey="listening" onResume={() => setView({ kind: 'test' })} />
         ) : (
@@ -41,13 +43,18 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
               {d.kind} — {d.title}
             </span>
             <span className="civic-notion-meta">
-              {d.level} · {d.questions.length} Q {d.audio ? '' : '· 🔈'}
+              {d.level} ·{' '}
+              {d.questions.some((q) => results[q.id])
+                ? `${d.questions.filter((q) => results[q.id]?.correct).length}/${d.questions.length}`
+                : `${d.questions.length} Q`}{' '}
+              {d.audio ? '' : '· 🔈'}
             </span>
           </button>
         ))}
       </section>
+      )}
+      {part === 'speaking' && (
       <section className="shop-section">
-        <h2>{STR.oral.speaking}</h2>
         {speakingPrompts.map((p) => (
           <button key={p.id} className="civic-notion" onClick={() => setView({ kind: 'speak', id: p.id })}>
             <span className="civic-notion-title" lang="fr">
@@ -60,28 +67,34 @@ export function OralScreen({ onClose }: { onClose: () => void }) {
           </button>
         ))}
       </section>
+      )}
     </div>
   )
 }
 
-function Listen({ doc, onDone }: { doc: ListeningDoc; onDone: () => void }) {
+/** Un document sonore et ses questions, transcription après coup (entraînement et séance du jour). */
+export function ListenBlock({
+  doc,
+  onFinish,
+  finishLabel,
+}: {
+  doc: ListeningDoc
+  onFinish: (correct: number, total: number) => void
+  finishLabel: string
+}) {
+  const { recordReading } = useGame()
   const [plays, setPlays] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [seed] = useState(() => Math.random())
   const stop = useRef<() => void>(() => undefined)
   useEffect(() => () => stop.current(), [])
   const done = doc.questions.every((q) => answers[q.id])
-  const choices = useMemo(
-    () => Object.fromEntries(doc.questions.map((q) => [q.id, [...q.choices].sort(() => Math.random() - 0.5)])),
-    [doc],
-  )
+  const correct = doc.questions.filter((q) => answers[q.id] === q.answer).length
 
   return (
-    <div className="screen civic">
-      <button className="civic-back" onClick={onDone}>
-        ← {STR.oral.back}
-      </button>
-      <div className="reading-kind">
+    <>
+      <div className="reading-kind" lang="fr">
         {doc.kind} · {doc.level}
       </div>
       <h2 className="civic-title" lang="fr">
@@ -107,12 +120,15 @@ function Listen({ doc, onDone }: { doc: ListeningDoc; onDone: () => void }) {
               {i + 1}. {q.prompt}
             </div>
             <div className="choices civic-question" lang="fr">
-              {choices[q.id].map((c) => (
+              {seededOrder(q.choices, seed).map((c) => (
                 <button
                   key={c}
                   disabled={!!given || plays === 0}
                   className={[given === c ? 'selected' : '', given && c === q.answer ? 'is-right' : '', given === c && c !== q.answer ? 'is-wrong' : ''].join(' ')}
-                  onClick={() => setAnswers((a) => ({ ...a, [q.id]: c }))}
+                  onClick={() => {
+                    setAnswers((a) => ({ ...a, [q.id]: c }))
+                    recordReading([{ id: q.id, correct: c === q.answer }])
+                  }}
                 >
                   {c}
                 </button>
@@ -123,23 +139,36 @@ function Listen({ doc, onDone }: { doc: ListeningDoc; onDone: () => void }) {
         )
       })}
       {done && (
-        <details className="writing-model" open>
-          <summary>{STR.oral.transcript}</summary>
-          <div lang="fr">
-            {doc.segments.map((s, i) => (
-              <p key={i} className="oral-line">
-                <strong>{s.voice.startsWith('F') ? '♀' : '♂'}</strong> {s.text}
-              </p>
-            ))}
-          </div>
-        </details>
+        <>
+          <p className="civic-score">
+            {correct}/{doc.questions.length} · {plays} {STR.oral.plays}
+          </p>
+          <details className="writing-model">
+            <summary>{STR.oral.transcript}</summary>
+            <div lang="fr">
+              {doc.segments.map((s, i) => (
+                <p key={i} className="oral-line">
+                  <strong>{s.voice.startsWith('F') ? '♀' : '♂'}</strong> {s.text}
+                </p>
+              ))}
+            </div>
+          </details>
+          <button className="primary-btn" onClick={() => onFinish(correct, doc.questions.length)}>
+            {finishLabel}
+          </button>
+        </>
       )}
-      {done && (
-        <p className="civic-score">
-          {doc.questions.filter((q) => answers[q.id] === q.answer).length}/{doc.questions.length} · {plays}{' '}
-          {STR.oral.plays}
-        </p>
-      )}
+    </>
+  )
+}
+
+function Listen({ doc, onDone }: { doc: ListeningDoc; onDone: () => void }) {
+  return (
+    <div className="screen civic">
+      <button className="civic-back" onClick={onDone}>
+        ← {STR.oral.back}
+      </button>
+      <ListenBlock doc={doc} finishLabel={STR.oral.back} onFinish={onDone} />
     </div>
   )
 }
@@ -148,45 +177,22 @@ function Speak({ p, onDone }: { p: SpeakingPrompt; onDone: () => void }) {
   const [phase, setPhase] = useState<'prep' | 'speak' | 'review'>(p.prep_minutes > 0 ? 'prep' : 'speak')
   const [startedAt, setStartedAt] = useState(Date.now())
   const [now, setNow] = useState(Date.now())
-  const [recording, setRecording] = useState(false)
-  const [audioUrl, setAudioUrl] = useState<string | null>(null)
-  const [micError, setMicError] = useState(false)
   const [checked, setChecked] = useState<Record<number, boolean>>({})
-  const recorder = useRef<MediaRecorder | null>(null)
+  const { recordSpeaking } = useGame()
+  const { recording, audioUrl, micError, start, stop, clear } = useRecorder(() => finish())
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 500)
     return () => clearInterval(t)
   }, [])
-  useEffect(() => () => recorder.current?.stream.getTracks().forEach((t) => t.stop()), [])
 
   const limit = (phase === 'prep' ? p.prep_minutes : p.minutes) * 60_000
   const left = Math.max(0, limit - (now - startedAt))
   const clock = `${Math.floor(left / 60_000)}:${String(Math.floor((left % 60_000) / 1000)).padStart(2, '0')}`
 
-  async function start() {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const r = new MediaRecorder(stream)
-      const chunks: Blob[] = []
-      r.ondataavailable = (e) => chunks.push(e.data)
-      r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop())
-        setAudioUrl(URL.createObjectURL(new Blob(chunks, { type: r.mimeType })))
-        setPhase('review')
-      }
-      r.start()
-      recorder.current = r
-      setRecording(true)
-      setStartedAt(Date.now())
-    } catch {
-      setMicError(true)
-    }
-  }
-
-  function stop() {
-    recorder.current?.stop()
-    setRecording(false)
+  function finish() {
+    recordSpeaking(p.id)
+    setPhase('review')
   }
 
   useEffect(() => {
@@ -234,11 +240,11 @@ function Speak({ p, onDone }: { p: SpeakingPrompt; onDone: () => void }) {
             {STR.oral.speakHint} ({p.minutes} {STR.writing.min})
           </p>
           {micError && <p className="civic-disclaimer">{STR.oral.micError}</p>}
-          <button className="primary-btn" onClick={recording ? stop : () => void start()}>
+          <button className="primary-btn" onClick={recording ? stop : () => void start().then((ok) => ok && setStartedAt(Date.now()))}>
             {recording ? `■ ${STR.oral.stop}` : `● ${STR.oral.record}`}
           </button>
           {micError && (
-            <button className="ghost-btn" style={{ marginTop: 10 }} onClick={() => setPhase('review')}>
+            <button className="ghost-btn" style={{ marginTop: 10 }} onClick={finish}>
               {STR.oral.withoutRecording}
             </button>
           )}
@@ -268,7 +274,7 @@ function Speak({ p, onDone }: { p: SpeakingPrompt; onDone: () => void }) {
             <button
               className="ghost-btn"
               onClick={() => {
-                setAudioUrl(null)
+                clear()
                 setPhase('speak')
               }}
             >

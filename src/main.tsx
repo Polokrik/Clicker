@@ -6,7 +6,7 @@ import './index.css'
 import App from './App.tsx'
 import { useGame } from './store/gameStore'
 import { activePack, packs } from './content'
-import { STR } from './i18n/strings'
+import { STR, UI_LANG } from './i18n/strings'
 
 // Mise à jour automatique : le nouveau service worker prend la main et la page se recharge.
 // On vérifie aussi toutes les heures et au retour sur l'app (une PWA installée reste ouverte longtemps).
@@ -28,7 +28,7 @@ declare global {
     __forge?: { useGame: typeof useGame; activePack: typeof activePack; packs: typeof packs }
   }
 }
-document.documentElement.lang = activePack.sourceLang
+document.documentElement.lang = UI_LANG
 document.documentElement.dataset.mode = appMode
 document.title = STR.appName
 window.__forge = { useGame, activePack, packs }

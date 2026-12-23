@@ -92,7 +92,7 @@ export interface PlayerState {
   runs?: Record<string, RunState>
   /** Séance du jour en cours, et séances terminées (dates locales AAAA-MM-JJ). */
   today?: TodayRun
-  sessions?: { date: string; minutes: number; correct: number; total: number }[]
+  sessions?: SessionLog[]
   /** Nombre de réponses par jour local : la trace des jours travaillés. */
   activity?: Record<string, number>
   /** Prochaine échéance officielle, choisie par la personne. */
@@ -106,6 +106,8 @@ export interface PlayerState {
     missed: string[]
     /** Compréhension écrite et orale mesurées pendant le test (absent sur les anciens tests). */
     skills?: Record<'reading' | 'listening', { correct: number; total: number }>
+    /** Vrai si la compréhension a fait baisser le niveau donné par la grammaire. */
+    capped?: boolean
   }
 }
 
@@ -130,10 +132,21 @@ export type TodayStep =
   | { kind: 'read'; id: string }
   | { kind: 'listen'; id: string }
 
+/** Séance terminée. `planned` et `minutes` comparés donnent le rythme réel de la personne. */
+export interface SessionLog {
+  date: string
+  planned: number
+  minutes: number
+  correct: number
+  total: number
+}
+
 export interface TodayRun {
   date: string
   /** Durée choisie : 3 ou 12 minutes. */
   minutes: number
+  /** Durée estimée au rythme standard, en minutes. */
+  planned: number
   steps: TodayStep[]
   index: number
   results: { kind: TodayStep['kind']; id: string; correct: number; total: number }[]
