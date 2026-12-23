@@ -41,12 +41,12 @@
           "skill": "detail",
           "prompt": "Quel est le problème annoncé ?",
           "choices": [
-            "Un retard d'environ vingt minutes.",
+            "Le train a du retard.",
             "Le train est supprimé.",
-            "Le train part plus tôt.",
-            "La destination a changé."
+            "Le train part plus tôt que prévu.",
+            "La destination du train a changé."
           ],
-          "answer": "Un retard d'environ vingt minutes.",
+          "answer": "Le train a du retard.",
           "explanation": "L'annonce parle d'un retard, pas d'une suppression.",
           "evidence": "partira avec un retard d'environ vingt minutes"
         }
@@ -84,12 +84,12 @@
           "skill": "detail",
           "prompt": "Que doit faire la personne ?",
           "choices": [
-            "Rappeler pour confirmer le nouveau rendez-vous.",
+            "Rappeler pour confirmer.",
             "Venir jeudi à 9 heures.",
-            "Envoyer un courriel.",
-            "Ne rien faire."
+            "Attendre l'appel du docteur.",
+            "Se présenter vendredi sans prévenir."
           ],
-          "answer": "Rappeler pour confirmer le nouveau rendez-vous.",
+          "answer": "Rappeler pour confirmer.",
           "explanation": "Le message demande de rappeler « pour confirmer ».",
           "evidence": "Merci de nous rappeler au 04 76 12 34 56 pour confirmer"
         }
@@ -126,9 +126,9 @@
           "prompt": "Quel document le père a-t-il pour prouver son adresse ?",
           "choices": [
             "Une facture d'électricité.",
-            "Un contrat de travail.",
-            "Un passeport.",
-            "Une quittance de loyer."
+            "Son contrat de location.",
+            "Le livret de famille.",
+            "Un certificat d'inscription."
           ],
           "answer": "Une facture d'électricité.",
           "explanation": "Il répond qu'il a « une facture d'électricité du mois dernier ».",
@@ -139,12 +139,12 @@
           "skill": "detail",
           "prompt": "Quelle est la dernière étape de l'inscription ?",
           "choices": [
-            "Prendre rendez-vous avec le directeur de l'école.",
-            "Remplir le formulaire.",
-            "Faire vacciner l'enfant.",
-            "Payer les frais de scolarité."
+            "Rencontrer le directeur de l'école.",
+            "Remplir le formulaire de la mairie.",
+            "Recevoir le certificat d'inscription.",
+            "Présenter le carnet de vaccination de l'enfant."
           ],
-          "answer": "Prendre rendez-vous avec le directeur de l'école.",
+          "answer": "Rencontrer le directeur de l'école.",
           "explanation": "Après le certificat d'inscription, il faut voir le directeur.",
           "evidence": "vous prendrez rendez-vous avec le directeur de l'école"
         }
@@ -168,12 +168,12 @@
           "skill": "main_idea",
           "prompt": "Selon la municipalité, pourquoi y a-t-il plus de cyclistes ?",
           "choices": [
-            "Grâce aux nouvelles pistes cyclables séparées des voitures.",
-            "Parce que l'essence est plus chère.",
-            "Grâce à un parking à l'entrée du centre.",
-            "Parce que les commerçants l'ont demandé."
+            "Grâce aux nouvelles pistes cyclables.",
+            "Grâce au parking construit à l'entrée du centre.",
+            "Parce que les commerçants ont insisté pour cela.",
+            "Parce qu'il est devenu difficile de se garer."
           ],
-          "answer": "Grâce aux nouvelles pistes cyclables séparées des voitures.",
+          "answer": "Grâce aux nouvelles pistes cyclables.",
           "explanation": "La municipalité attribue la hausse aux nouvelles pistes, « plus larges et séparées des voitures ».",
           "evidence": "c'est le résultat des nouvelles pistes cyclables"
         },
@@ -183,9 +183,9 @@
           "prompt": "Que regrettent certains commerçants ?",
           "choices": [
             "La disparition de places de stationnement.",
-            "Le bruit des vélos.",
-            "La fermeture du centre-ville.",
-            "Le prix des pistes cyclables."
+            "Le bruit des travaux devant leur magasin.",
+            "Le prix des pistes cyclables.",
+            "L'ouverture d'un parking."
           ],
           "answer": "La disparition de places de stationnement.",
           "explanation": "« Mais » introduit l'avis des commerçants mécontents.",
@@ -223,12 +223,12 @@
           "skill": "main_idea",
           "prompt": "Selon le responsable, qu'est-ce qui a surtout changé ?",
           "choices": [
-            "Le profil des personnes accueillies.",
-            "Le nombre de bénévoles.",
-            "Le type de produits distribués.",
-            "Les horaires de l'association."
+            "Le profil des personnes aidées.",
+            "Le nombre de bénévoles disponibles.",
+            "La quantité de marchandises données.",
+            "L'âge des responsables de l'association."
           ],
-          "answer": "Le profil des personnes accueillies.",
+          "answer": "Le profil des personnes aidées.",
           "explanation": "Il répond d'emblée : « Le profil des personnes accueillies, surtout. »",
           "evidence": "Le profil des personnes accueillies, surtout"
         },
@@ -237,12 +237,12 @@
           "skill": "inference",
           "prompt": "Pourquoi emploie-t-il le mot « paradoxalement » ?",
           "choices": [
-            "Parce que les bénévoles sont nombreux alors que l'association manque d'autres moyens.",
-            "Parce que les bénévoles sont trop jeunes.",
-            "Parce qu'il n'y a plus de bénévoles.",
-            "Parce que les retraités refusent de s'engager."
+            "Parce qu'il y a assez de bénévoles, mais pas assez de moyens.",
+            "Parce que les retraités s'engagent moins que les étudiants.",
+            "Parce que l'association refuse des bénévoles.",
+            "Parce que les bénévoles sont souvent des personnes aidées."
           ],
-          "answer": "Parce que les bénévoles sont nombreux alors que l'association manque d'autres moyens.",
+          "answer": "Parce qu'il y a assez de bénévoles, mais pas assez de moyens.",
           "explanation": "On s'attendrait à un manque de bénévoles ; ce sont en fait les locaux et les véhicules qui manquent.",
           "evidence": "Ce qui nous manque, ce sont plutôt des locaux adaptés et des véhicules"
         },
@@ -284,12 +284,12 @@
           "skill": "opinion",
           "prompt": "Sur quel point les deux intervenants sont-ils d'accord ?",
           "choices": [
-            "L'exposition excessive aux écrans présente des risques.",
-            "Il faut interdire totalement les écrans.",
-            "Les documentaires sont dangereux.",
-            "Les enfants doivent regarder seuls des vidéos."
+            "Trop d'écrans présente des risques.",
+            "Il faut interdire les écrans avant trois ans.",
+            "Les documentaires sont aussi dangereux que les vidéos.",
+            "Une interdiction totale est irréaliste."
           ],
-          "answer": "L'exposition excessive aux écrans présente des risques.",
+          "answer": "Trop d'écrans présente des risques.",
           "explanation": "Le second intervenant commence par « Je ne nie pas ces risques » : il reconnaît le constat de la pédiatre.",
           "evidence": "Je ne nie pas ces risques"
         },
@@ -298,12 +298,12 @@
           "skill": "main_idea",
           "prompt": "Que défend le second intervenant ?",
           "choices": [
-            "Un accompagnement des usages plutôt qu'une interdiction totale.",
-            "L'interdiction des écrans avant trois ans.",
-            "L'usage libre des écrans à tout âge.",
-            "La suppression des documentaires."
+            "Un accompagnement des enfants par les adultes.",
+            "L'interdiction de tous les écrans avant trois ans.",
+            "L'usage libre des écrans, quel que soit l'âge de l'enfant.",
+            "La suppression des vidéos à la maison."
           ],
-          "answer": "Un accompagnement des usages plutôt qu'une interdiction totale.",
+          "answer": "Un accompagnement des enfants par les adultes.",
           "explanation": "Il oppose « l'interdiction totale » (irréaliste) et « l'accompagnement » (indispensable).",
           "evidence": "L'interdiction totale me paraît irréaliste ; l'accompagnement, en revanche, est indispensable"
         }
@@ -595,9 +595,9 @@
           "prompt": "Qu'est-ce qui a changé depuis le 1er janvier ?",
           "choices": [
             "Tous les emballages vont dans le bac jaune.",
-            "Le verre va dans le bac jaune.",
-            "La collecte a lieu tous les jours.",
-            "Les bacs jaunes ont été supprimés."
+            "Le verre va avec les emballages.",
+            "Les pots de yaourt ne se trient plus.",
+            "Un guide est devenu obligatoire."
           ],
           "answer": "Tous les emballages vont dans le bac jaune.",
           "explanation": "Le reportage commence par cette nouvelle règle.",
@@ -608,12 +608,12 @@
           "skill": "detail",
           "prompt": "Où faut-il déposer le verre ?",
           "choices": [
-            "Dans les conteneurs prévus à cet effet.",
-            "Dans le bac jaune.",
+            "Dans des conteneurs spéciaux.",
+            "Dans le bac jaune, avec les emballages.",
             "Dans la poubelle ordinaire.",
-            "À la mairie."
+            "Au service de collecte de la mairie."
           ],
-          "answer": "Dans les conteneurs prévus à cet effet.",
+          "answer": "Dans des conteneurs spéciaux.",
           "explanation": "« Lui » met le verre à part : il garde ses conteneurs.",
           "evidence": "le verre, lui, doit toujours être déposé dans les conteneurs prévus à cet effet"
         },
@@ -622,12 +622,12 @@
           "skill": "detail",
           "prompt": "Que va faire la collectivité ?",
           "choices": [
-            "Distribuer un guide du tri à tous les habitants.",
-            "Donner des amendes.",
-            "Installer de nouveaux bacs.",
+            "Distribuer un guide du tri.",
+            "Donner des amendes en cas d'erreur.",
+            "Installer un deuxième bac dans chaque immeuble.",
             "Organiser une réunion publique."
           ],
-          "answer": "Distribuer un guide du tri à tous les habitants.",
+          "answer": "Distribuer un guide du tri.",
           "explanation": "Un guide sera mis « dans toutes les boîtes aux lettres ».",
           "evidence": "Un guide du tri sera distribué dans toutes les boîtes aux lettres"
         }
@@ -677,12 +677,12 @@
           "skill": "inference",
           "prompt": "Pourquoi n'est-il pas disponible tout de suite ?",
           "choices": [
-            "Il doit d'abord respecter un préavis d'un mois.",
-            "Il part en vacances.",
-            "Il termine une formation.",
-            "Il déménage en avril."
+            "Il doit respecter un préavis d'un mois.",
+            "Il termine une formation en logistique.",
+            "Il part en vacances jusqu'au 1er avril.",
+            "Il attend une autre réponse."
           ],
-          "answer": "Il doit d'abord respecter un préavis d'un mois.",
+          "answer": "Il doit respecter un préavis d'un mois.",
           "explanation": "Le préavis l'oblige à rester un mois chez son employeur actuel.",
           "evidence": "Je dois respecter un préavis d'un mois"
         }
@@ -706,12 +706,12 @@
           "skill": "main_idea",
           "prompt": "Quelle est la thèse de la chroniqueuse ?",
           "choices": [
-            "Le problème n'est pas l'emprunt, mais l'emprunt inutile.",
-            "Il faut interdire tous les anglicismes.",
-            "Le français n'a jamais emprunté de mots.",
-            "Les anglicismes enrichissent toujours la langue."
+            "Seuls les emprunts inutiles posent problème.",
+            "Il faut interdire les anglicismes dans la vie professionnelle.",
+            "Le français n'a commencé à emprunter que récemment.",
+            "Tous les emprunts enrichissent la langue française."
           ],
-          "answer": "Le problème n'est pas l'emprunt, mais l'emprunt inutile.",
+          "answer": "Seuls les emprunts inutiles posent problème.",
           "explanation": "La structure « ce n'est pas… mais… » donne sa position.",
           "evidence": "ce n'est pas l'emprunt en lui-même, mais l'emprunt paresseux"
         },
@@ -720,12 +720,12 @@
           "skill": "intention",
           "prompt": "Pourquoi cite-t-elle « algèbre » et « kiosque » ?",
           "choices": [
-            "Pour montrer que le français a toujours emprunté.",
-            "Pour critiquer l'arabe et le turc.",
-            "Pour donner des exemples d'anglicismes.",
-            "Pour proposer de nouveaux mots."
+            "Pour montrer que l'emprunt est ancien.",
+            "Pour donner des exemples d'anglicismes courants.",
+            "Pour critiquer l'influence de l'arabe et du turc.",
+            "Pour proposer des mots français à la place de l'anglais."
           ],
-          "answer": "Pour montrer que le français a toujours emprunté.",
+          "answer": "Pour montrer que l'emprunt est ancien.",
           "explanation": "Ces exemples illustrent l'affirmation qui précède : « notre langue a toujours emprunté ».",
           "evidence": "notre langue a toujours emprunté"
         },
@@ -734,12 +734,12 @@
           "skill": "vocabulary",
           "prompt": "Qu'est-ce qu'un « emprunt paresseux » selon elle ?",
           "choices": [
-            "Un mot étranger qui remplace sans nécessité un mot français clair.",
-            "Un mot ancien qu'on n'utilise plus.",
-            "Un mot difficile à prononcer.",
-            "Un mot inventé par des enfants."
+            "Un mot étranger qui remplace un mot français clair.",
+            "Un mot étranger que les Français prononcent mal.",
+            "Un mot ancien que plus personne n'utilise.",
+            "Un mot étranger sans équivalent en français."
           ],
-          "answer": "Un mot étranger qui remplace sans nécessité un mot français clair.",
+          "answer": "Un mot étranger qui remplace un mot français clair.",
           "explanation": "Elle le définit elle-même juste après, puis donne l'exemple de « deadline ».",
           "evidence": "celui qui remplace un mot français parfaitement clair"
         }
@@ -771,12 +771,12 @@
           "skill": "opinion",
           "prompt": "Quelle objection fait l'intervenante ?",
           "choices": [
-            "Ce modèle n'est pas applicable partout et peut allonger les journées.",
-            "Les salariés seraient moins efficaces.",
-            "Les hôpitaux n'ont pas besoin de personnel.",
-            "La semaine de quatre jours coûte trop cher."
+            "Ce modèle ne convient pas à tous les secteurs.",
+            "Les salariés seraient plus fatigués et moins efficaces.",
+            "La semaine de quatre jours coûterait trop cher aux entreprises.",
+            "Il faudrait d'abord l'expérimenter dans les hôpitaux."
           ],
-          "answer": "Ce modèle n'est pas applicable partout et peut allonger les journées.",
+          "answer": "Ce modèle ne convient pas à tous les secteurs.",
           "explanation": "« Encore faut-il… » introduit une condition : la mesure doit être possible partout.",
           "evidence": "Encore faut-il qu'elle soit possible partout"
         },
@@ -785,12 +785,12 @@
           "skill": "inference",
           "prompt": "Comment l'intervenant réagit-il à l'objection ?",
           "choices": [
-            "Il l'accepte en partie, mais maintient qu'il faut expérimenter.",
-            "Il la rejette totalement.",
-            "Il change complètement d'avis.",
-            "Il ne répond pas."
+            "Il l'accepte en partie, sans changer d'avis.",
+            "Il la rejette totalement et répète son argument.",
+            "Il reconnaît qu'il s'est trompé et abandonne son idée.",
+            "Il répond qu'elle ne concerne que les commerces."
           ],
-          "answer": "Il l'accepte en partie, mais maintient qu'il faut expérimenter.",
+          "answer": "Il l'accepte en partie, sans changer d'avis.",
           "explanation": "« C'est vrai » est une concession ; « Mais » réaffirme sa position.",
           "evidence": "C'est vrai, il faut l'adapter à chaque secteur"
         }
@@ -826,12 +826,12 @@
           "skill": "detail",
           "prompt": "Quel a été le rôle de la commune ?",
           "choices": [
-            "Elle a racheté le local et le loue à un prix très bas.",
-            "Elle a recruté et paie l'épicier.",
-            "Elle vend elle-même les produits.",
-            "Elle a construit un supermarché."
+            "Elle a racheté le local et le loue peu cher.",
+            "Elle a recruté l'épicier.",
+            "Elle a prêté de l'argent à l'épicier.",
+            "Elle vend des produits locaux."
           ],
-          "answer": "Elle a racheté le local et le loue à un prix très bas.",
+          "answer": "Elle a racheté le local et le loue peu cher.",
           "explanation": "Le maire l'explique dans sa première réponse.",
           "evidence": "La commune a racheté le local et le loue à un prix très bas"
         },
@@ -840,12 +840,12 @@
           "skill": "detail",
           "prompt": "Qu'est-ce que l'épicier a accepté en échange ?",
           "choices": [
-            "Ouvrir six jours sur sept et vendre des produits locaux.",
-            "Ne vendre que des produits biologiques.",
-            "Fermer le week-end.",
-            "Payer un loyer élevé."
+            "Ouvrir six jours sur sept.",
+            "Baisser ses prix pour les habitants.",
+            "Vendre uniquement des produits locaux.",
+            "Organiser des rencontres entre voisins."
           ],
-          "answer": "Ouvrir six jours sur sept et vendre des produits locaux.",
+          "answer": "Ouvrir six jours sur sept.",
           "explanation": "« En échange » introduit les engagements de l'épicier.",
           "evidence": "l'épicier s'engage à ouvrir six jours sur sept et à vendre des produits locaux"
         },
@@ -854,12 +854,12 @@
           "skill": "main_idea",
           "prompt": "Selon le maire, quel est le vrai succès du projet ?",
           "choices": [
-            "Les habitants se retrouvent : l'épicerie est devenue un lieu de rencontre.",
-            "Le chiffre d'affaires est très élevé.",
-            "Les prix sont les plus bas de la région.",
-            "L'épicier a ouvert un deuxième magasin."
+            "Les habitants se retrouvent à nouveau.",
+            "Le chiffre d'affaires dépasse les prévisions.",
+            "L'épicerie propose les prix les plus bas de la région.",
+            "De nouvelles familles se sont installées au village."
           ],
-          "answer": "Les habitants se retrouvent : l'épicerie est devenue un lieu de rencontre.",
+          "answer": "Les habitants se retrouvent à nouveau.",
           "explanation": "Il écarte le chiffre d'affaires (« ce n'est pas… ») pour souligner le lien social.",
           "evidence": "le vrai succès, ce n'est pas le chiffre d'affaires"
         }

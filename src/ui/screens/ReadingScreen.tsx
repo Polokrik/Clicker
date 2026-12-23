@@ -1,13 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useGame } from '../../store/gameStore'
 import { STR, UI_LANG } from '../../i18n/strings'
 import { readingTexts, type ReadingQuestion, type ReadingText } from '../../reading'
-import { buildReadingTest, READING_FORMATS, scoreReading, type ReadingScore, type TestFormat } from '../../engine/reading'
+import { buildReadingTest, READING_FORMATS, scoreReading, type ReadingScore, type TestFormat, type TestItem } from '../../engine/reading'
+import { seededOrder } from '../../engine/shuffle'
+import { useTimedRun } from '../useTimedRun'
+import { ResumeCard, RunHeader, RUN_LIMIT_MS, UnansweredPrompt } from '../components/RunControls'
+
+/** Chaque question avec son texte, pour retrouver une épreuve interrompue. */
+const itemById: Record<string, TestItem> = Object.fromEntries(
+  readingTexts.flatMap((text) => text.questions.map((question) => [question.id, { text, question }])),
+)
 
 type View = { kind: 'home' } | { kind: 'practice'; textId: string } | { kind: 'test'; format: TestFormat }
 
 /** Texte avec le passage justificatif surligné (après correction). */
-function TextCard({ text, highlight }: { text: ReadingText; highlight?: string }) {
+export function TextCard({ text, highlight }: { text: ReadingText; highlight?: string }) {
   const parts = highlight && text.body.includes(highlight) ? text.body.split(highlight) : [text.body]
   return (
     <article className="reading-text" lang="fr">
@@ -27,18 +35,22 @@ function TextCard({ text, highlight }: { text: ReadingText; highlight?: string }
   )
 }
 
-function Choices({
+export function Choices({
   q,
   selected,
   reveal,
   onSelect,
+  seed,
 }: {
   q: ReadingQuestion
   selected: string | null
   reveal: boolean
   onSelect: (c: string) => void
+  /** Ordre des propositions figé (épreuve que l'on peut reprendre). */
+  seed?: number
 }) {
-  const choices = useMemo(() => [...q.choices].sort(() => Math.random() - 0.5), [q])
+  const [ownSeed] = useState(() => Math.random())
+  const choices = useMemo(() => seededOrder(q.choices, seed ?? ownSeed), [q, seed, ownSeed])
   return (
     <div className="choices civic-question" lang="fr">
       {choices.map((c) => (
@@ -60,7 +72,7 @@ function Choices({
   )
 }
 
-function Explanation({ q, given }: { q: ReadingQuestion; given: string | null }) {
+export function Explanation({ q, given }: { q: ReadingQuestion; given: string | null }) {
   const ok = given === q.answer
   return (
     <div className={`feedback ${ok ? 'ok' : 'ko'} civic-correction`} lang="fr">
@@ -93,7 +105,9 @@ export function ReadingScreen({ onClose }: { onClose: () => void }) {
       </button>
       <h2 className="civic-title">{STR.reading.title}</h2>
       <p className="civic-disclaimer">{STR.reading.disclaimer}</p>
-      {READING_FORMATS.map((f) => (
+      {READING_FORMATS.map((f) => player.runs?.[`reading:${f.id}`] ? (
+        <ResumeCard key={f.id} runKey={`reading:${f.id}`} onResume={() => setView({ kind: 'test', format: f })} />
+      ) : (
         <button
           key={f.id}
           className={f.id === 'tcf' ? 'primary-btn' : 'ghost-btn'}
@@ -206,40 +220,37 @@ function Practice({ text, onDone }: { text: ReadingText; onDone: () => void }) {
 
 function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
   const { recordReading, recordReadingTest } = useGame()
-  const [items] = useState(() => buildReadingTest(readingTexts, format.questions))
-  const [answers, setAnswers] = useState<(string | null)[]>(() => items.map(() => null))
-  const [index, setIndex] = useState(0)
+  const runKey = `reading:${format.id}` as const
+  const { run, update, left, finish: stop } = useTimedRun(
+    runKey,
+    RUN_LIMIT_MS[runKey],
+    () => buildReadingTest(readingTexts, format.questions).map((it) => it.question.id),
+    (id) => id in itemById,
+  )
+  const items = useMemo(() => run.ids.map((id) => itemById[id]), [run.ids])
+  const { answers, index } = run
   const [score, setScore] = useState<ReadingScore | null>(null)
-  const startedAt = useRef(Date.now())
-  const limit = format.minutes * 60_000
-  const [left, setLeft] = useState(limit)
+  const [confirming, setConfirming] = useState(false)
 
-  function finish(final: (string | null)[]) {
-    const s = scoreReading(items, final)
-    recordReading(items.map((it, i) => ({ id: it.question.id, correct: final[i] === it.question.answer })))
+  function finish() {
+    const durationMs = stop()
+    const s = scoreReading(items, answers)
+    recordReading(items.map((it, i) => ({ id: it.question.id, correct: answers[i] === it.question.answer })))
     recordReadingTest({
       date: Date.now(),
       format: format.id,
       correct: s.correct,
       total: s.total,
-      durationMs: Date.now() - startedAt.current,
+      durationMs,
       byLevel: s.byLevel,
     })
     setScore(s)
   }
 
   useEffect(() => {
-    if (score) return
-    const t = setInterval(() => {
-      const l = Math.max(0, limit - (Date.now() - startedAt.current))
-      setLeft(l)
-      if (l === 0) {
-        clearInterval(t)
-        finish(answers)
-      }
-    }, 1000)
-    return () => clearInterval(t)
-  })
+    if (left <= 0 && !score) finish()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [left, score])
 
   if (score) {
     const rows = (rec: Record<string, { correct: number; total: number }>, label: (k: string) => string) =>
@@ -290,19 +301,26 @@ function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
   }
 
   const it = items[index]
-  const mm = Math.floor(left / 60_000)
-  const ss = String(Math.floor((left % 60_000) / 1000)).padStart(2, '0')
   const last = index === items.length - 1
+  const missing = answers.filter((x) => x === null).length
+  if (confirming) {
+    return (
+      <div className="screen civic">
+        <RunHeader title={format.id.toUpperCase()} left={left} onPause={onDone} />
+        <UnansweredPrompt
+          count={missing}
+          onBack={() => {
+            update({ index: answers.indexOf(null) })
+            setConfirming(false)
+          }}
+          onFinish={finish}
+        />
+      </div>
+    )
+  }
   return (
     <div className="screen civic">
-      <div className="lesson-header">
-        <span className="phase">
-          {format.id.toUpperCase()} · {index + 1}/{items.length}
-        </span>
-        <span className="civic-timer">
-          {mm}:{ss}
-        </span>
-      </div>
+      <RunHeader title={`${format.id.toUpperCase()} · ${index + 1}/${items.length}`} left={left} onPause={onDone} />
       <TextCard text={it.text} />
       <div className="exercise-question reading-prompt" lang="fr">
         {it.question.prompt}
@@ -310,18 +328,27 @@ function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
       <Choices
         key={it.question.id}
         q={it.question}
+        seed={run.seed}
         selected={answers[index]}
         reveal={false}
-        onSelect={(c) => setAnswers((a) => a.map((x, i) => (i === index ? c : x)))}
+        onSelect={(c) => update({ answers: answers.map((x, i) => (i === index ? c : x)) })}
       />
       <div className="lesson-nav">
-        <button className="ghost-btn" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+        <button className="ghost-btn" disabled={index === 0} onClick={() => update({ index: index - 1 })}>
           ←
         </button>
-        <button className="primary-btn" onClick={() => (last ? finish(answers) : setIndex(index + 1))}>
+        <button
+          className="primary-btn"
+          onClick={() => {
+            if (!last) update({ index: index + 1 })
+            else if (missing > 0) setConfirming(true)
+            else finish()
+          }}
+        >
           {last ? STR.reading.finish : answers[index] ? STR.reading.next : STR.civic.skip}
         </button>
       </div>
+      <p className="muted run-note">{STR.run.pauseHint}</p>
     </div>
   )
 }

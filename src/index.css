@@ -817,7 +817,7 @@ button {
 /* ── Compréhension écrite ───────────────────────────────────────────────── */
 .reading-text { background: var(--steel-800); border: 1px solid var(--steel-700); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
 .reading-text h3 { font-size: 1rem; margin: 2px 0 8px; }
-.reading-text p { font-size: 0.95rem; line-height: 1.6; }
+.reading-text p { font-size: 1rem; line-height: 1.65; white-space: pre-line; }
 .reading-text mark { background: rgb(255 209 102 / 0.45); color: inherit; border-radius: 3px; padding: 0 2px; }
 .reading-kind { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--steel-200); }
 .reading-prompt { text-align: left; font-size: 1rem; margin: 6px 0 10px; }
@@ -860,3 +860,9 @@ button {
 .missed-translation { font-size: 0.78rem; color: var(--steel-200); }
 .missed-list li { margin-bottom: 6px; }
 .stats-texts { display: block; font-size: 0.85rem; margin-bottom: 10px; }
+
+/* ── Épreuves : pause et reprise ────────────────────────────────────────── */
+.resume-card { display: grid; gap: 8px; padding: 14px; margin: 12px 0; border-radius: 12px; border: 1px solid var(--ember-500); background: var(--steel-800); }
+.resume-card .lesson-nav { margin-top: 0; }
+.text-btn { color: var(--steel-200); font-size: 0.85rem; text-decoration: underline; padding: 10px; min-height: 44px; }
+.run-note { margin-top: 14px; }

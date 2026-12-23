@@ -137,8 +137,8 @@
           "choices": [
             "À cause d'une grève des transports.",
             "Parce que le musée est fermé.",
-            "Parce que le directeur est absent.",
-            "À cause de la météo."
+            "Parce qu'il manque des signatures.",
+            "À cause de l'absence du directeur."
           ],
           "answer": "À cause d'une grève des transports.",
           "explanation": "Le report est expliqué par « en raison d'une grève des transports ».",
@@ -188,7 +188,7 @@
           "choices": [
             "Il y a trop peu de conducteurs le soir.",
             "L'application est trop lente.",
-            "Les trajets sont trop chers.",
+            "Les trajets courts coûtent trop cher.",
             "Les embouteillages ont augmenté."
           ],
           "answer": "Il y a trop peu de conducteurs le soir.",
@@ -209,12 +209,12 @@
           "skill": "detail",
           "prompt": "Quelle était la première motivation de Samira ?",
           "choices": [
-            "Rencontrer des gens dans son nouveau quartier.",
-            "Trouver un emploi d'enseignante.",
-            "Aider ses propres enfants.",
-            "Occuper ses week-ends."
+            "Faire des rencontres dans son quartier.",
+            "Trouver un emploi dans l'enseignement.",
+            "Aider ses propres enfants à faire leurs devoirs.",
+            "Se sentir utile auprès des enfants."
           ],
-          "answer": "Rencontrer des gens dans son nouveau quartier.",
+          "answer": "Faire des rencontres dans son quartier.",
           "explanation": "« Au départ » renvoie à sa motivation de départ, différente de celle d'aujourd'hui.",
           "evidence": "Au départ, je voulais surtout rencontrer des gens dans mon nouveau quartier"
         },
@@ -223,12 +223,12 @@
           "skill": "main_idea",
           "prompt": "Qu'est-ce qui motive Samira aujourd'hui ?",
           "choices": [
-            "Voir les enfants reprendre confiance en eux.",
-            "Rencontrer de nouveaux voisins.",
+            "Voir les enfants reprendre confiance.",
+            "Rencontrer les habitants de son quartier.",
             "Obtenir une reconnaissance officielle.",
-            "Donner davantage de temps."
+            "Consacrer plus de deux heures à l'association."
           ],
-          "answer": "Voir les enfants reprendre confiance en eux.",
+          "answer": "Voir les enfants reprendre confiance.",
           "explanation": "Le texte oppose « au départ » et « aujourd'hui » : sa motivation a évolué.",
           "evidence": "ce qui me motive le plus, c'est de voir les enfants reprendre confiance en eux"
         }
@@ -248,7 +248,7 @@
           "choices": [
             "La veille du ramassage, après 19 h.",
             "Le jour du ramassage, avant 7 h.",
-            "Après 22 h.",
+            "Le soir du ramassage.",
             "Quand le gardien le demande."
           ],
           "answer": "La veille du ramassage, après 19 h.",
@@ -261,9 +261,9 @@
           "prompt": "Que doit faire un résident qui constate une fuite d'eau ?",
           "choices": [
             "Prévenir le gardien tout de suite.",
-            "Appeler les pompiers.",
+            "Appeler lui-même un plombier.",
             "Attendre le lendemain matin.",
-            "Écrire au syndic."
+            "Écrire un courrier au syndic."
           ],
           "answer": "Prévenir le gardien tout de suite.",
           "explanation": "« Immédiatement » indique qu'il ne faut pas attendre.",
@@ -283,12 +283,12 @@
           "skill": "main_idea",
           "prompt": "Quelle est la position de l'auteur ?",
           "choices": [
-            "Il faut organiser le télétravail, sans le généraliser ni l'interdire.",
-            "Il faut généraliser le télétravail.",
-            "Il faut interdire le télétravail.",
-            "Le télétravail ne pose aucun problème."
+            "Il faut encadrer le télétravail sans l'interdire.",
+            "Il faut généraliser le télétravail à tous les métiers.",
+            "Il faut revenir au bureau tous les jours de la semaine.",
+            "Chaque salarié doit choisir librement ses jours."
           ],
-          "answer": "Il faut organiser le télétravail, sans le généraliser ni l'interdire.",
+          "answer": "Il faut encadrer le télétravail sans l'interdire.",
           "explanation": "La dernière phrase, introduite par « À mon sens », donne la position de l'auteur.",
           "evidence": "la solution ne consiste ni à généraliser le télétravail ni à l'interdire, mais à l'organiser"
         },
@@ -297,12 +297,12 @@
           "skill": "inference",
           "prompt": "Pourquoi les jeunes salariés seraient-ils les plus touchés ?",
           "choices": [
-            "Parce qu'ils apprennent leur métier au contact de leurs collègues.",
-            "Parce qu'ils habitent loin de l'entreprise.",
-            "Parce qu'ils sont moins concentrés.",
-            "Parce qu'ils refusent la déconnexion."
+            "Parce qu'ils apprennent au contact de leurs collègues.",
+            "Parce qu'ils habitent souvent loin de leur entreprise.",
+            "Parce qu'ils ont plus de mal à se concentrer chez eux.",
+            "Parce qu'ils refusent de se déconnecter le soir et le week-end."
           ],
-          "answer": "Parce qu'ils apprennent leur métier au contact de leurs collègues.",
+          "answer": "Parce qu'ils apprennent au contact de leurs collègues.",
           "explanation": "La relative « qui apprennent leur métier au contact de leurs collègues » explique pourquoi l'isolement les pénalise.",
           "evidence": "qui apprennent leur métier au contact de leurs collègues"
         },
@@ -348,12 +348,12 @@
           "skill": "detail",
           "prompt": "D'après le texte, un circuit court se définit par…",
           "choices": [
-            "un seul intermédiaire au maximum entre producteur et consommateur.",
-            "des produits uniquement biologiques.",
+            "un intermédiaire au maximum.",
+            "des produits issus de l'agriculture biologique.",
             "une distance de moins de vingt kilomètres.",
-            "la vente en supermarché."
+            "une vente directe à la ferme, sans aucun magasin."
           ],
-          "answer": "un seul intermédiaire au maximum entre producteur et consommateur.",
+          "answer": "un intermédiaire au maximum.",
           "explanation": "La définition est donnée dans la relative de la première phrase.",
           "evidence": "qui limitent à un seul le nombre d'intermédiaires entre le producteur et le consommateur"
         },
@@ -362,12 +362,12 @@
           "skill": "main_idea",
           "prompt": "Quelle idée le texte nuance-t-il ?",
           "choices": [
-            "Que les circuits courts sont toujours meilleurs pour l'environnement.",
-            "Que les produits des circuits courts sont plus frais.",
-            "Que les agriculteurs y sont mieux payés.",
-            "Que les circuits courts ont du succès."
+            "Qu'ils sont toujours meilleurs pour l'environnement.",
+            "Que leurs produits sont plus frais que les autres.",
+            "Que les agriculteurs y sont payés plus justement.",
+            "Qu'ils connaissent un succès croissant auprès des consommateurs."
           ],
-          "answer": "Que les circuits courts sont toujours meilleurs pour l'environnement.",
+          "answer": "Qu'ils sont toujours meilleurs pour l'environnement.",
           "explanation": "« Cependant » introduit la nuance : l'avantage écologique n'est pas automatique.",
           "evidence": "nuancent cependant l'idée selon laquelle ils seraient toujours meilleurs pour l'environnement"
         },
@@ -390,12 +390,12 @@
           "skill": "intention",
           "prompt": "Quelle est l'intention principale de l'auteur ?",
           "choices": [
-            "Présenter les avantages des circuits courts tout en montrant une limite.",
-            "Convaincre de ne plus acheter en supermarché.",
-            "Faire la publicité d'un marché de producteurs.",
-            "Dénoncer les agriculteurs."
+            "Présenter un phénomène et en montrer une limite.",
+            "Convaincre les lecteurs de ne plus acheter en supermarché.",
+            "Faire la publicité des magasins collectifs de producteurs.",
+            "Dénoncer les pratiques de certains agriculteurs."
           ],
-          "answer": "Présenter les avantages des circuits courts tout en montrant une limite.",
+          "answer": "Présenter un phénomène et en montrer une limite.",
           "explanation": "Le texte présente d'abord les promesses des circuits courts, puis les nuance : c'est un bilan, pas un plaidoyer.",
           "evidence": "connaissent un succès croissant"
         }
@@ -413,12 +413,12 @@
           "skill": "intention",
           "prompt": "Quel est le but de cette lettre ?",
           "choices": [
-            "Demander des aménagements et une concertation avant la décision.",
-            "Féliciter la maire pour sa décision.",
-            "Annoncer l'ouverture d'un commerce.",
-            "Exiger l'annulation immédiate du projet."
+            "Demander des aménagements et une concertation.",
+            "Féliciter la maire pour sa politique en faveur du vélo.",
+            "Annoncer la fermeture prochaine d'un commerce.",
+            "Exiger l'annulation immédiate et définitive du projet."
           ],
-          "answer": "Demander des aménagements et une concertation avant la décision.",
+          "answer": "Demander des aménagements et une concertation.",
           "explanation": "L'auteur propose des solutions (navette, stationnement) et réclame une concertation : il ne demande pas l'annulation.",
           "evidence": "Une concertation avec les habitants me semblerait indispensable"
         },
@@ -427,12 +427,12 @@
           "skill": "inference",
           "prompt": "L'auteur est-il opposé à l'objectif de réduire la pollution ?",
           "choices": [
-            "Non : il le comprend, mais s'inquiète des conséquences.",
-            "Oui : il pense que la pollution n'existe pas.",
-            "Oui : il veut garder les voitures partout.",
-            "Il ne donne aucun avis."
+            "Non : il le comprend, mais craint les conséquences.",
+            "Oui : il pense que la pollution du centre-ville est exagérée.",
+            "Oui : il veut garder les voitures dans toutes les rues.",
+            "On ne peut pas le savoir : il n'en parle pas."
           ],
-          "answer": "Non : il le comprend, mais s'inquiète des conséquences.",
+          "answer": "Non : il le comprend, mais craint les conséquences.",
           "explanation": "« Si je comprends… » est une concession : il accepte l'objectif avant d'exprimer son inquiétude.",
           "evidence": "Si je comprends le souci de réduire la pollution"
         },
@@ -441,12 +441,12 @@
           "skill": "vocabulary",
           "prompt": "Dans la lettre, une « concertation » est…",
           "choices": [
-            "une discussion pour tenir compte de l'avis de chacun avant de décider.",
-            "un concert organisé par la mairie.",
-            "une décision prise par la maire seule.",
-            "un vote obligatoire de tous les habitants."
+            "une discussion pour recueillir l'avis de chacun.",
+            "un vote obligatoire de tous les habitants.",
+            "une réunion où la maire annonce sa décision définitive.",
+            "une plainte collective contre la mairie."
           ],
-          "answer": "une discussion pour tenir compte de l'avis de chacun avant de décider.",
+          "answer": "une discussion pour recueillir l'avis de chacun.",
           "explanation": "Le mot désigne un échange organisé avant une « décision définitive ».",
           "evidence": "Une concertation avec les habitants"
         }
@@ -478,12 +478,12 @@
           "skill": "vocabulary",
           "prompt": "Le conditionnel dans « retarderait » indique que l'information est…",
           "choices": [
-            "présentée avec prudence, comme non certaine.",
-            "située dans le futur.",
-            "une demande polie.",
-            "totalement fausse."
+            "donnée avec une certaine prudence.",
+            "située dans un futur proche.",
+            "jugée totalement fausse par l'auteur.",
+            "une demande polie adressée au lecteur."
           ],
-          "answer": "présentée avec prudence, comme non certaine.",
+          "answer": "donnée avec une certaine prudence.",
           "explanation": "Le conditionnel sert ici à rapporter une affirmation sans la prendre à son compte.",
           "evidence": "retarderait la production de mélatonine"
         },
@@ -492,12 +492,12 @@
           "skill": "detail",
           "prompt": "Quel conseil le texte donne-t-il ?",
           "choices": [
-            "Arrêter les activités stimulantes à partir d'une heure fixée.",
-            "Acheter des lunettes filtrantes.",
-            "Ne plus jamais utiliser d'écran.",
-            "Lire les actualités avant de dormir."
+            "Arrêter les activités stimulantes à une heure fixe.",
+            "Acheter des lunettes qui filtrent la lumière bleue.",
+            "Remplacer le téléphone par une lumière plus faible.",
+            "Consulter les actualités plus tôt, puis jouer pour se détendre."
           ],
-          "answer": "Arrêter les activités stimulantes à partir d'une heure fixée.",
+          "answer": "Arrêter les activités stimulantes à une heure fixe.",
           "explanation": "« Plutôt que » écarte les lunettes filtrantes au profit d'une heure limite.",
           "evidence": "fixer une heure à partir de laquelle on cesse les activités stimulantes"
         }
@@ -568,8 +568,8 @@
           "choices": [
             "Un plat ou une boisson.",
             "Un cadeau pour Malik.",
-            "De l'argent.",
-            "Des chaises."
+            "Un gâteau d'anniversaire.",
+            "De l'argent pour Sofia."
           ],
           "answer": "Un plat ou une boisson.",
           "explanation": "La consigne est donnée clairement.",
@@ -589,12 +589,12 @@
           "skill": "detail",
           "prompt": "Où peut-on récupérer le colis ?",
           "choices": [
-            "Au bureau de poste de la rue Victor-Hugo.",
-            "Chez un voisin.",
+            "Au bureau de poste, dès demain.",
+            "Chez un voisin de la rue Victor-Hugo.",
             "À la mairie.",
-            "Au domicile du facteur."
+            "Au centre de tri, sur rendez-vous."
           ],
-          "answer": "Au bureau de poste de la rue Victor-Hugo.",
+          "answer": "Au bureau de poste, dès demain.",
           "explanation": "L'avis donne l'adresse du bureau de poste.",
           "evidence": "au bureau de poste de la rue Victor-Hugo"
         },
@@ -603,12 +603,12 @@
           "skill": "detail",
           "prompt": "À partir de quand le colis est-il disponible ?",
           "choices": [
-            "Demain à partir de 14 h.",
+            "Demain à 14 h.",
             "Aujourd'hui à 10 h 15.",
-            "Dans 15 jours.",
-            "Lundi prochain."
+            "Dans quinze jours.",
+            "Demain matin."
           ],
-          "answer": "Demain à partir de 14 h.",
+          "answer": "Demain à 14 h.",
           "explanation": "Le colis est disponible « à partir de demain 14 h ».",
           "evidence": "à partir de demain 14 h"
         },
@@ -617,12 +617,12 @@
           "skill": "detail",
           "prompt": "Que faut-il présenter ?",
           "choices": [
-            "L'avis de passage et une pièce d'identité.",
-            "Une facture.",
-            "Un justificatif de domicile.",
-            "Rien de particulier."
+            "L'avis et une pièce d'identité.",
+            "Une facture et un justificatif de domicile.",
+            "L'avis de passage uniquement.",
+            "Un code reçu par SMS."
           ],
-          "answer": "L'avis de passage et une pièce d'identité.",
+          "answer": "L'avis et une pièce d'identité.",
           "explanation": "Deux documents sont demandés.",
           "evidence": "Présentez cet avis et une pièce d'identité"
         }
@@ -677,12 +677,12 @@
           "skill": "detail",
           "prompt": "Pourquoi le montant de l'aide va-t-il changer ?",
           "choices": [
-            "Parce que la personne a déclaré un changement de situation.",
-            "Parce que la loi a changé.",
-            "Parce qu'elle a déménagé à l'étranger.",
-            "Parce qu'elle a oublié de payer son loyer."
+            "Parce que sa situation a changé.",
+            "Parce que la loi a été modifiée.",
+            "Parce qu'elle a oublié de payer son loyer.",
+            "Parce que son propriétaire a envoyé un nouveau bail."
           ],
-          "answer": "Parce que la personne a déclaré un changement de situation.",
+          "answer": "Parce que sa situation a changé.",
           "explanation": "Le courrier fait suite à sa « déclaration de changement de situation ».",
           "evidence": "à la suite de votre déclaration de changement de situation"
         },
@@ -691,12 +691,12 @@
           "skill": "detail",
           "prompt": "Que se passera-t-il si elle n'envoie pas son nouveau bail ?",
           "choices": [
-            "Le versement de l'aide sera suspendu.",
+            "L'aide ne sera plus versée pour le moment.",
             "Elle devra payer une amende.",
-            "Son bail sera annulé.",
-            "Rien ne changera."
+            "Son bail sera annulé par le propriétaire.",
+            "Le montant de l'aide restera le même."
           ],
-          "answer": "Le versement de l'aide sera suspendu.",
+          "answer": "L'aide ne sera plus versée pour le moment.",
           "explanation": "La dernière phrase annonce la conséquence.",
           "evidence": "Sans ce document, le versement sera suspendu"
         },
@@ -705,12 +705,12 @@
           "skill": "detail",
           "prompt": "Comment doit-elle transmettre le document ?",
           "choices": [
-            "Depuis son espace personnel en ligne.",
-            "Par la poste.",
-            "En se rendant au guichet.",
-            "Par téléphone."
+            "En ligne, sur son espace personnel.",
+            "Par courrier recommandé.",
+            "Au guichet, avant le 30 avril.",
+            "Par l'intermédiaire du propriétaire."
           ],
-          "answer": "Depuis son espace personnel en ligne.",
+          "answer": "En ligne, sur son espace personnel.",
           "explanation": "Le moyen de transmission est précisé.",
           "evidence": "depuis votre espace personnel en ligne"
         }
@@ -728,12 +728,12 @@
           "skill": "detail",
           "prompt": "Qu'est-ce que les jardiniers partagent ?",
           "choices": [
-            "Les outils et le récupérateur d'eau de pluie.",
-            "Leurs parcelles.",
-            "Leurs récoltes.",
-            "Un local pour dormir."
+            "Les outils et l'eau de pluie récupérée.",
+            "Une seule grande parcelle, cultivée ensemble.",
+            "Les légumes, vendus chaque automne.",
+            "Le prix de location du terrain vague."
           ],
-          "answer": "Les outils et le récupérateur d'eau de pluie.",
+          "answer": "Les outils et l'eau de pluie récupérée.",
           "explanation": "Chacun a sa parcelle, « mais » le matériel est commun.",
           "evidence": "les outils et le récupérateur d'eau de pluie sont mis en commun"
         },
@@ -742,12 +742,12 @@
           "skill": "main_idea",
           "prompt": "Selon Fatou, qu'est-ce que le jardin a changé ?",
           "choices": [
-            "Les voisins se connaissent et se retrouvent.",
-            "Les légumes sont moins chers.",
-            "Le quartier est plus propre.",
-            "Elle a trouvé un emploi."
+            "Les voisins se connaissent mieux.",
+            "Les habitants dépensent moins pour se nourrir.",
+            "Le quartier est devenu plus propre.",
+            "La mairie écoute davantage les habitants."
           ],
-          "answer": "Les voisins se connaissent et se retrouvent.",
+          "answer": "Les voisins se connaissent mieux.",
           "explanation": "Elle oppose « au début » (on ne se connaissait pas) et « aujourd'hui » (une fête chaque automne).",
           "evidence": "Au début, on ne se connaissait pas"
         },
@@ -757,9 +757,9 @@
           "prompt": "Quel est le projet de la mairie ?",
           "choices": [
             "Ouvrir un deuxième jardin l'an prochain.",
-            "Fermer le jardin.",
-            "Construire des logements sur le terrain.",
-            "Vendre les parcelles."
+            "Construire des logements.",
+            "Agrandir le jardin actuel.",
+            "Organiser une fête chaque automne."
           ],
           "answer": "Ouvrir un deuxième jardin l'an prochain.",
           "explanation": "Le projet est annoncé dans la dernière phrase.",
@@ -793,12 +793,12 @@
           "skill": "inference",
           "prompt": "Faut-il déjà avoir travaillé dans une boulangerie ?",
           "choices": [
-            "Non, les débutants sont acceptés et formés.",
-            "Oui, au moins deux ans.",
+            "Non, une formation est prévue.",
+            "Oui, pendant au moins deux ans.",
             "Oui, avec un diplôme de boulanger.",
-            "Ce n'est pas précisé."
+            "Non, mais il faut déjà connaître la vente."
           ],
-          "answer": "Non, les débutants sont acceptés et formés.",
+          "answer": "Non, une formation est prévue.",
           "explanation": "« Débutant accepté : formation assurée » répond à la question.",
           "evidence": "Débutant accepté : formation assurée"
         },
@@ -808,9 +808,9 @@
           "prompt": "Quand travaille-t-on dans ce poste ?",
           "choices": [
             "Le matin, du mardi au samedi.",
-            "Le soir, en semaine.",
-            "Le week-end uniquement.",
-            "La nuit."
+            "L'après-midi, du mardi au samedi.",
+            "Le matin, du lundi au vendredi.",
+            "Le week-end uniquement."
           ],
           "answer": "Le matin, du mardi au samedi.",
           "explanation": "Les jours et les horaires sont indiqués.",
@@ -830,12 +830,12 @@
           "skill": "detail",
           "prompt": "Combien de temps faut-il aérer son logement ?",
           "choices": [
-            "Au moins dix minutes chaque jour.",
-            "Une heure par semaine.",
-            "Seulement en cas de fièvre.",
-            "Toute la nuit."
+            "Au moins dix minutes par jour.",
+            "Dix minutes par semaine.",
+            "Toute la nuit.",
+            "Une heure chaque matin."
           ],
-          "answer": "Au moins dix minutes chaque jour.",
+          "answer": "Au moins dix minutes par jour.",
           "explanation": "La durée est précisée dans la liste des gestes.",
           "evidence": "aérer son logement au moins dix minutes chaque jour"
         },
@@ -844,12 +844,12 @@
           "skill": "detail",
           "prompt": "Qui est invité à se faire vacciner contre la grippe ?",
           "choices": [
-            "Les personnes de plus de 65 ans et les personnes fragiles.",
-            "Tous les enfants.",
-            "Uniquement les soignants.",
-            "Les personnes qui voyagent."
+            "Les personnes âgées ou fragiles.",
+            "Tous les enfants de moins de dix ans.",
+            "Uniquement les personnes qui ont de la fièvre.",
+            "Tous les assurés, à partir de 18 ans."
           ],
-          "answer": "Les personnes de plus de 65 ans et les personnes fragiles.",
+          "answer": "Les personnes âgées ou fragiles.",
           "explanation": "Le texte cible deux publics.",
           "evidence": "Les personnes de plus de 65 ans et les personnes fragiles"
         },
@@ -858,12 +858,12 @@
           "skill": "detail",
           "prompt": "Pour ces personnes, le vaccin…",
           "choices": [
-            "est pris en charge à 100 %.",
+            "est entièrement remboursé.",
             "est payant.",
-            "n'est disponible qu'à l'hôpital.",
-            "est obligatoire."
+            "est obligatoire chaque hiver.",
+            "n'est disponible qu'à l'hôpital."
           ],
-          "answer": "est pris en charge à 100 %.",
+          "answer": "est entièrement remboursé.",
           "explanation": "La dernière phrase précise la prise en charge.",
           "evidence": "Le vaccin est pris en charge à 100 % pour elles"
         }
@@ -881,12 +881,12 @@
           "skill": "main_idea",
           "prompt": "Quelle est la position de l'auteur ?",
           "choices": [
-            "Il est contre le vote obligatoire et préfère redonner du sens au vote.",
-            "Il est favorable au vote obligatoire.",
-            "Il veut supprimer les élections.",
-            "Il ne donne aucun avis."
+            "Il préfère redonner du sens au vote plutôt qu'obliger.",
+            "Il veut rendre le vote obligatoire, sur le modèle de la Belgique.",
+            "Il souhaite sanctionner les abstentionnistes par une amende.",
+            "Il présente les deux camps sans prendre position."
           ],
-          "answer": "Il est contre le vote obligatoire et préfère redonner du sens au vote.",
+          "answer": "Il préfère redonner du sens au vote plutôt qu'obliger.",
           "explanation": "« Plutôt que de sanctionner… il faudrait… » exprime sa proposition.",
           "evidence": "Plutôt que de sanctionner les abstentionnistes, il faudrait redonner du sens au vote"
         },
@@ -895,12 +895,12 @@
           "skill": "intention",
           "prompt": "Pourquoi l'auteur cite-t-il la Belgique ?",
           "choices": [
-            "Comme exemple d'un pays où le vote est obligatoire.",
-            "Pour critiquer la politique belge.",
-            "Parce que la Belgique a supprimé le vote.",
-            "Pour comparer les taux de chômage."
+            "Parce que le vote y est obligatoire.",
+            "Pour montrer que l'abstention y est très forte.",
+            "Parce que le vote blanc y est reconnu.",
+            "Pour critiquer la politique du gouvernement belge."
           ],
-          "answer": "Comme exemple d'un pays où le vote est obligatoire.",
+          "answer": "Parce que le vote y est obligatoire.",
           "explanation": "La Belgique illustre la mesure débattue.",
           "evidence": "comme en Belgique"
         },
@@ -909,12 +909,12 @@
           "skill": "detail",
           "prompt": "Selon l'auteur, quelles sont les causes profondes de l'abstention ?",
           "choices": [
-            "La défiance envers les responsables politiques et le sentiment que voter ne change rien.",
-            "Le manque de bureaux de vote.",
-            "La météo le jour du vote.",
-            "L'absence de candidats."
+            "La défiance et le sentiment que voter est inutile.",
+            "Le manque de bureaux de vote dans les petites communes.",
+            "L'absence de sanctions contre ceux qui ne votent pas.",
+            "Le nombre trop élevé d'élections organisées chaque année."
           ],
-          "answer": "La défiance envers les responsables politiques et le sentiment que voter ne change rien.",
+          "answer": "La défiance et le sentiment que voter est inutile.",
           "explanation": "Les deux causes sont énumérées après les deux-points.",
           "evidence": "la défiance envers les responsables politiques"
         },
@@ -923,12 +923,12 @@
           "skill": "vocabulary",
           "prompt": "« Redonner de la légitimité aux élus » signifie…",
           "choices": [
-            "renforcer le fait qu'ils représentent réellement les citoyens.",
-            "augmenter leur salaire.",
-            "prolonger leur mandat.",
-            "leur donner plus de pouvoirs."
+            "faire qu'ils représentent vraiment les citoyens.",
+            "augmenter la durée de leur mandat.",
+            "leur donner davantage de pouvoirs.",
+            "les remplacer par des citoyens tirés au sort."
           ],
-          "answer": "renforcer le fait qu'ils représentent réellement les citoyens.",
+          "answer": "faire qu'ils représentent vraiment les citoyens.",
           "explanation": "Un élu légitime est reconnu comme représentant des électeurs ; une forte abstention affaiblit cette reconnaissance.",
           "evidence": "redonner de la légitimité aux élus"
         }
@@ -960,12 +960,12 @@
           "skill": "inference",
           "prompt": "Selon les associations, cette cohabitation n'est pas…",
           "choices": [
-            "un emploi d'aide à domicile ni une simple location.",
-            "un échange.",
-            "fondée sur la confiance.",
-            "encadrée par une convention."
+            "un emploi d'aide à domicile.",
+            "un échange fondé sur la confiance.",
+            "une réponse à la cherté des loyers.",
+            "un moyen de rompre l'isolement des personnes âgées."
           ],
-          "answer": "un emploi d'aide à domicile ni une simple location.",
+          "answer": "un emploi d'aide à domicile.",
           "explanation": "La structure « ni… ni… mais… » écarte deux interprétations.",
           "evidence": "il ne s'agit ni d'un emploi d'aide à domicile ni d'une simple location"
         },
@@ -974,12 +974,12 @@
           "skill": "detail",
           "prompt": "Comment ces binômes sont-ils encadrés ?",
           "choices": [
-            "Par une convention signée par les deux parties.",
+            "Par une convention signée.",
             "Par un contrat de travail.",
-            "Par un juge.",
-            "Par la mairie."
+            "Par un simple accord oral entre les deux personnes.",
+            "Par la mairie, qui choisit les étudiants."
           ],
-          "answer": "Par une convention signée par les deux parties.",
+          "answer": "Par une convention signée.",
           "explanation": "L'encadrement est précisé en fin de texte.",
           "evidence": "encadré par une convention signée par les deux parties"
         },
@@ -988,12 +988,12 @@
           "skill": "structure",
           "prompt": "Dans le texte, « toutefois » introduit…",
           "choices": [
-            "une précision qui nuance ce qui précède.",
+            "une nuance importante.",
             "une conséquence.",
-            "un exemple.",
-            "une conclusion."
+            "un exemple concret.",
+            "une conclusion générale."
           ],
-          "answer": "une précision qui nuance ce qui précède.",
+          "answer": "une nuance importante.",
           "explanation": "Après les avantages, « toutefois » apporte une mise en garde.",
           "evidence": "insistent toutefois sur un point"
         }
@@ -1025,12 +1025,12 @@
           "skill": "detail",
           "prompt": "Sur quoi s'appuie-t-il ?",
           "choices": [
-            "La garantie légale de conformité.",
-            "Une assurance personnelle.",
-            "Un geste commercial promis.",
-            "Un avis de consommateurs."
+            "La garantie légale du produit.",
+            "L'assurance de son logement.",
+            "Une promesse faite par le vendeur au téléphone.",
+            "L'avis d'autres consommateurs."
           ],
-          "answer": "La garantie légale de conformité.",
+          "answer": "La garantie légale du produit.",
           "explanation": "Il cite explicitement le cadre légal.",
           "evidence": "Conformément à la garantie légale de conformité"
         },
@@ -1039,12 +1039,12 @@
           "skill": "detail",
           "prompt": "Que fera-t-il sans réponse sous quinze jours ?",
           "choices": [
-            "Il saisira un médiateur de la consommation.",
-            "Il renverra l'appareil.",
-            "Il publiera un avis négatif.",
-            "Il réparera lui-même l'appareil."
+            "Il fera appel à un médiateur.",
+            "Il renverra l'appareil à ses frais.",
+            "Il fera réparer le lave-linge par un autre professionnel.",
+            "Il publiera un avis négatif sur le site."
           ],
-          "answer": "Il saisira un médiateur de la consommation.",
+          "answer": "Il fera appel à un médiateur.",
           "explanation": "La conséquence est annoncée avant la formule de politesse.",
           "evidence": "je me verrai contraint de saisir un médiateur de la consommation"
         },
@@ -1054,9 +1054,9 @@
           "prompt": "« Je me verrai contraint de » signifie…",
           "choices": [
             "je serai obligé de.",
-            "j'aurai envie de.",
+            "j'aurai très envie de.",
             "je refuserai de.",
-            "j'aurai oublié de."
+            "je serai autorisé à."
           ],
           "answer": "je serai obligé de.",
           "explanation": "« Contraint » veut dire forcé, obligé ; la formule est typique de l'écrit formel.",
@@ -1076,12 +1076,12 @@
           "skill": "main_idea",
           "prompt": "Quelle est l'idée principale du texte ?",
           "choices": [
-            "Les démarches en ligne simplifient la vie de beaucoup, mais compliquent celle d'une partie des usagers.",
-            "Les démarches en ligne doivent être supprimées.",
-            "Tout le monde sait faire ses démarches en ligne.",
-            "Les guichets ont toujours été plus rapides."
+            "Les démarches en ligne aident beaucoup d'usagers, mais pas tous.",
+            "Les démarches en ligne doivent être abandonnées au profit du guichet.",
+            "Avec un peu d'habitude, tout le monde peut faire ses démarches seul.",
+            "Les maisons France services ont résolu tous les problèmes des usagers."
           ],
-          "answer": "Les démarches en ligne simplifient la vie de beaucoup, mais compliquent celle d'une partie des usagers.",
+          "answer": "Les démarches en ligne aident beaucoup d'usagers, mais pas tous.",
           "explanation": "Le texte oppose « pour beaucoup, c'est le cas » et « pour ces usagers… un nouvel obstacle ».",
           "evidence": "loin de simplifier, a créé un nouvel obstacle"
         },
@@ -1104,12 +1104,12 @@
           "skill": "structure",
           "prompt": "« Encore faut-il que… » introduit…",
           "choices": [
-            "une condition, une réserve.",
-            "une conclusion enthousiaste.",
+            "une condition.",
             "un exemple chiffré.",
-            "une cause."
+            "une cause.",
+            "une conclusion enthousiaste."
           ],
-          "answer": "une condition, une réserve.",
+          "answer": "une condition.",
           "explanation": "L'auteur ajoute une condition : la solution n'est utile que si on la connaît.",
           "evidence": "Encore faut-il que ces lieux soient connus"
         },
@@ -1126,6 +1126,396 @@
           "answer": "« Encore faut-il que ces lieux soient connus de ceux qui en ont besoin. »",
           "explanation": "Cette phrase exprime une réserve personnelle ; les autres présentent des faits.",
           "evidence": "Encore faut-il"
+        }
+      ]
+    },
+    {
+      "id": "reparer-objets",
+      "level": "B2",
+      "kind": "Article long",
+      "title": "Réparer plutôt que jeter",
+      "body": "Le samedi matin, la salle des fêtes de Vernay ne désemplit pas. Sur les tables, des grille-pain, des lampes, un vélo d'enfant et même un vieux poste de radio attendent leur tour. Une fois par mois, une dizaine de bénévoles y tiennent un atelier de réparation gratuit. Le principe est simple : on apporte un objet en panne et on le répare ensemble. « Nous ne sommes pas un service après-vente, prévient Hélène, retraitée et cofondatrice de l'atelier. Si les gens repartent sans avoir touché un tournevis, nous avons échoué. »\n\nCe type d'initiative s'est multiplié ces dernières années. Pour ses défenseurs, l'intérêt est double : réduire les déchets et faire des économies. Mais à écouter les participants, une troisième raison revient sans cesse, plus inattendue : le plaisir de comprendre. « J'ai passé trente ans à jeter des appareils dont je ne savais rien, raconte Marc, venu avec une cafetière. Aujourd'hui, je découvre qu'il suffisait souvent de changer un joint à deux euros. »\n\nTout n'est pourtant pas réparable. Certains fabricants collent les pièces au lieu de les visser, d'autres ne vendent pas de pièces détachées. Les bénévoles tiennent un registre de ces échecs, qu'ils transmettent à une association de consommateurs. La loi a certes progressé, avec l'affichage d'un indice qui informe l'acheteur sur la facilité de réparation de certains produits. Encore faut-il que les clients le regardent avant d'acheter, et non une fois la panne arrivée.\n\nFaut-il pour autant opposer ces ateliers aux réparateurs professionnels ? L'électricien du village s'en inquiétait au début. Il constate aujourd'hui l'inverse : les participants, mieux informés, lui apportent les pannes les plus complexes au lieu de racheter un appareil neuf. À Vernay, l'atelier n'a donc pas volé de clients ; il a changé des habitudes. C'est peut-être là sa plus belle réparation.",
+      "questions": [
+        {
+          "id": "reparer-objets-q1",
+          "skill": "detail",
+          "prompt": "Selon Hélène, quand l'atelier a-t-il « échoué » ?",
+          "choices": [
+            "Quand les visiteurs n'ont pas participé à la réparation.",
+            "Quand l'objet apporté ne peut pas être réparé.",
+            "Quand il y a trop de monde dans la salle.",
+            "Quand les visiteurs demandent à payer."
+          ],
+          "answer": "Quand les visiteurs n'ont pas participé à la réparation.",
+          "explanation": "Elle veut que chacun « touche un tournevis » : le but est d'apprendre à réparer.",
+          "evidence": "Si les gens repartent sans avoir touché un tournevis, nous avons échoué"
+        },
+        {
+          "id": "reparer-objets-q2",
+          "skill": "main_idea",
+          "prompt": "Quelle raison de venir l'article juge-t-il plus surprenante ?",
+          "choices": [
+            "Le plaisir de comprendre.",
+            "Le souhait de dépenser moins d'argent.",
+            "La volonté de réduire ses déchets.",
+            "L'envie de rencontrer ses voisins."
+          ],
+          "answer": "Le plaisir de comprendre.",
+          "explanation": "Les deux premières raisons sont attendues ; la troisième est dite « plus inattendue ».",
+          "evidence": "une troisième raison revient sans cesse, plus inattendue : le plaisir de comprendre"
+        },
+        {
+          "id": "reparer-objets-q3",
+          "skill": "inference",
+          "prompt": "Que pense le journaliste de l'indice de réparation ?",
+          "choices": [
+            "Il est utile, à condition d'être consulté avant l'achat.",
+            "Il est inutile, car les fabricants ne le respectent jamais.",
+            "Il a déjà changé les habitudes de tous les clients.",
+            "Il devrait être réservé aux professionnels de la réparation."
+          ],
+          "answer": "Il est utile, à condition d'être consulté avant l'achat.",
+          "explanation": "« Encore faut-il que » introduit une condition : regarder l'indice avant d'acheter.",
+          "evidence": "Encore faut-il que les clients le regardent avant d'acheter"
+        },
+        {
+          "id": "reparer-objets-q4",
+          "skill": "detail",
+          "prompt": "Quel effet l'atelier a-t-il eu sur l'électricien du village ?",
+          "choices": [
+            "On lui confie désormais des pannes plus complexes.",
+            "Il a perdu une partie de ses clients, comme il le craignait.",
+            "Il est devenu bénévole de l'atelier un samedi par mois.",
+            "Il vend davantage d'appareils neufs qu'auparavant."
+          ],
+          "answer": "On lui confie désormais des pannes plus complexes.",
+          "explanation": "Il craignait une concurrence et « constate aujourd'hui l'inverse ».",
+          "evidence": "lui apportent les pannes les plus complexes"
+        }
+      ]
+    },
+    {
+      "id": "langue-adulte",
+      "level": "B2",
+      "kind": "Chronique longue",
+      "title": "Apprendre une langue à quarante ans",
+      "body": "On me demande souvent s'il n'est pas trop tard. À quarante ans, à cinquante ans, peut-on encore apprendre une langue étrangère ? Derrière la question, j'entends une crainte : celle de ne plus avoir la mémoire souple des enfants. J'enseigne le français à des adultes depuis quinze ans, et je réponds toujours la même chose : vous n'apprendrez pas comme un enfant, et c'est tant mieux.\n\nL'enfant a un avantage réel : il imite les sons sans effort et ne craint pas le ridicule. Il parle avant de savoir. L'adulte, lui, veut comprendre la règle, prépare sa phrase, la corrige dans sa tête, et finit par se taire. Cette prudence est son principal obstacle, bien plus que sa mémoire.\n\nMais l'adulte possède des outils que l'enfant n'a pas. Il sait déjà ce qu'est un verbe, un argument, une lettre officielle. Il sait surtout pourquoi il apprend : pour un emploi, pour aider ses enfants à l'école, pour être pleinement citoyen du pays où il vit. Cette motivation change tout, à condition de la nourrir par des progrès visibles. Mieux vaut quinze minutes chaque jour qu'une longue séance le dimanche, que l'on finit par abandonner.\n\nJe pense à Amina, arrivée dans mon cours sans oser ouvrir la bouche. Pendant des semaines, elle s'excusait avant chaque phrase. Un jour, elle a raconté comment elle avait contesté, seule, une facture injuste au téléphone. Elle avait fait des fautes, bien sûr. Elle avait aussi obtenu gain de cause. Ce matin-là, elle a cessé de s'excuser.\n\nL'accent restera sans doute, et alors ? Il raconte un chemin. Ce qui compte, ce n'est pas de parler comme si l'on était né ici, c'est de pouvoir dire ce que l'on pense, défendre ses droits et comprendre ceux des autres. Pour cela, il n'est jamais trop tard.",
+      "questions": [
+        {
+          "id": "langue-adulte-q1",
+          "skill": "opinion",
+          "prompt": "Pour l'auteur, quel est le principal obstacle de l'adulte ?",
+          "choices": [
+            "Sa prudence excessive.",
+            "Sa mémoire, moins bonne que celle d'un enfant.",
+            "Son accent, qui empêche les autres de le comprendre.",
+            "Son manque de temps libre pendant la semaine."
+          ],
+          "answer": "Sa prudence excessive.",
+          "explanation": "L'adulte prépare et corrige sa phrase au point de se taire.",
+          "evidence": "Cette prudence est son principal obstacle"
+        },
+        {
+          "id": "langue-adulte-q2",
+          "skill": "detail",
+          "prompt": "Quel rythme de travail l'auteur conseille-t-il ?",
+          "choices": [
+            "De courtes séances, tous les jours.",
+            "Une longue séance le dimanche.",
+            "Des cours intensifs pendant les vacances.",
+            "Deux heures par semaine, avec un professeur."
+          ],
+          "answer": "De courtes séances, tous les jours.",
+          "explanation": "Un court travail régulier est plus facile à tenir.",
+          "evidence": "Mieux vaut quinze minutes chaque jour"
+        },
+        {
+          "id": "langue-adulte-q3",
+          "skill": "inference",
+          "prompt": "Pourquoi l'auteur raconte-t-il l'histoire d'Amina ?",
+          "choices": [
+            "Pour montrer qu'on peut se faire comprendre et gagner confiance malgré ses fautes.",
+            "Pour prouver qu'il faut éviter le téléphone.",
+            "Pour montrer que ses cours sont efficaces dès les premières semaines.",
+            "Pour critiquer les entreprises qui envoient des factures injustes."
+          ],
+          "answer": "Pour montrer qu'on peut se faire comprendre et gagner confiance malgré ses fautes.",
+          "explanation": "Amina fait des fautes, mais elle obtient ce qu'elle demandait.",
+          "evidence": "Elle avait fait des fautes, bien sûr. Elle avait aussi obtenu gain de cause"
+        },
+        {
+          "id": "langue-adulte-q4",
+          "skill": "vocabulary",
+          "prompt": "« Obtenir gain de cause » signifie…",
+          "choices": [
+            "avoir finalement satisfaction.",
+            "recevoir une forte somme d'argent.",
+            "présenter ses excuses à quelqu'un.",
+            "comprendre la cause d'un problème."
+          ],
+          "answer": "avoir finalement satisfaction.",
+          "explanation": "L'expression vient du vocabulaire de la justice : gagner dans un désaccord.",
+          "evidence": "obtenu gain de cause"
+        }
+      ]
+    },
+    {
+      "id": "benevoles-service-public",
+      "level": "B2",
+      "kind": "Tribune longue",
+      "title": "Les bénévoles ne sont pas des remplaçants",
+      "body": "Chaque fois qu'une école manque de personnel, qu'une bibliothèque réduit ses horaires ou qu'un village perd son dernier bus, la même solution revient : faire appel aux bénévoles. L'idée est séduisante. Elle est généreuse, elle crée du lien et, disons-le, elle ne coûte presque rien. C'est justement ce qui devrait nous alerter.\n\nJe suis moi-même bénévole depuis vingt ans, dans une association qui accompagne des familles dans leurs démarches. Je sais ce que cet engagement apporte, à ceux que l'on aide comme à ceux qui aident. Personne ne défend le bénévolat avec plus de conviction que moi. Mais je refuse qu'il serve d'excuse.\n\nUn service public repose sur trois promesses : il est ouvert à tous, il fonctionne tous les jours et il traite chacun de la même façon. Un bénévole, même le plus dévoué, ne peut rien promettre de tel. Il tombe malade, il déménage, il choisit la cause qui le touche. Dans une commune riche en retraités disponibles, tout ira bien ; dans la commune voisine, il n'y aura personne. L'égalité devient alors une question de chance.\n\nOn m'objectera que les finances publiques sont limitées et qu'une aide imparfaite vaut mieux qu'une porte fermée. L'argument est sérieux, et dans l'urgence je l'accepte. Mais ce qui était provisoire a la fâcheuse habitude de durer. Lorsque des volontaires assurent un service pendant cinq ans, plus personne ne se souvient qu'il s'agissait d'une solution temporaire.\n\nQue faire, alors ? Distinguer clairement les rôles. Aux agents, formés et payés, les missions dont chacun a besoin. Aux bénévoles, tout ce que l'administration ne saura jamais offrir : du temps, une écoute, une présence. Les uns ne remplacent pas les autres ; ils se complètent. Confondre les deux, c'est finir par perdre et le service et l'engagement.",
+      "questions": [
+        {
+          "id": "benevoles-service-public-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle est la thèse de l'auteur ?",
+          "choices": [
+            "Le bénévolat complète le service public, il ne le remplace pas.",
+            "Le bénévolat est inutile lorsque l'État fait bien son travail.",
+            "Les bénévoles devraient être formés et payés comme des agents.",
+            "Les communes doivent recruter davantage de retraités."
+          ],
+          "answer": "Le bénévolat complète le service public, il ne le remplace pas.",
+          "explanation": "La conclusion distingue les rôles : « ils se complètent ».",
+          "evidence": "Les uns ne remplacent pas les autres ; ils se complètent"
+        },
+        {
+          "id": "benevoles-service-public-q2",
+          "skill": "intention",
+          "prompt": "Pourquoi l'auteur précise-t-il qu'il est lui-même bénévole ?",
+          "choices": [
+            "Pour montrer qu'il ne critique pas le bénévolat en soi.",
+            "Pour encourager les lecteurs à rejoindre son association.",
+            "Pour se plaindre du manque de reconnaissance.",
+            "Pour prouver que les bénévoles sont plus efficaces que les agents."
+          ],
+          "answer": "Pour montrer qu'il ne critique pas le bénévolat en soi.",
+          "explanation": "Il se protège contre une objection : il défend le bénévolat « avec conviction ».",
+          "evidence": "Personne ne défend le bénévolat avec plus de conviction que moi"
+        },
+        {
+          "id": "benevoles-service-public-q3",
+          "skill": "inference",
+          "prompt": "Quel risque l'auteur voit-il pour l'égalité ?",
+          "choices": [
+            "L'aide dépendrait du lieu où l'on habite.",
+            "Les plus riches paieraient plus que les autres.",
+            "Les retraités auraient plus de droits que les jeunes.",
+            "Les agents seraient moins bien traités que les bénévoles."
+          ],
+          "answer": "L'aide dépendrait du lieu où l'on habite.",
+          "explanation": "Selon la commune, il y aura des volontaires ou non : c'est « une question de chance ».",
+          "evidence": "L'égalité devient alors une question de chance"
+        },
+        {
+          "id": "benevoles-service-public-q4",
+          "skill": "structure",
+          "prompt": "Dans le quatrième paragraphe, « On m'objectera que » sert à…",
+          "choices": [
+            "présenter un argument contraire avant d'y répondre.",
+            "donner un exemple personnel.",
+            "résumer tout ce qui précède.",
+            "annoncer la conclusion."
+          ],
+          "answer": "présenter un argument contraire avant d'y répondre.",
+          "explanation": "L'auteur reconnaît l'argument (« sérieux ») puis montre sa limite.",
+          "evidence": "L'argument est sérieux, et dans l'urgence je l'accepte"
+        }
+      ]
+    },
+    {
+      "id": "nouvelle-gare",
+      "level": "B2",
+      "kind": "Extrait de nouvelle",
+      "title": "Le quai numéro deux",
+      "body": "Quand Tomas descendit du train, il pleuvait. Il avait imaginé cette arrivée des dizaines de fois, toujours sous le soleil, et cette pluie fine lui parut presque impolie. Il resta un moment sur le quai, sa valise contre la jambe, à regarder les autres voyageurs s'éloigner d'un pas sûr. Tous semblaient attendus quelque part.\n\nDans sa poche, il serrait un papier plié en quatre : une adresse, un nom, un numéro de téléphone. Il les connaissait par cœur. Il vérifiait pourtant, toutes les dix minutes, qu'il ne les avait pas perdus.\n\nAu guichet, il prépara sa phrase avec soin. « Bonjour madame, pourriez-vous m'indiquer le bus pour la rue des Tanneurs ? » Il l'avait répétée depuis la frontière. L'employée répondit si vite qu'il n'attrapa que deux mots, « gauche » et « travaux ». Il remercia, sourit, et sortit à droite.\n\nUne heure plus tard, trempé, il poussa la porte d'un café. L'homme derrière le comptoir le regarda, regarda la valise, puis la flaque qui grandissait sur le carrelage. Tomas s'attendit à un reproche. L'homme posa une serviette et un café devant lui, sans un mot. Puis il prit le papier que Tomas lui tendait, le lut et éclata de rire.\n\n« La rue des Tanneurs ? Vous êtes passé trois fois devant ! Elle a changé de nom l'an dernier. Même le facteur se trompe. »\n\nTomas ne comprit pas toute la phrase, mais il comprit le rire, qui n'était pas moqueur. Il rit à son tour, pour la première fois depuis longtemps. Dehors, il pleuvait toujours autant. Il lui sembla seulement que la ville, enfin, venait de lui dire bonjour.",
+      "questions": [
+        {
+          "id": "nouvelle-gare-q1",
+          "skill": "inference",
+          "prompt": "Que ressent Tomas sur le quai ?",
+          "choices": [
+            "De la solitude.",
+            "De la colère contre les autres voyageurs.",
+            "De la fierté d'être arrivé le premier.",
+            "De l'impatience de retrouver un ami."
+          ],
+          "answer": "De la solitude.",
+          "explanation": "Il est le seul à ne pas être attendu : « Tous semblaient attendus quelque part ».",
+          "evidence": "Tous semblaient attendus quelque part"
+        },
+        {
+          "id": "nouvelle-gare-q2",
+          "skill": "inference",
+          "prompt": "Pourquoi Tomas sort-il à droite ?",
+          "choices": [
+            "Il n'a pas vraiment compris la réponse de l'employée.",
+            "L'employée lui a conseillé cette direction.",
+            "Des travaux bloquent la sortie de gauche.",
+            "Il a reconnu la rue des Tanneurs."
+          ],
+          "answer": "Il n'a pas vraiment compris la réponse de l'employée.",
+          "explanation": "Il n'a saisi que deux mots, dont « gauche », et n'ose pas faire répéter.",
+          "evidence": "il n'attrapa que deux mots, « gauche » et « travaux »"
+        },
+        {
+          "id": "nouvelle-gare-q3",
+          "skill": "detail",
+          "prompt": "Pourquoi Tomas n'a-t-il pas trouvé la rue ?",
+          "choices": [
+            "Elle porte désormais un autre nom.",
+            "Elle se trouve dans une autre ville.",
+            "Son papier était mouillé et illisible.",
+            "Elle est fermée à cause des travaux."
+          ],
+          "answer": "Elle porte désormais un autre nom.",
+          "explanation": "C'est l'homme du café qui donne l'explication.",
+          "evidence": "Elle a changé de nom l'an dernier"
+        },
+        {
+          "id": "nouvelle-gare-q4",
+          "skill": "main_idea",
+          "prompt": "Comment comprendre la dernière phrase ?",
+          "choices": [
+            "Tomas se sent enfin accueilli dans cette ville.",
+            "Un habitant le salue depuis la rue.",
+            "Le mauvais temps s'arrête et la ville devient belle.",
+            "Tomas décide de reprendre le train le lendemain."
+          ],
+          "answer": "Tomas se sent enfin accueilli dans cette ville.",
+          "explanation": "La pluie continue, mais son regard a changé grâce à l'accueil reçu.",
+          "evidence": "la ville, enfin, venait de lui dire bonjour"
+        }
+      ]
+    },
+    {
+      "id": "quartier-sans-voiture",
+      "level": "B2",
+      "kind": "Débat",
+      "title": "Une rue sans voitures : deux points de vue",
+      "body": "La municipalité a fermé la rue des Écoles à la circulation pour une période d'essai de six mois. À mi-parcours, nous avons interrogé deux riverains.\n\nNadia, mère de deux enfants : « Avant, je tenais la main de mes enfants jusqu'à la grille. Aujourd'hui, l'aîné y va seul. On entend de nouveau les conversations, les gens s'arrêtent, se parlent. Je reconnais que les premières semaines ont été difficiles : j'ai une voiture, et je me gare désormais à dix minutes de chez moi. Mais on s'habitue plus vite qu'on ne le croit. Ce qui me gêne, en revanche, c'est la façon dont la décision a été prise. Nous l'avons apprise par une affiche. Une bonne idée mal expliquée se transforme en conflit, et c'est dommage. »\n\nPhilippe, artisan plombier : « Je ne suis pas contre l'idée, contrairement à ce que l'on raconte. J'ai grandi dans cette rue, et je préfère y voir des enfants que des pots d'échappement. Seulement, mon outillage pèse quatre-vingts kilos. Quand un client m'appelle pour une fuite, je ne peux pas arriver à vélo. J'ai demandé une autorisation pour les professionnels ; on m'a répondu qu'elle était à l'étude. Cela fait trois mois. Pendant ce temps, je refuse des interventions dans ma propre rue. »\n\nInterrogée, la mairie assure que des badges d'accès seront distribués aux artisans et aux soignants avant la fin du mois. Elle annonce aussi une réunion publique, à l'issue de laquelle les habitants pourront voter. Le résultat, précise-t-elle, sera « pris en compte », une formule prudente qui n'a pas échappé aux deux riverains. Sur ce point au moins, Nadia et Philippe sont du même avis : ils iront voter, mais ils aimeraient savoir à quoi leur vote servira.",
+      "questions": [
+        {
+          "id": "quartier-sans-voiture-q1",
+          "skill": "opinion",
+          "prompt": "Que reproche Nadia à la mairie ?",
+          "choices": [
+            "De ne pas avoir consulté les habitants.",
+            "D'avoir supprimé trop de places de stationnement.",
+            "D'avoir limité l'essai à six mois seulement.",
+            "De ne pas assurer la sécurité devant l'école."
+          ],
+          "answer": "De ne pas avoir consulté les habitants.",
+          "explanation": "Elle approuve la mesure, mais pas la méthode : une simple affiche.",
+          "evidence": "Nous l'avons apprise par une affiche"
+        },
+        {
+          "id": "quartier-sans-voiture-q2",
+          "skill": "detail",
+          "prompt": "Quelle est la difficulté de Philippe ?",
+          "choices": [
+            "Il ne peut pas transporter son matériel jusqu'à ses clients.",
+            "Il ne trouve plus de clients dans le quartier.",
+            "Il doit payer pour entrer dans la rue.",
+            "Il n'a pas le droit de se garer devant chez lui."
+          ],
+          "answer": "Il ne peut pas transporter son matériel jusqu'à ses clients.",
+          "explanation": "Son outillage est trop lourd, et l'autorisation demandée n'arrive pas.",
+          "evidence": "mon outillage pèse quatre-vingts kilos"
+        },
+        {
+          "id": "quartier-sans-voiture-q3",
+          "skill": "opinion",
+          "prompt": "Sur le principe d'une rue sans voitures, Nadia et Philippe sont…",
+          "choices": [
+            "tous les deux plutôt favorables.",
+            "tous les deux opposés.",
+            "en désaccord complet.",
+            "sans opinion pour le moment."
+          ],
+          "answer": "tous les deux plutôt favorables.",
+          "explanation": "Philippe précise qu'il n'est « pas contre l'idée ».",
+          "evidence": "Je ne suis pas contre l'idée, contrairement à ce que l'on raconte"
+        },
+        {
+          "id": "quartier-sans-voiture-q4",
+          "skill": "inference",
+          "prompt": "Pourquoi le journaliste parle-t-il d'une « formule prudente » ?",
+          "choices": [
+            "La mairie ne s'engage pas à suivre le vote.",
+            "La mairie craint que personne ne vienne voter.",
+            "La mairie n'a pas encore fixé la date de la réunion.",
+            "La mairie refuse de répondre au journaliste."
+          ],
+          "answer": "La mairie ne s'engage pas à suivre le vote.",
+          "explanation": "« Pris en compte » ne veut pas dire « appliqué ».",
+          "evidence": "une formule prudente qui n'a pas échappé aux deux riverains"
+        }
+      ]
+    },
+    {
+      "id": "memoire-travail",
+      "level": "B2",
+      "kind": "Article long",
+      "title": "La pause n'est pas une perte de temps",
+      "body": "Il y a ceux qui déjeunent en dix minutes devant leur écran et ceux qui osent encore quitter leur bureau. Les premiers passent pour courageux, les seconds pour peu motivés. Et si nous nous trompions de héros ?\n\nL'attention n'est pas un robinet que l'on ouvre le matin et que l'on ferme le soir. Elle baisse, souvent sans que l'on s'en rende compte. On relit trois fois la même ligne, on répond à un message sans importance, on a le sentiment d'être occupé alors que l'on n'avance plus. S'arrêter quelques minutes permet de repartir ; continuer coûte que coûte fait surtout durer la fatigue.\n\nToutes les pauses ne se valent pas pour autant. Passer d'un tableau de chiffres à un fil d'actualité, c'est demander un nouvel effort à un cerveau qui réclamait du repos. Marcher un peu, regarder par la fenêtre ou bavarder avec un collègue sont des activités modestes, mais bien plus réparatrices.\n\nCertaines entreprises l'ont compris et installent des salles de repos colorées, avec des fauteuils et des jeux. L'intention est louable. Pourtant, une salle vide ne repose personne. Tant que le responsable d'équipe envoie des messages à midi et demi, chacun comprend quelle est la véritable règle. Les habitudes d'un chef comptent davantage que le mobilier.\n\nIl ne s'agit pas de faire l'éloge de la paresse. Un travail exigeant demande de longs moments de concentration, et personne ne progresse sans effort. Mais l'effort a besoin de son contraire. Les sportifs le savent depuis longtemps : c'est pendant la récupération que le muscle se construit. Il serait temps que les bureaux, à leur tour, l'admettent, et que l'on cesse de confondre le temps passé assis avec le travail accompli.",
+      "questions": [
+        {
+          "id": "memoire-travail-q1",
+          "skill": "main_idea",
+          "prompt": "Quelle idée l'auteur défend-il ?",
+          "choices": [
+            "Se reposer aide à mieux travailler.",
+            "Il faut réduire la durée légale du travail.",
+            "Les salariés manquent de courage à l'heure du déjeuner.",
+            "Les salles de repos devraient être obligatoires partout."
+          ],
+          "answer": "Se reposer aide à mieux travailler.",
+          "explanation": "L'auteur compare le travail au sport : la récupération fait partie de l'effort.",
+          "evidence": "S'arrêter quelques minutes permet de repartir"
+        },
+        {
+          "id": "memoire-travail-q2",
+          "skill": "detail",
+          "prompt": "Selon le texte, quelle pause repose le moins ?",
+          "choices": [
+            "Consulter les actualités sur son téléphone.",
+            "Marcher quelques minutes dehors.",
+            "Regarder par la fenêtre.",
+            "Discuter avec un collègue."
+          ],
+          "answer": "Consulter les actualités sur son téléphone.",
+          "explanation": "Passer à un fil d'actualité demande « un nouvel effort » au cerveau.",
+          "evidence": "Passer d'un tableau de chiffres à un fil d'actualité, c'est demander un nouvel effort"
+        },
+        {
+          "id": "memoire-travail-q3",
+          "skill": "inference",
+          "prompt": "Pourquoi « une salle vide ne repose personne » ?",
+          "choices": [
+            "Parce que les salariés n'osent pas y aller.",
+            "Parce que les fauteuils n'y sont pas confortables.",
+            "Parce qu'elle est souvent trop loin des bureaux.",
+            "Parce que les entreprises oublient de l'ouvrir."
+          ],
+          "answer": "Parce que les salariés n'osent pas y aller.",
+          "explanation": "Si le chef écrit pendant la pause, chacun comprend qu'il faut rester disponible.",
+          "evidence": "chacun comprend quelle est la véritable règle"
+        },
+        {
+          "id": "memoire-travail-q4",
+          "skill": "vocabulary",
+          "prompt": "« Continuer coûte que coûte » veut dire continuer…",
+          "choices": [
+            "à tout prix, même si ce n'est pas raisonnable.",
+            "en dépensant beaucoup d'argent.",
+            "lentement et avec prudence.",
+            "jusqu'à l'heure prévue."
+          ],
+          "answer": "à tout prix, même si ce n'est pas raisonnable.",
+          "explanation": "L'expression indique qu'on ne tient pas compte des conséquences.",
+          "evidence": "continuer coûte que coûte fait surtout durer la fatigue"
         }
       ]
     }

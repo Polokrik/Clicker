@@ -81,6 +81,13 @@ describe('examen blanc', () => {
     expect(new Set(questions.map((q) => q.id)).size).toBe(40)
   })
 
+  it('évite les questions des examens récents tant qu’il en reste d’autres', () => {
+    const first = buildMock(exercises, notions, domains).questions.map((q) => q.id)
+    const second = buildMock(exercises, notions, domains, Math.random, new Set(first)).questions
+    expect(second.filter((q) => first.includes(q.id))).toEqual([])
+    expect(second).toHaveLength(40)
+  })
+
   it('signale un quota impossible au lieu de compléter avec autre chose', () => {
     const { shortfalls } = buildMock(exercises.slice(0, 5), notions, domains)
     expect(shortfalls.length).toBeGreaterThan(0)

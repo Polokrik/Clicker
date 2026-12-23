@@ -109,5 +109,6 @@ export const officialMeta = { sha256: officialJson.sha256, importedAt: officialJ
 export const exercises: CivicExercise[] = z.array(ExerciseSchema).parse(exercisesJson.exercises)
 
 export const domainTitle = (d: Domain) => domains.find((x) => x.id === d)?.title ?? d
+export const exerciseById = Object.fromEntries(exercises.map((e) => [e.id, e]))
 export const notionById = Object.fromEntries(notions.map((n) => [n.id, n]))
 export const sourceById = Object.fromEntries(sources.map((s) => [s.id, s]))

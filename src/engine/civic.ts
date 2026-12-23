@@ -34,17 +34,20 @@ export interface MockBuild {
  * Examen blanc à la répartition réglementaire : questions de connaissance par
  * NOTION (ex. 3 sur « Devise et symboles », 2 sur « Laïcité ») et mises en
  * situation par domaine. Un quota impossible est signalé, jamais comblé autrement.
+ * `recent` : questions des derniers examens blancs, tirées seulement s'il n'y a plus rien d'autre.
  */
 export function buildMock(
   pool: CivicExercise[],
   notionQuotas: NotionQuota[],
   domainQuotas: DomainQuota[],
   rng: () => number = Math.random,
+  recent: ReadonlySet<string> = new Set(),
 ): MockBuild {
   const questions: CivicExercise[] = []
   const shortfalls: MockBuild['shortfalls'] = []
   const take = (candidates: CivicExercise[], wanted: number, scope: string, kind: 'knowledge' | 'situations') => {
-    const picked = shuffle(candidates, rng).slice(0, wanted)
+    const shuffled = shuffle(candidates, rng)
+    const picked = [...shuffled.filter((e) => !recent.has(e.id)), ...shuffled.filter((e) => recent.has(e.id))].slice(0, wanted)
     questions.push(...picked)
     if (picked.length < wanted) shortfalls.push({ scope, kind, missing: wanted - picked.length })
   }

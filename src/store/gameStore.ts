@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { Rating, State } from 'ts-fsrs'
-import type { AnswerOutcome, ExerciseType, PlayerState } from '../engine/types'
+import type { AnswerOutcome, ExerciseType, PlayerState, RunState, TodayRun } from '../engine/types'
+import { withActivity } from '../engine/activity'
 import { gradeAnswer } from '../engine/grading'
 import {
   applyReview,
@@ -97,6 +98,12 @@ interface GameState {
   saveWritingDraft: (promptId: string, text: string) => void
   submitWriting: (attempt: NonNullable<PlayerState['writing']>['attempts'][number]) => void
   recordReadingTest: (test: NonNullable<PlayerState['reading']>['tests'][number]) => void
+  recordSpeaking: (id: string) => void
+  /** Épreuve en cours : enregistrée à chaque réponse, `null` quand elle est terminée ou abandonnée. */
+  saveRun: (key: string, run: RunState | null) => void
+  saveToday: (run: TodayRun | null) => void
+  finishToday: (session: NonNullable<PlayerState['sessions']>[number]) => void
+  setExam: (exam: PlayerState['exam'] | null) => void
 }
 
 function freshPlayer(): PlayerState {
@@ -187,7 +194,7 @@ export const useGame = create<GameState>((set, get) => {
     const introduced =
       player.newIntroducedToday.date === today ? player.newIntroducedToday.count : 0
     const updated: PlayerState = {
-      ...player,
+      ...withActivity(player),
       sparks: player.sparks + gained,
       items: { ...player.items, [itemId]: next },
       lastSeen: Date.now(),
@@ -203,6 +210,13 @@ export const useGame = create<GameState>((set, get) => {
     }
     void persistSave(updated)
     return { grade, sparks: gained, player: updated }
+  }
+
+  /** Applique une modification au joueur et l'enregistre. */
+  function save(patch: Partial<PlayerState>, player: PlayerState = get().player) {
+    const updated: PlayerState = { ...player, ...patch }
+    set({ player: updated })
+    void persistSave(updated)
   }
 
   return {
@@ -409,8 +423,26 @@ export const useGame = create<GameState>((set, get) => {
       return { grade, sparks }
     },
 
+    recordSpeaking: (id) => {
+      const player = withActivity(get().player)
+      save({ speaking: [...(player.speaking ?? []), { id, date: Date.now() }].slice(-200) }, player)
+    },
+
+    saveRun: (key, run) => {
+      const runs = { ...get().player.runs }
+      if (run) runs[key] = run
+      else delete runs[key]
+      save({ runs })
+    },
+
+    saveToday: (run) => save({ today: run ?? undefined }),
+
+    finishToday: (session) => save({ today: undefined, sessions: [...(get().player.sessions ?? []), session].slice(-120) }),
+
+    setExam: (exam) => save({ exam: exam ?? undefined }),
+
     answerCivic: (exerciseId, correct) => {
-      const { player } = get()
+      const player = withActivity(get().player)
       const civic = player.civic ?? { items: {}, mocks: [] }
       const prev = civic.items[exerciseId] ?? newItemState()
       const next = applyReview(prev, correct ? Rating.Good : Rating.Again)
@@ -428,7 +460,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     submitWriting: (attempt) => {
-      const { player } = get()
+      const player = withActivity(get().player)
       const writing = player.writing ?? { drafts: {}, attempts: [] }
       const drafts = { ...writing.drafts }
       delete drafts[attempt.promptId]
@@ -438,7 +470,7 @@ export const useGame = create<GameState>((set, get) => {
     },
 
     recordReading: (answers) => {
-      const { player } = get()
+      const player = withActivity(get().player, answers.length)
       const reading = player.reading ?? { results: {}, tests: [] }
       const results = { ...reading.results }
       for (const a of answers) results[a.id] = { correct: a.correct, at: Date.now() }

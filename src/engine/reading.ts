@@ -14,6 +14,9 @@ export const READING_FORMATS: TestFormat[] = [
   { id: 'tef', questions: 20, minutes: 30 },
 ]
 
+/** Compréhension orale au format TCF. */
+export const LISTENING_TEST = { questions: 25, minutes: 20 }
+
 export interface TestItem {
   text: ReadingText
   question: ReadingQuestion
