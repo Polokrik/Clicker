@@ -199,21 +199,21 @@
       "format": "tef",
       "task": "b",
       "prompt": "La mairie propose des parcelles dans un jardin partagé. Vous écrivez au service concerné pour obtenir une parcelle en expliquant vos motivations.",
-      "model": "Madame, Monsieur, j'ai appris que la mairie mettait à disposition des parcelles dans le nouveau jardin partagé de la rue des Lilas, et je souhaiterais en obtenir une. Habitant un appartement sans balcon, je rêve depuis longtemps de cultiver mes propres légumes. Ce jardin me permettrait aussi de rencontrer mes voisins et de partager des savoir-faire : j'ai grandi à la campagne et je pourrais conseiller les débutants. De plus, je m'engage à respecter le règlement et à participer aux journées d'entretien collectif. Je reste à votre disposition pour tout renseignement complémentaire. Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées. Lina Petrova",
+      "model": "Madame, Monsieur, j'ai appris que la mairie mettait à disposition des parcelles dans le nouveau jardin partagé de la rue des Lilas, et je souhaiterais en obtenir une. Habitant un appartement sans balcon, je rêve depuis longtemps de cultiver mes propres légumes. Ce jardin me permettrait aussi de rencontrer mes voisins et de partager des savoir-faire : j'ai grandi à la campagne et je pourrais conseiller les débutants. De plus, je m'engage à respecter le règlement et à participer aux journées d'entretien collectif. Je reste à votre disposition pour tout renseignement complémentaire. Je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées. Lina Petrova",
       "expressions": [
         "je souhaiterais en obtenir une",
         "Ce jardin me permettrait aussi de …",
         "De plus, je m'engage à …",
         "Je reste à votre disposition pour tout renseignement complémentaire."
       ],
-      "model_words": 104
+      "model_words": 102
     },
     {
       "id": "delf-bibliotheque",
       "format": "delf",
       "task": "pe",
       "prompt": "Vous lisez dans le journal local que la municipalité envisage de remplacer la bibliothèque de votre quartier par un parking. Vous écrivez au courrier des lecteurs pour donner votre opinion de façon argumentée (250 mots minimum).",
-      "model": "Madame, Monsieur,\n\nJ'ai appris avec inquiétude, dans votre édition du 3 mars, que la municipalité envisageait de remplacer la bibliothèque de notre quartier par un parking. Je comprends que le stationnement soit difficile dans le centre, mais je suis convaincu que ce projet serait une erreur.\n\nD'abord, la bibliothèque est bien plus qu'un lieu où l'on emprunte des livres. Les enfants y font leurs devoirs, les personnes âgées y lisent la presse et les demandeurs d'emploi y utilisent gratuitement les ordinateurs. Supprimer ce lieu reviendrait à priver les habitants les plus modestes d'un service essentiel.\n\nEnsuite, construire un parking attirerait encore plus de voitures dans des rues déjà saturées. Alors que la ville affirme vouloir réduire la pollution, ce choix irait dans le sens contraire. Il existe d'autres solutions : développer les lignes de bus, créer des parkings relais à l'entrée de la ville ou encourager le covoiturage.\n\nDe plus, la bibliothèque accueille chaque semaine des ateliers de lecture pour les tout-petits, des cours de français pour adultes et des rencontres avec des auteurs. Ces activités gratuites créent des liens entre des habitants qui, sans elles, ne se croiseraient jamais.\n\nCertes, l'entretien d'une bibliothèque a un coût. Néanmoins, il s'agit d'un investissement dans l'éducation et dans le lien social, dont les bénéfices dépassent largement les économies attendues.\n\nC'est pourquoi j'invite la municipalité à renoncer à ce projet et à organiser une concertation avec les habitants. Je suis certain que, ensemble, nous trouverons une solution qui préserve à la fois notre bibliothèque et la qualité de vie du quartier.\n\nVeuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.\n\nYacine Morel",
+      "model": "Madame, Monsieur,\n\nJ'ai appris avec inquiétude, dans votre édition du 3 mars, que la municipalité envisageait de remplacer la bibliothèque de notre quartier par un parking. Je comprends que le stationnement soit difficile dans le centre, mais je suis convaincu que ce projet serait une erreur.\n\nD'abord, la bibliothèque est bien plus qu'un lieu où l'on emprunte des livres. Les enfants y font leurs devoirs, les personnes âgées y lisent la presse et les demandeurs d'emploi y utilisent gratuitement les ordinateurs. Supprimer ce lieu reviendrait à priver les habitants les plus modestes d'un service essentiel.\n\nEnsuite, construire un parking attirerait encore plus de voitures dans des rues déjà saturées. Alors que la ville affirme vouloir réduire la pollution, ce choix irait dans le sens contraire. Il existe d'autres solutions : développer les lignes de bus, créer des parkings relais à l'entrée de la ville ou encourager le covoiturage.\n\nDe plus, la bibliothèque accueille chaque semaine des ateliers de lecture pour les tout-petits, des cours de français pour adultes et des rencontres avec des auteurs. Ces activités gratuites créent des liens entre des habitants qui, sans elles, ne se croiseraient jamais.\n\nCertes, l'entretien d'une bibliothèque a un coût. Néanmoins, il s'agit d'un investissement dans l'éducation et dans le lien social, dont les bénéfices dépassent largement les économies attendues.\n\nC'est pourquoi j'invite la municipalité à renoncer à ce projet et à organiser une concertation avec les habitants. Je suis certain que, ensemble, nous trouverons une solution qui préserve à la fois notre bibliothèque et la qualité de vie du quartier.\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\nYacine Morel",
       "expressions": [
         "J'ai appris avec inquiétude, …, que …",
         "Je comprends que … (subjonctif), mais je suis convaincu que …",
@@ -222,7 +222,7 @@
         "Certes, … Néanmoins, …",
         "C'est pourquoi j'invite … à …"
       ],
-      "model_words": 268
+      "model_words": 266
     },
     {
       "id": "delf-service-civique",

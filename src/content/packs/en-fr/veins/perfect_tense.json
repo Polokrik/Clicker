@@ -1,8 +1,8 @@
 {
   "id": "perfect_tense",
   "name": "Passé composé: être or avoir?",
-  "pattern": "être + past participle (agrees) for motion/state verbs · avoir for the rest",
-  "pattern_note": "Verbs of movement and state change (aller, venir, partir, arriver, rester, naître…) use être, and the participle agrees with the subject.",
+  "pattern": "être + past participle (agrees): about 15 verbs + reflexive verbs · avoir for all the others",
+  "pattern_note": "Only about fifteen verbs (aller, venir, partir, arriver, rester, naître…) and the reflexive verbs take être. Other movement verbs take avoir: j’ai marché, j’ai couru, j’ai voyagé.",
   "cefr": "B1",
   "unlock_cost": 400,
   "prereq": [

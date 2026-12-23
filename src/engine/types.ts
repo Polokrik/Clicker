@@ -50,6 +50,15 @@ export interface AlloyState {
   createdAt: number
 }
 
+/**
+ * Copie rendue : chaque question et la réponse donnée (`null` : sans réponse ; absente : épreuve
+ * passée avant que les réponses soient gardées, on sait seulement que c'était une erreur).
+ */
+export interface CopyEntry {
+  id: string
+  given?: string | null
+}
+
 export interface PlayerState {
   sparks: number
   upgrades: { bellows: number; anvil: number; chimney: number }
@@ -74,12 +83,15 @@ export interface PlayerState {
       byDomain: Record<string, { correct: number; total: number }>
       /** Questions posées, pour ne pas les reposer dans les examens suivants. */
       questionIds?: string[]
+      copy?: CopyEntry[]
+      /** Même examen refait à l'identique : entraîne la mémoire, ne mesure pas le niveau. */
+      repeat?: boolean
     }[]
   }
   /** Compréhension écrite : dernière réponse par question et historique des épreuves chronométrées. */
   reading?: {
     results: Record<string, { correct: boolean; at: number }>
-    tests: { date: number; format: string; correct: number; total: number; durationMs: number; byLevel: Record<string, { correct: number; total: number }> }[]
+    tests: { date: number; format: string; correct: number; total: number; durationMs: number; byLevel: Record<string, { correct: number; total: number }>; copy?: CopyEntry[]; repeat?: boolean }[]
   }
   /** Expression écrite : brouillons en cours et productions rendues (texte conservé). */
   writing?: {
@@ -108,7 +120,10 @@ export interface PlayerState {
     skills?: Record<'reading' | 'listening', { correct: number; total: number }>
     /** Vrai si la compréhension a fait baisser le niveau donné par la grammaire. */
     capped?: boolean
+    copy?: CopyEntry[]
   }
+  /** Questions sur lesquelles la personne a un doute, avec la réponse qu'elle avait donnée. */
+  doubts?: Record<string, { at: number; given?: string | null }>
 }
 
 /** Épreuve chronométrée en cours : tout ce qu'il faut pour la reprendre à l'identique. */
@@ -123,6 +138,8 @@ export interface RunState {
   seed: number
   /** Compréhension orale : documents déjà entendus (une seule écoute). */
   heard?: string[]
+  /** Épreuve refaite à l'identique. */
+  repeat?: boolean
 }
 
 export type TodayStep =

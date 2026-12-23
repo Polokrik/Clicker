@@ -99,6 +99,8 @@ interface GameState {
   submitWriting: (attempt: NonNullable<PlayerState['writing']>['attempts'][number]) => void
   recordReadingTest: (test: NonNullable<PlayerState['reading']>['tests'][number]) => void
   recordSpeaking: (id: string) => void
+  /** Note un doute sur une question, ou le retire. */
+  toggleDoubt: (id: string, given?: string | null) => void
   /** Épreuve en cours : enregistrée à chaque réponse, `null` quand elle est terminée ou abandonnée. */
   saveRun: (key: string, run: RunState | null) => void
   saveToday: (run: TodayRun | null) => void
@@ -426,6 +428,13 @@ export const useGame = create<GameState>((set, get) => {
     recordSpeaking: (id) => {
       const player = withActivity(get().player)
       save({ speaking: [...(player.speaking ?? []), { id, date: Date.now() }].slice(-200) }, player)
+    },
+
+    toggleDoubt: (id, given) => {
+      const doubts = { ...get().player.doubts }
+      if (doubts[id]) delete doubts[id]
+      else doubts[id] = { at: Date.now(), ...(given !== undefined && { given }) }
+      save({ doubts })
     },
 
     saveRun: (key, run) => {

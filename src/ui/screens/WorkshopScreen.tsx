@@ -8,6 +8,8 @@ import { activePack, activePackId, packs, switchPack } from '../../content'
 import { ScreenTip } from '../components/ScreenTip'
 import { reportHref } from '../report'
 import { buildStatsReport } from '../../engine/report'
+import { Corrections } from '../components/Corrections'
+import { questionById } from '../questions'
 import { exercises as civicExercises, notions as civicNotions } from '../../civic'
 import { appGoal } from '../../mode'
 
@@ -45,6 +47,11 @@ export function WorkshopScreen({
   const [challengeScope, setChallengeScope] = useState('mix')
   const [includeTexts, setIncludeTexts] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
+  /** Doutes de cette langue, le plus récent d'abord. */
+  const doubts = Object.entries(player.doubts ?? {})
+    .filter(([id]) => questionById(id))
+    .sort((a, b) => b[1].at - a[1].at)
+    .map(([id, d]) => ({ id, given: d.given }))
 
   const retention =
     player.stats.reviewsTotal > 0
@@ -82,6 +89,10 @@ export function WorkshopScreen({
       civicExercises,
       notions: civicNotions,
       includeTexts,
+      describe: (id) => {
+        const q = questionById(id)
+        return q ? { kind: q.kind, question: q.prompt, answer: q.answer } : null
+      },
     })
     const name = `word-forge-stats-${new Date().toISOString().slice(0, 10)}.json`
     return new File([JSON.stringify(report, null, 2)], name, { type: 'application/json' })
@@ -307,6 +318,14 @@ export function WorkshopScreen({
             }}
           />
         </div>
+      </section>
+
+      <section className="shop-section">
+        <h2>
+          {STR.fix.doubts} ({doubts.length})
+        </h2>
+        <p className="muted">{doubts.length > 0 ? STR.fix.doubtsHint : STR.fix.noDoubts}</p>
+        <Corrections copy={doubts} collapsed />
       </section>
 
       <section className="shop-section">

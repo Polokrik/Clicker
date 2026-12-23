@@ -27,7 +27,7 @@ export function TilesExercise({ item, onAnswer }: ExerciseProps) {
     const correct =
       placed.length === item.tiles.length &&
       placed.every((t, i) => t.text === item.tiles[i])
-    onAnswer({ correct })
+    onAnswer({ correct, given: placed.map((t) => t.text).join(' ') })
   }
 
   return (

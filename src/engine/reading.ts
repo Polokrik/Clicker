@@ -27,8 +27,13 @@ export interface TestItem {
  * TCF), un texte et ses questions restant groupés. Si la banque dépasse le format,
  * on retire des questions au hasard en gardant au moins une question par texte.
  */
-export function buildReadingTest(texts: ReadingText[], count: number, rng: () => number = Math.random): TestItem[] {
-  return buildGroupedTest(texts, count, rng) as TestItem[]
+export function buildReadingTest(
+  texts: ReadingText[],
+  count: number,
+  rng: () => number = Math.random,
+  recent: ReadonlySet<string> = new Set(),
+): TestItem[] {
+  return buildGroupedTest(texts, count, rng, recent) as TestItem[]
 }
 
 /**
@@ -37,10 +42,12 @@ export function buildReadingTest(texts: ReadingText[], count: number, rng: () =>
  * nombre de questions ; l'excédent est retiré en gardant au moins une question par support.
  * Ainsi deux épreuves ne reprennent pas les mêmes documents. Ordre final : difficulté croissante.
  */
-export function buildGroupedTest<S extends { id: string; level: string; questions: Q[] }, Q>(
+export function buildGroupedTest<S extends { id: string; level: string; questions: Q[] }, Q extends { id: string }>(
   sources: S[],
   count: number,
   rng: () => number = Math.random,
+  /** Questions posées récemment : leurs supports passent en dernier. */
+  recent: ReadonlySet<string> = new Set(),
 ): { text: S; question: Q }[] {
   const shuffle = <T,>(a: T[]) => {
     const b = [...a]
@@ -50,7 +57,8 @@ export function buildGroupedTest<S extends { id: string; level: string; question
     }
     return b
   }
-  const queues = LEVELS.map((l) => shuffle(sources.filter((s) => s.level === l)))
+  const seen = (s: S) => Number(s.questions.some((q) => recent.has(q.id)))
+  const queues = LEVELS.map((l) => shuffle(sources.filter((s) => s.level === l)).sort((a, b) => seen(a) - seen(b)))
   const picked: S[] = []
   let total = 0
   while (total < count && queues.some((q) => q.length > 0)) {

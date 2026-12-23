@@ -3,6 +3,7 @@ import sourcesJson from './data/sources.json'
 import notionsJson from './data/notions.json'
 import officialJson from './data/official-questions.json'
 import exercisesJson from './data/exercises.json'
+import explanationsEn from './data/explanations.en.json'
 
 /**
  * Module « examen civique » (parcours étude). Trois familles de données, jamais
@@ -107,6 +108,9 @@ export const notions: Notion[] = z.array(NotionSchema).parse(notionsJson.notions
 export const officialQuestions: OfficialQuestion[] = z.array(OfficialQuestionSchema).parse(officialJson.items)
 export const officialMeta = { sha256: officialJson.sha256, importedAt: officialJson.imported_at }
 export const exercises: CivicExercise[] = z.array(ExerciseSchema).parse(exercisesJson.exercises)
+
+/** Version anglaise des explications, par exercice. */
+export const civicExplanationsEn: Record<string, string> = explanationsEn.explanations
 
 export const domainTitle = (d: Domain) => domains.find((x) => x.id === d)?.title ?? d
 export const exerciseById = Object.fromEntries(exercises.map((e) => [e.id, e]))

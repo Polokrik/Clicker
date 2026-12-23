@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import frJson from './data/fr.json'
+import explanationsEn from './data/explanations.en.json'
 
 /**
  * Compréhension écrite (parcours français, niveau de l'examen) : textes et QCM
@@ -36,4 +37,6 @@ export type ReadingText = z.infer<typeof TextSchema>
 export type ReadingQuestion = z.infer<typeof QuestionSchema>
 
 export const readingTexts: ReadingText[] = z.array(TextSchema).parse(frJson.texts)
+/** Version anglaise des explications, par question. */
+export const readingExplanationsEn: Record<string, string> = explanationsEn
 export const readingMeta = { reviewStatus: frJson.review_status, note: frJson.note }

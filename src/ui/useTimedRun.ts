@@ -7,20 +7,23 @@ import { useGame } from '../store/gameStore'
  * enregistrée ; le chronomètre s'arrête quand l'app passe en arrière-plan ou se ferme.
  *
  * `create` tire les questions d'une nouvelle épreuve ; `isValid` écarte une épreuve
- * enregistrée dont une question n'existe plus (mise à jour des contenus).
+ * enregistrée dont une question n'existe plus (mise à jour des contenus). `preset` : questions
+ * d'une épreuve déjà passée, à refaire à l'identique (ordre des propositions différent).
  */
 export function useTimedRun(
   key: string,
   limitMs: number,
   create: () => string[],
   isValid: (id: string) => boolean,
+  preset?: string[],
 ) {
   const saveRun = useGame((s) => s.saveRun)
   const [run, setRun] = useState<RunState>(() => {
     const saved = useGame.getState().player.runs?.[key]
     if (saved && saved.ids.length > 0 && saved.ids.every(isValid)) return saved
-    const ids = create()
-    return { ids, answers: ids.map(() => null), index: 0, elapsedMs: 0, seed: Math.floor(Math.random() * 1e9) }
+    const same = !!preset && preset.length > 0 && preset.every(isValid)
+    const ids = same ? preset : create()
+    return { ids, answers: ids.map(() => null), index: 0, elapsedMs: 0, seed: Math.floor(Math.random() * 1e9), ...(same && { repeat: true }) }
   })
   const base = useRef(run.elapsedMs)
   const since = useRef<number | null>(null)
@@ -77,5 +80,14 @@ export function useTimedRun(
 
   return { run, update, left, finish }
 }
+
+/** Questions des trois dernières épreuves de ces formats : une nouvelle épreuve commence par les autres. */
+export const recentIds = (formats: string[]): Set<string> =>
+  new Set(
+    (useGame.getState().player.reading?.tests ?? [])
+      .filter((t) => formats.includes(t.format))
+      .slice(-3)
+      .flatMap((t) => (t.copy ?? []).map((c) => c.id)),
+  )
 
 export const clock = (ms: number) => `${Math.floor(ms / 60_000)}:${String(Math.floor((ms % 60_000) / 1000)).padStart(2, '0')}`

@@ -14,17 +14,15 @@
       "chunk": "je vous prie d'agréer",
       "word": "agréer",
       "translation": "please accept (closing formula)",
-      "example": "Je vous prie d'agréer, Madame, l'expression de mes salutations distinguées.",
+      "example": "Je vous prie d'agréer, Madame, mes salutations distinguées.",
       "example_translation": "Yours faithfully (formal closing).",
-      "cloze": "Je vous prie d'___, Madame, l'expression de mes salutations distinguées.",
+      "cloze": "Je vous prie d'___, Madame, mes salutations distinguées.",
       "tiles": [
         "Je",
         "vous",
         "prie",
         "d'agréer",
         "Madame",
-        "l'expression",
-        "de",
         "mes",
         "salutations",
         "distinguées"
@@ -33,7 +31,7 @@
         "agréez",
         "accepter"
       ],
-      "notes": "After «prier de», the infinitive: agréer (-er).",
+      "notes": "After «prier de», the infinitive: agréer (-er). Write «mes salutations distinguées» or «l'expression de mes sentiments distingués», without mixing the two.",
       "tags": [
         "B2"
       ],
@@ -241,7 +239,7 @@
         "déplacement"
       ],
       "distractor_tiles": [
-        "fait",
+        "cependant",
         "donc"
       ],
       "notes": "En effet justifies what you just said; en fait corrects it.",
@@ -249,7 +247,7 @@
         "B2"
       ],
       "wrong": [
-        "En fait",
+        "Cependant",
         "Donc",
         "Pourtant"
       ],

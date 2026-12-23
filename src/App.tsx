@@ -35,7 +35,7 @@ const STUDY_ICON: Record<Tab, string> = { forge: 'today', rack: 'progress', vein
 
 /** Aujourd'hui (ou la forge), examen civique, progression (français / civique), leçons, réglages — dans les deux formats. */
 /** Écrans ouverts par-dessus les onglets. */
-type Overlay = 'today' | 'review' | 'reading' | 'listening' | 'writing' | 'speaking' | 'interview' | 'placement' | 'quick' | 'plan'
+type Overlay = 'today' | 'review' | 'reading' | 'listening' | 'writing' | 'speaking' | 'interview' | 'placement' | 'placement-result' | 'quick' | 'plan'
 
 const TABS: Tab[] = ['forge', 'civic', 'rack', 'veins', 'workshop']
 
@@ -45,8 +45,8 @@ export default function App() {
   const [overlay, setOverlay] = useState<Overlay | null>(null)
   /** Une épreuve ou une séance occupe tout l'écran : la barre d'onglets disparaît. */
   const [focused, setFocused] = useState(false)
-  /** Épreuve en pause à rouvrir directement. */
-  const [resume, setResume] = useState<RunKey | null>(null)
+  /** Épreuve à ouvrir directement : en pause, nouvelle, ou à refaire à l'identique (`preset`). */
+  const [resume, setResume] = useState<{ key: RunKey; preset?: string[] } | null>(null)
   // Lien de défi reçu (#c=…), uniquement si son pack existe.
   const [incoming] = useState(() => {
     const c = challengeFromHash(location.hash)
@@ -90,8 +90,8 @@ export default function App() {
     setOverlay(null)
     setResume(null)
   }
-  function openRun(key: RunKey) {
-    setResume(key)
+  function openRun(key: RunKey, preset?: string[]) {
+    setResume({ key, preset })
     if (key === 'mock') setTab('civic')
     else setOverlay(key === 'listening' ? 'listening' : 'reading')
   }
@@ -141,7 +141,7 @@ export default function App() {
       ) : overlay === 'review' ? (
         <ForgeScreen onClose={close} onOpenVeins={() => (close(), setTab('veins'))} onOpenPlacement={() => setOverlay('placement')} onOpenQuick={() => setOverlay('quick')} onOpenDaily={() => setOverlay('today')} />
       ) : overlay === 'listening' || overlay === 'speaking' ? (
-        <OralScreen key={overlay} part={overlay} openTest={resume === 'listening'} onClose={close} />
+        <OralScreen key={overlay} part={overlay} openTest={resume?.key === 'listening'} preset={resume?.preset} onClose={close} />
       ) : overlay === 'writing' ? (
         <WritingScreen onClose={close} />
       ) : overlay === 'interview' ? (
@@ -149,11 +149,11 @@ export default function App() {
       ) : overlay === 'plan' ? (
         <PlanScreen onClose={close} />
       ) : overlay === 'reading' ? (
-        <ReadingScreen openTest={resume} onClose={close} />
+        <ReadingScreen openTest={resume?.key} preset={resume?.preset} onClose={close} />
       ) : overlay === 'quick' ? (
         <QuickRoundScreen onClose={close} />
-      ) : overlay === 'placement' ? (
-        <PlacementScreen onClose={close} onStartDaily={() => (isStudy ? (close(), setTab('forge')) : setOverlay('today'))} />
+      ) : overlay === 'placement' || overlay === 'placement-result' ? (
+        <PlacementScreen key={overlay} showResult={overlay === 'placement-result'} onClose={close} onStartDaily={() => (isStudy ? (close(), setTab('forge')) : setOverlay('today'))} />
       ) : (
         <>
           {tab === 'forge' &&
@@ -167,8 +167,8 @@ export default function App() {
                 onOpenDaily={() => setOverlay('today')}
               />
             ))}
-          {tab === 'civic' && <CivicScreen onFocus={setFocused} openMock={resume === 'mock'} />}
-          {tab === 'rack' && <RackScreen onOpen={openSkill} />}
+          {tab === 'civic' && <CivicScreen onFocus={setFocused} openMock={resume?.key === 'mock'} preset={resume?.preset} />}
+          {tab === 'rack' && <RackScreen onOpen={openSkill} onOpenRun={openRun} onOpenPlacement={(result) => setOverlay(result ? 'placement-result' : 'placement')} />}
           {tab === 'veins' && <VeinsScreen onOpen={setOverlay} dueCount={dueCount} />}
           {tab === 'workshop' && (
             <WorkshopScreen

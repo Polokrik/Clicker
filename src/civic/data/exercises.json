@@ -269,7 +269,7 @@
         "Le député"
       ],
       "answer": "Le préfet",
-      "explanation": "Le préfet, nommé par le Gouvernement, représente l'État dans le département. Le président du conseil départemental, lui, est un élu de la collectivité.",
+      "explanation": "Le préfet représente l'État dans le département. Il n'est pas élu : il est nommé par décret du Président de la République, en Conseil des ministres. Le président du conseil départemental, lui, est élu et dirige la collectivité.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -605,7 +605,7 @@
         "Oui, mais uniquement pour les propriétaires"
       ],
       "answer": "Oui, chaque foyer doit déclarer ses revenus",
-      "explanation": "La déclaration de revenus est annuelle et obligatoire, même lorsque le montant de l'impôt est nul : elle donne aussi accès à certaines aides.",
+      "explanation": "Chaque foyer doit déclarer ses revenus tous les ans, même s'il ne paie pas d'impôt. Pour certains foyers, la déclaration est déjà remplie et automatique : il suffit de la vérifier. L'avis reçu ensuite sert de preuve de revenus dans beaucoup de démarches.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -647,7 +647,7 @@
         "1870"
       ],
       "answer": "1789",
-      "explanation": "La Révolution commence en 1789 avec la réunion des états généraux et la prise de la Bastille.",
+      "explanation": "La Révolution commence en 1789 : les états généraux se réunissent en mai, la Bastille est prise le 14 juillet et la Déclaration des droits de l'homme et du citoyen est adoptée en août.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -773,7 +773,7 @@
         "La Garonne"
       ],
       "answer": "La Seine",
-      "explanation": "La Seine traverse Paris avant de se jeter dans la Manche, au Havre.",
+      "explanation": "La Seine traverse Paris puis se jette dans la Manche, au Havre. Pour ne pas confondre : la Loire passe à Nantes, la Garonne à Bordeaux, le Rhône à Lyon.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -857,7 +857,7 @@
         "Le musée Rodin"
       ],
       "answer": "Le Louvre",
-      "explanation": "La Joconde, de Léonard de Vinci, est exposée au musée du Louvre.",
+      "explanation": "La Joconde (« Mona Lisa »), peinte par Léonard de Vinci, est au Louvre. Le roi François Ier l'a achetée au XVIe siècle ; les collections royales sont devenues un musée public pendant la Révolution.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1004,7 +1004,7 @@
         "2 ans"
       ],
       "answer": "3 ans",
-      "explanation": "Depuis la rentrée 2019, l'instruction est obligatoire de 3 à 16 ans.",
+      "explanation": "Depuis la rentrée 2019, l'instruction est obligatoire de 3 à 16 ans (avant, c'était à partir de 6 ans). Elle se fait à l'école ou, avec une autorisation, dans la famille.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1193,7 +1193,7 @@
         "Sécurité"
       ],
       "answer": "Fraternité",
-      "explanation": "La fraternité renvoie à la solidarité et au lien entre tous les membres de la société.",
+      "explanation": "La fraternité, c'est l'entraide entre tous les membres de la société, sans condition d'origine. L'égalité parle des droits et la liberté des choix de chacun : ici, c'est la solidarité qui compte.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1382,7 +1382,7 @@
         "Chantons pour la nation"
       ],
       "answer": "Le jour de gloire est arrivé",
-      "explanation": "Le premier couplet de La Marseillaise commence par : « Allons enfants de la patrie, le jour de gloire est arrivé ».",
+      "explanation": "C'est le début du premier couplet : « Allons enfants de la patrie, le jour de gloire est arrivé ». Le refrain, lui, commence par « Aux armes, citoyens ». Le chant date de 1792, pendant la guerre contre l'Autriche.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1487,7 +1487,7 @@
         "Sophie"
       ],
       "answer": "Marianne",
-      "explanation": "Marianne est le nom donné à l'allégorie de la République.",
+      "explanation": "Marianne est le prénom donné à la femme qui représente la République. Il était très courant au XVIIIe siècle : il évoquait le peuple. On voit son buste dans les mairies et son visage sur les timbres.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1571,7 +1571,7 @@
         "L'anticléricalisme"
       ],
       "answer": "L'antisémitisme",
-      "explanation": "La lutte contre le racisme, l'antisémitisme et la haine anti-LGBT fait partie du respect des droits d'autrui.",
+      "explanation": "L'antisémitisme vise précisément les Juifs. Le racisme vise une personne pour son origine, la xénophobie vise les étrangers. Ces propos et ces actes sont punis par la loi.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1676,7 +1676,7 @@
         "Les sénateurs"
       ],
       "answer": "Les conseillers municipaux",
-      "explanation": "Les électeurs élisent les conseillers municipaux, qui élisent ensuite le maire.",
+      "explanation": "Aux municipales, on vote pour une liste de conseillers municipaux. Ce sont eux qui élisent ensuite le maire : les habitants ne l'élisent donc pas directement.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1718,7 +1718,7 @@
         "Seulement pour les fonctionnaires"
       ],
       "answer": "Oui, c'est une liberté",
-      "explanation": "Le pluralisme des partis est une condition de la démocratie (article 4 de la Constitution).",
+      "explanation": "Adhérer à un parti est un choix libre : personne ne peut l'imposer ni l'interdire. L'existence de plusieurs partis est une condition de la démocratie (article 4 de la Constitution).",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1739,7 +1739,7 @@
         "Le Président de la République"
       ],
       "answer": "Les députés",
-      "explanation": "Les élections législatives désignent les députés de l'Assemblée nationale, pour cinq ans.",
+      "explanation": "« Législatives » vient de « loi » : on élit ceux qui votent la loi à l'Assemblée nationale, les députés. Ils sont élus pour cinq ans.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1760,7 +1760,7 @@
         "Le maire de Paris"
       ],
       "answer": "Le Premier ministre",
-      "explanation": "Article 21 de la Constitution : le Premier ministre dirige l'action du Gouvernement.",
+      "explanation": "Selon l'article 21 de la Constitution, le Premier ministre dirige l'action du Gouvernement. Le Président, lui, est chef de l'État : il nomme le Premier ministre.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1781,7 +1781,7 @@
         "L'Union européenne"
       ],
       "answer": "La commune",
-      "explanation": "Écoles : commune ; collèges : département ; lycées : région.",
+      "explanation": "Plus l'élève est grand, plus la collectivité est grande : la commune gère les écoles, le département les collèges, la région les lycées. Les enseignants, eux, sont payés par l'État.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1802,7 +1802,7 @@
         "Le ministère de la Santé"
       ],
       "answer": "Le département",
-      "explanation": "Le département construit et entretient les collèges ; la région, les lycées.",
+      "explanation": "Le département construit et entretient les collèges. Pour t'en souvenir : commune → écoles, département → collèges, région → lycées.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1823,7 +1823,7 @@
         "Frédéric Chopin"
       ],
       "answer": "Ludwig van Beethoven",
-      "explanation": "L'hymne européen reprend l'« Ode à la joie », extraite de la 9e symphonie de Beethoven.",
+      "explanation": "L'hymne européen reprend l'« Ode à la joie », dans la Neuvième symphonie de Beethoven. Il se joue sans paroles : la musique est comprise dans toutes les langues.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1844,7 +1844,7 @@
         "À Rome"
       ],
       "answer": "À Francfort",
-      "explanation": "La Banque centrale européenne siège à Francfort-sur-le-Main, en Allemagne.",
+      "explanation": "La Banque centrale européenne est à Francfort-sur-le-Main, en Allemagne. Elle gère l'euro. À ne pas confondre avec Bruxelles (Commission) et Strasbourg (Parlement).",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1949,7 +1949,7 @@
         "Entrer librement dans toutes les propriétés privées"
       ],
       "answer": "Se déplacer librement dans le pays et en sortir",
-      "explanation": "La liberté d'aller et venir fait partie des libertés individuelles, dans le respect de la loi.",
+      "explanation": "Chacun peut aller où il veut en France, choisir où il habite et quitter le pays. Cette liberté n'est limitée que dans les cas prévus par la loi, par exemple sur décision d'un juge.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -1991,7 +1991,7 @@
         "À s'absenter du travail pour une raison personnelle"
       ],
       "answer": "À défendre des revendications professionnelles",
-      "explanation": "Le droit de grève est reconnu par la Constitution ; il s'exerce dans le cadre des lois qui le réglementent.",
+      "explanation": "La grève est un arrêt collectif du travail pour obtenir quelque chose de l'employeur : salaire, horaires, sécurité. Ce droit est reconnu par la Constitution ; le salaire n'est pas payé pendant la grève.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2054,7 +2054,7 @@
         "Dans l'enceinte d'une école"
       ],
       "answer": "Chez soi",
-      "explanation": "Il est interdit de fumer dans les lieux fermés et couverts accueillant du public, les transports en commun et les établissements scolaires.",
+      "explanation": "On peut fumer chez soi. C'est interdit dans les lieux fermés qui reçoivent du public, les transports et les écoles, pour protéger les autres de la fumée. Depuis l'été 2025, c'est aussi interdit dans les parcs publics, sous les abribus et sur les plages en saison.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2075,7 +2075,7 @@
         "1848"
       ],
       "answer": "1804",
-      "explanation": "Napoléon Bonaparte est sacré empereur en 1804, l'année du Code civil.",
+      "explanation": "Napoléon Bonaparte, d'abord Premier consul, devient empereur en 1804 et se fait sacrer à Notre-Dame de Paris. La même année, il promulgue le Code civil. Son règne finit en 1815, après Waterloo.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2096,7 +2096,7 @@
         "De 1954 à 1962"
       ],
       "answer": "De 1914 à 1918",
-      "explanation": "La Première Guerre mondiale dure de 1914 à l'armistice du 11 novembre 1918.",
+      "explanation": "La guerre dure quatre ans, de 1914 à l'armistice du 11 novembre 1918, jour férié en France. Environ 1,4 million de soldats français y sont morts : il y a un monument aux morts dans presque chaque commune.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2117,7 +2117,7 @@
         "De 1945 à 1950"
       ],
       "answer": "De 1939 à 1945",
-      "explanation": "La Seconde Guerre mondiale commence en 1939 et s'achève en 1945.",
+      "explanation": "La guerre commence en septembre 1939, quand l'Allemagne envahit la Pologne. Elle finit en Europe le 8 mai 1945, jour férié en France. Entre 1940 et 1944, la France est occupée.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2243,7 +2243,7 @@
         "Saint-Étienne"
       ],
       "answer": "Lyon",
-      "explanation": "Lyon est le chef-lieu de la région Auvergne-Rhône-Alpes.",
+      "explanation": "Lyon est la plus grande ville de la région et le siège du préfet et du conseil régional. Grenoble, Clermont-Ferrand et Saint-Étienne sont dans la même région, sans en être le chef-lieu.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2264,7 +2264,7 @@
         "Avignon"
       ],
       "answer": "Marseille",
-      "explanation": "Marseille est le chef-lieu de la région Provence-Alpes-Côte d'Azur.",
+      "explanation": "Marseille est le chef-lieu de la région et son premier port. Nice, Toulon et Avignon sont dans la même région, sans en être le chef-lieu.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2285,7 +2285,7 @@
         "La Guyane"
       ],
       "answer": "Mayotte",
-      "explanation": "Mayotte devient le 101e département français en 2011.",
+      "explanation": "Les Mahorais ont choisi ce statut par référendum en 2009. Mayotte est ainsi devenue le 101e département en 2011. Elle se trouve dans l'océan Indien, près de Madagascar.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2306,7 +2306,7 @@
         "La Guadeloupe"
       ],
       "answer": "La Guyane",
-      "explanation": "La Guyane, en Amérique du Sud, partage une frontière avec le Brésil et le Suriname.",
+      "explanation": "La Guyane est le seul département français en Amérique du Sud. Elle touche le Brésil et le Suriname. La plus longue frontière terrestre de la France est donc celle avec le Brésil.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2327,7 +2327,7 @@
         "Brest"
       ],
       "answer": "Kourou",
-      "explanation": "Les fusées Ariane décollent du Centre spatial guyanais, à Kourou.",
+      "explanation": "Le Centre spatial guyanais est à Kourou, en Guyane. Proche de l'équateur, il profite de la rotation de la Terre pour lancer des charges plus lourdes ; l'océan à l'est rend les tirs plus sûrs.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2348,7 +2348,7 @@
         "La mer Baltique"
       ],
       "answer": "La Manche",
-      "explanation": "La Manche sépare la France de l'Angleterre.",
+      "explanation": "La Manche sépare le nord-ouest de la France de l'Angleterre. En anglais, on l'appelle « the Channel ». Le tunnel sous la Manche relie les deux pays depuis 1994.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2369,7 +2369,7 @@
         "Henri Matisse"
       ],
       "answer": "Claude Monet",
-      "explanation": "Claude Monet a peint la série des Nymphéas dans son jardin de Giverny.",
+      "explanation": "Monet a peint les nymphéas (des nénuphars) de son jardin de Giverny, en Normandie, environ 250 fois. Il cherchait les effets de la lumière : c'est l'idée centrale de l'impressionnisme. De grandes toiles sont au musée de l'Orangerie, à Paris.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2411,7 +2411,7 @@
         "Le Mont-Saint-Michel"
       ],
       "answer": "Le château de Versailles",
-      "explanation": "Louis XIV fait de Versailles le siège du pouvoir royal à partir de 1682.",
+      "explanation": "Louis XIV installe la cour à Versailles en 1682 : les nobles vivent près de lui, et il peut les surveiller. Le château montre à tous la puissance du roi.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2432,7 +2432,7 @@
         "Le pont du Gard"
       ],
       "answer": "Le Mont-Saint-Michel",
-      "explanation": "Le Mont-Saint-Michel, abbaye construite sur un îlot, est l'un des sites les plus visités de France.",
+      "explanation": "Le Mont-Saint-Michel est une abbaye bâtie sur un îlot rocheux, entouré par la mer à marée haute. Il est en Normandie, à la limite de la Bretagne.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2453,7 +2453,7 @@
         "L'architecte de la tour Eiffel"
       ],
       "answer": "L'auteur de La Marseillaise",
-      "explanation": "Rouget de Lisle a composé La Marseillaise en 1792 ; elle devient l'hymne national.",
+      "explanation": "Rouget de Lisle, officier à Strasbourg, écrit ce chant de guerre en 1792. Des volontaires de Marseille le chantent en arrivant à Paris : de là vient le nom « La Marseillaise ».",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2495,7 +2495,7 @@
         "Seulement si l'enfant est né à l'hôpital"
       ],
       "answer": "Dans les 5 jours qui suivent la naissance",
-      "explanation": "La déclaration de naissance doit être faite dans les 5 jours suivant l'accouchement.",
+      "explanation": "La déclaration se fait dans les 5 jours après l'accouchement. Après ce délai, il faut un jugement du tribunal : l'enfant n'a pas d'acte de naissance en attendant, et donc pas de papiers.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2558,7 +2558,7 @@
         "À obtenir un rendez-vous plus rapidement à l'hôpital"
       ],
       "answer": "À compléter les remboursements de l'Assurance maladie",
-      "explanation": "La mutuelle (complémentaire santé) complète les remboursements de l'Assurance maladie.",
+      "explanation": "L'Assurance maladie ne rembourse qu'une partie des soins. La mutuelle, ou complémentaire santé, paie tout ou partie du reste. Beaucoup de salariés en ont une par leur employeur.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2579,7 +2579,7 @@
         "France Travail (ex-Pôle emploi)"
       ],
       "answer": "L'Assurance maladie",
-      "explanation": "L'Assurance maladie (CPAM) rembourse les frais de santé ; la mutuelle complète.",
+      "explanation": "L'Assurance maladie, avec sa caisse locale (CPAM), rembourse d'abord. La mutuelle complète ensuite. La CAF s'occupe des aides aux familles, pas des soins.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2600,7 +2600,7 @@
         "L'interdiction de consulter un spécialiste"
       ],
       "answer": "Le respect du secret médical",
-      "explanation": "Le soignant ne peut pas révéler les informations médicales du patient : c'est le secret médical.",
+      "explanation": "Un soignant ne peut révéler ni une maladie ni un traitement, pas même à l'employeur ou à la famille sans l'accord du patient. Le secret permet au patient de tout dire et d'être bien soigné.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2663,7 +2663,7 @@
         "Oui, après trois mois de congé"
       ],
       "answer": "Non, c'est interdit",
-      "explanation": "Licencier une salariée en raison de sa grossesse est une discrimination interdite.",
+      "explanation": "Licencier à cause de la grossesse est une discrimination, et ce licenciement est nul. Pendant le congé maternité, la protection est totale : l'employeur ne peut pas rompre le contrat.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2684,7 +2684,7 @@
         "Les conflits de voisinage et de loyers impayés"
       ],
       "answer": "Les litiges entre salariés et employeurs",
-      "explanation": "Le conseil de prud'hommes règle les conflits individuels liés au contrat de travail.",
+      "explanation": "Le conseil de prud'hommes juge les conflits individuels liés au contrat de travail : salaire impayé, licenciement contesté. Il est composé à parts égales de salariés et d'employeurs.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2726,7 +2726,7 @@
         "Les crèches"
       ],
       "answer": "Les collèges",
-      "explanation": "École maternelle, école élémentaire, collège, lycée, puis enseignement supérieur.",
+      "explanation": "Dans l'ordre : école maternelle (3-6 ans), école élémentaire (6-11 ans), collège (11-15 ans), lycée (15-18 ans). Attention : le collège français n'est pas l'université.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2831,7 +2831,7 @@
         "Choisir un autre chapitre"
       ],
       "answer": "Suivre le cours comme les autres élèves",
-      "explanation": "À l'école publique, il est interdit de contester un enseignement en fonction de ses croyances religieuses.",
+      "explanation": "L'école publique enseigne des connaissances scientifiques, les mêmes pour tous. Chacun garde ses croyances, mais elles ne permettent ni de refuser un cours ni de contester le programme.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2936,7 +2936,7 @@
         "C'est faux, mais il faut l'accord du préfet"
       ],
       "answer": "C'est faux : elles le peuvent depuis 2013",
-      "explanation": "La loi de 2013 a ouvert le mariage aux couples de personnes de même sexe.",
+      "explanation": "La loi du 17 mai 2013 a ouvert le mariage à tous les couples, avec les mêmes droits, y compris l'adoption. C'est une application du principe d'égalité.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -2999,7 +2999,7 @@
         "C'est légal tant que la somme ne dépasse pas 100 €"
       ],
       "answer": "C'est illégal et cela vous prive de droits sociaux",
-      "explanation": "Le travail dissimulé est interdit pour l'employeur comme pour le salarié ; il prive des droits à la retraite, au chômage et à l'assurance maladie.",
+      "explanation": "Un travail non déclaré est du travail dissimulé. L'employeur risque de lourdes sanctions pénales. Le salarié, lui, n'a ni cotisation retraite, ni chômage, ni protection en cas d'accident ; et il peut devoir rembourser des aides s'il cache ses revenus.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3062,7 +3062,7 @@
         "Publier sa photo sur les réseaux sociaux"
       ],
       "answer": "Prévenir le personnel du magasin ou la police",
-      "explanation": "On ne se fait pas justice soi-même : il faut alerter les personnes compétentes.",
+      "explanation": "Se battre avec le voleur est dangereux et on ne se fait pas justice soi-même. Prévenir le personnel ou appeler le 17 suffit. Une description précise de la personne aide la police.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3104,7 +3104,7 @@
         "Qu'il attende d'avoir 18 ans"
       ],
       "answer": "Qu'il obtienne d'abord le permis AM",
-      "explanation": "Le permis AM permet de conduire un cyclomoteur dès 14 ans.",
+      "explanation": "Avant 14 ans, on ne peut pas conduire un cyclomoteur. À partir de 14 ans, il faut le permis AM (l'ancien BSR), qui comprend une formation. Le casque, les gants et l'assurance sont obligatoires.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3209,7 +3209,7 @@
         "Chacun choisit librement ce que son impôt finance"
       ],
       "answer": "Ils financent l'école, les hôpitaux et la police",
-      "explanation": "Les impôts financent les services publics et la solidarité, au bénéfice de tous.",
+      "explanation": "Chacun contribue selon ses moyens et tout le monde profite des services : écoles, hôpitaux, routes, police. C'est une forme concrète de fraternité.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3419,7 +3419,7 @@
         "unie, neutre, européenne et solidaire"
       ],
       "answer": "indivisible, laïque, démocratique et sociale",
-      "explanation": "Ce sont les quatre qualificatifs de l'article 1er de la Constitution de 1958.",
+      "explanation": "Ces quatre mots viennent de l'article 1er de la Constitution de 1958. Indivisible : la même loi partout ; laïque : pas de religion d'État ; démocratique : le peuple décide ; sociale : la solidarité.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3524,7 +3524,7 @@
         "Les touristes étrangers"
       ],
       "answer": "Les agents publics",
-      "explanation": "La neutralité s'impose à toute personne qui assure un service public, pas aux usagers.",
+      "explanation": "La neutralité s'impose à toute personne qui assure un service public, parce qu'elle représente l'État. Les usagers ne le représentent pas : ils gardent leur liberté.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3545,7 +3545,7 @@
         "Il est choisi par le Conseil constitutionnel"
       ],
       "answer": "Il est nommé par le Président de la République",
-      "explanation": "L'article 8 de la Constitution confie cette nomination au Président de la République.",
+      "explanation": "Il n'est pas élu : l'article 8 de la Constitution donne ce choix au Président. En pratique, le Président tient compte de la majorité à l'Assemblée, qui peut renverser le Gouvernement.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3671,7 +3671,7 @@
         "Au bureau de poste"
       ],
       "answer": "À la mairie de sa commune",
-      "explanation": "L'inscription est possible en ligne, en mairie ou par courrier adressé à la mairie.",
+      "explanation": "L'inscription est possible en ligne, en mairie ou par courrier adressé à la mairie. La mairie est le service le plus proche pour l'état civil et les élections.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3776,7 +3776,7 @@
         "L'Union européenne"
       ],
       "answer": "La région",
-      "explanation": "La région organise notamment les trains régionaux (TER) et gère les lycées.",
+      "explanation": "La région organise les trains régionaux (TER) et les cars, et elle gère les lycées. Le métro et les bus d'une ville dépendent en général de la commune ou de la métropole.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3818,7 +3818,7 @@
         "Juger les crimes les plus graves"
       ],
       "answer": "Vérifier que les lois respectent la Constitution",
-      "explanation": "Il veille aussi à la régularité des élections nationales et des référendums.",
+      "explanation": "Il contrôle que la loi respecte la Constitution, qui est au-dessus d'elle. Une loi contraire ne s'applique pas. Il veille aussi à la régularité des élections nationales et des référendums.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -3923,7 +3923,7 @@
         "Il nomme les maires des grandes villes"
       ],
       "answer": "Il dirige l'action du Gouvernement",
-      "explanation": "Il veille à l'exécution des lois, et le Gouvernement est responsable devant le Parlement.",
+      "explanation": "Le Premier ministre fait appliquer les lois et coordonne les ministres. Le Gouvernement est responsable devant l'Assemblée nationale, qui peut le renverser par une motion de censure.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/systeme-institutionnel-et-politique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4028,7 +4028,7 @@
         "L'édit de Nantes"
       ],
       "answer": "Le traité de Rome",
-      "explanation": "Signé en 1957 par six pays, il crée la Communauté économique européenne (CEE).",
+      "explanation": "Le traité de Rome (1957), signé par six pays, crée la Communauté économique européenne, ancêtre de l'Union. Les autres textes sont bien plus anciens : Verdun (843), l'édit de Nantes (1598), Versailles (1919).",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4049,7 +4049,7 @@
         "Le Boléro"
       ],
       "answer": "L'Ode à la joie",
-      "explanation": "L'hymne est tiré de la Neuvième symphonie de Beethoven.",
+      "explanation": "C'est la mélodie de la Neuvième symphonie de Beethoven. Sans paroles, elle ne favorise aucune langue. La Marseillaise reste l'hymne national français.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4091,7 +4091,7 @@
         "Les maires des grandes villes"
       ],
       "answer": "Les citoyens de l'Union européenne",
-      "explanation": "Ils sont élus tous les cinq ans au suffrage universel direct, depuis 1979.",
+      "explanation": "Les citoyens de chaque pays élisent leurs députés européens tous les cinq ans, depuis 1979. C'est la seule institution de l'Union élue directement.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4133,7 +4133,7 @@
         "Non, sauf s'ils sont mariés à un citoyen du pays"
       ],
       "answer": "Oui, dans l'État où ils résident",
-      "explanation": "Un citoyen européen qui vit en France peut voter aux élections municipales et européennes.",
+      "explanation": "C'est un droit lié à la citoyenneté européenne : un Européen qui vit en France peut voter aux municipales et aux européennes, mais pas à la présidentielle ni aux législatives.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4175,7 +4175,7 @@
         "Les traditions de la majorité des habitants"
       ],
       "answer": "L'ordre public et les droits d'autrui",
-      "explanation": "Une restriction doit être prévue par la loi, nécessaire et proportionnée.",
+      "explanation": "Un droit n'est limité que pour protéger les autres ou la vie en commun. La limite doit être prévue par la loi, nécessaire et proportionnée : jamais selon le simple choix d'une autorité.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4196,7 +4196,7 @@
         "« Je désapprouve ce que vous dites, mais je défendrai votre droit de le dire »"
       ],
       "answer": "« Les hommes naissent et demeurent libres et égaux en droits »",
-      "explanation": "C'est le début de l'article 1er de la Déclaration de 1789.",
+      "explanation": "C'est le début de l'article 1er de la Déclaration de 1789. En trois mots à retenir : libres, égaux, en droits. Ce texte a toujours une valeur constitutionnelle.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4595,7 +4595,7 @@
         "Seulement une personne volontaire"
       ],
       "answer": "Un citoyen français d'au moins 23 ans",
-      "explanation": "Les jurés sont tirés au sort sur les listes électorales. Il faut avoir plus de 23 ans et savoir lire et écrire le français.",
+      "explanation": "Les jurés sont tirés au sort sur les listes électorales : il faut donc être français. Il faut aussi avoir au moins 23 ans et savoir lire et écrire le français. Ce n'est pas un choix : la participation est obligatoire.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4616,7 +4616,7 @@
         "La loi de séparation des Églises et de l'État"
       ],
       "answer": "Le Code civil",
-      "explanation": "Promulgué en 1804, le Code civil réunit les règles sur la famille, les biens et les contrats.",
+      "explanation": "Le Code civil (1804) remplace des règles qui changeaient d'une région à l'autre par une seule loi pour tous : famille, biens, contrats. Souvent modifié depuis, il est toujours utilisé.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4721,7 +4721,7 @@
         "Avignon"
       ],
       "answer": "Reims",
-      "explanation": "La plupart des rois de France ont été sacrés à la cathédrale de Reims.",
+      "explanation": "Selon la tradition, Clovis, roi des Francs, a été baptisé à Reims vers l'an 500. Les rois s'y faisaient donc sacrer, pour montrer que leur pouvoir venait de Dieu. À Saint-Denis, on les enterrait.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4826,7 +4826,7 @@
         "L'élection du premier Parlement européen"
       ],
       "answer": "La création de la CECA",
-      "explanation": "La Communauté européenne du charbon et de l'acier (1951) réunit six pays autour de ces deux industries.",
+      "explanation": "Le charbon et l'acier servaient à fabriquer les armes. En 1951, six pays les gèrent ensemble dans la CECA : la guerre entre la France et l'Allemagne devient presque impossible.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -4931,7 +4931,7 @@
         "Former uniquement de futurs soldats"
       ],
       "answer": "Donner une instruction à tous les enfants",
-      "explanation": "Les lois Ferry (1881-1882) instaurent une école gratuite, laïque et obligatoire.",
+      "explanation": "La République voulait des citoyens capables de lire, de voter et de choisir librement. Les lois Ferry (1881-1882) rendent donc l'école gratuite, laïque et l'instruction obligatoire.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5036,7 +5036,7 @@
         "2008"
       ],
       "answer": "2002",
-      "explanation": "Les pièces et billets en euros remplacent le franc le 1er janvier 2002.",
+      "explanation": "Attention, il y a deux dates. L'euro devient légalement la monnaie de la France le 1er janvier 1999, mais seulement pour les banques et les comptes. Les pièces et les billets remplacent le franc le 1er janvier 2002 : c'est la date attendue ici, parmi ces choix.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5057,7 +5057,7 @@
         "Le 8 mai 1945"
       ],
       "answer": "Le 25 août 1944",
-      "explanation": "Paris est libérée par la Résistance, la 2e division blindée du général Leclerc et les Alliés.",
+      "explanation": "Le débarquement a lieu en Normandie le 6 juin 1944. Paris se soulève en août et elle est libérée le 25 par la Résistance, la 2e division blindée du général Leclerc et les Alliés. La guerre continue jusqu'au 8 mai 1945.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5141,7 +5141,7 @@
         "La paella"
       ],
       "answer": "Le bœuf bourguignon",
-      "explanation": "Ce plat de Bourgogne est fait de bœuf mijoté dans du vin rouge.",
+      "explanation": "Le nom donne l'origine : la Bourgogne, région de vin et d'élevage. Le bœuf cuit longtemps dans le vin rouge. Le repas gastronomique des Français est inscrit au patrimoine de l'UNESCO depuis 2010.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5246,7 +5246,7 @@
         "Un homme politique"
       ],
       "answer": "Un poète",
-      "explanation": "Charles Baudelaire a écrit Les Fleurs du mal (1857).",
+      "explanation": "Baudelaire est un poète du XIXe siècle. Son recueil Les Fleurs du mal (1857) trouve de la beauté dans la ville et la tristesse. La justice condamne le livre à sa sortie ; c'est aujourd'hui un classique.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5309,7 +5309,7 @@
         "Un général de la Première Guerre mondiale"
       ],
       "answer": "Un écrivain, prix Nobel de littérature",
-      "explanation": "Auteur de L'Étranger et de La Peste, il reçoit le prix Nobel en 1957.",
+      "explanation": "Né en Algérie, Camus écrit des romans et des essais : L'Étranger (1942), La Peste (1947). Il reçoit le prix Nobel de littérature en 1957.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5330,7 +5330,7 @@
         "La première femme prix Nobel de physique"
       ],
       "answer": "La première femme élue à l'Académie française",
-      "explanation": "Elle est élue en 1980. Elle est l'autrice des Mémoires d'Hadrien.",
+      "explanation": "L'Académie française, créée en 1635, n'avait jamais élu de femme avant elle, en 1980. Elle est l'autrice des Mémoires d'Hadrien (1951).",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5351,7 +5351,7 @@
         "Un compositeur"
       ],
       "answer": "Un peintre",
-      "explanation": "Paul Cézanne a peint la montagne Sainte-Victoire et de célèbres natures mortes.",
+      "explanation": "Cézanne a peint la montagne Sainte-Victoire, près d'Aix-en-Provence, et des natures mortes avec des pommes. Il simplifie les formes : il a ouvert la voie au cubisme.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5372,7 +5372,7 @@
         "Un chef d'orchestre"
       ],
       "answer": "Un sculpteur",
-      "explanation": "Auguste Rodin a créé Le Penseur et Le Baiser.",
+      "explanation": "Rodin (1840-1917) est célèbre pour Le Penseur et Le Baiser. On peut voir ses œuvres au musée Rodin, à Paris.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5414,7 +5414,7 @@
         "Un chimiste et biologiste du XIXe siècle"
       ],
       "answer": "Un peintre impressionniste",
-      "explanation": "Il a peint le Bal du moulin de la Galette (1876).",
+      "explanation": "Renoir est un ami de Monet. Il peint surtout des personnes et des moments heureux, comme le Bal du moulin de la Galette (1876), au musée d'Orsay.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5477,7 +5477,7 @@
         "Albi"
       ],
       "answer": "Toulouse",
-      "explanation": "Paris, Lyon, Marseille, Toulouse, Lille, Bordeaux et Nantes font partie des plus grandes métropoles.",
+      "explanation": "Toulouse est la quatrième ville de France, après Paris, Marseille et Lyon. Elle est connue pour l'aéronautique : Airbus y a son siège.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5540,7 +5540,7 @@
         "La Corse"
       ],
       "answer": "La Réunion",
-      "explanation": "Mayotte se trouve aussi dans l'océan Indien.",
+      "explanation": "La Réunion et Mayotte sont dans l'océan Indien, à l'est de l'Afrique. La Guadeloupe et la Martinique sont de l'autre côté, dans la mer des Caraïbes.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5624,7 +5624,7 @@
         "88 millions d'habitants"
       ],
       "answer": "68 millions d'habitants",
-      "explanation": "Ce chiffre comprend l'outre-mer. Neuf personnes sur dix vivent dans une aire urbaine.",
+      "explanation": "La France compte environ 68 millions d'habitants, outre-mer compris. C'est le deuxième pays le plus peuplé de l'Union européenne, après l'Allemagne.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5666,7 +5666,7 @@
         "Saint-Pierre-et-Miquelon"
       ],
       "answer": "Mayotte",
-      "explanation": "Mayotte se situe entre Madagascar et la côte du Mozambique.",
+      "explanation": "Mayotte est entre Madagascar et le Mozambique, dans l'océan Indien. La Réunion est plus à l'est, de l'autre côté de Madagascar.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5687,7 +5687,7 @@
         "Centre-Val de Loire"
       ],
       "answer": "Auvergne-Rhône-Alpes",
-      "explanation": "Les Alpes y accueillent de grandes stations comme Chamonix, Courchevel ou Val-d'Isère.",
+      "explanation": "Le nom de la région contient « Alpes » : c'est l'indice. Chamonix, Courchevel et Val-d'Isère s'y trouvent. Les Pyrénées, dans le sud-ouest, ont aussi des stations.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/histoire-geographie-et-culture/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5792,7 +5792,7 @@
         "Le revenu de solidarité active"
       ],
       "answer": "L'aide juridictionnelle",
-      "explanation": "Selon les ressources, l'État prend en charge tout ou partie des frais d'avocat.",
+      "explanation": "Un avocat coûte cher, mais chacun doit pouvoir se défendre. Selon les ressources, l'État paie donc tout ou partie des frais. La demande se fait auprès du tribunal ou en ligne.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5855,7 +5855,7 @@
         "Être remboursé deux fois du même soin"
       ],
       "answer": "Ne pas avancer les frais de santé",
-      "explanation": "L'Assurance maladie, et parfois la mutuelle, paient directement le professionnel de santé.",
+      "explanation": "« Tiers » veut dire « troisième » : une troisième personne paie à ta place. L'Assurance maladie, et parfois la mutuelle, paient directement le professionnel de santé.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5897,7 +5897,7 @@
         "Oui, mais seulement pour les femmes mariées"
       ],
       "answer": "Oui, jusqu'à 14 semaines de grossesse",
-      "explanation": "L'IVG est un droit depuis la loi Veil de 1975. La femme décide seule, et l'intervention est remboursée.",
+      "explanation": "L'IVG est autorisée depuis la loi Veil de 1975. Le délai est de 14 semaines de grossesse depuis 2022. La femme décide seule, et l'intervention est remboursée. Depuis 2024, cette liberté est inscrite dans la Constitution.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -5960,7 +5960,7 @@
         "dans aucun cas"
       ],
       "answer": "si son titre de séjour le permet",
-      "explanation": "Il faut un titre de séjour qui autorise une activité indépendante.",
+      "explanation": "Le titre de séjour dit ce qu'il permet : certains autorisent une activité indépendante, d'autres non. Il faut le vérifier avant de créer l'entreprise, et demander un changement de titre si besoin.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6065,7 +6065,7 @@
         "Un cours que l'enfant n'aime pas"
       ],
       "answer": "Une maladie de l'enfant",
-      "explanation": "Les parents doivent prévenir l'école et donner le motif de chaque absence.",
+      "explanation": "L'école est obligatoire : une absence doit avoir une raison sérieuse, comme une maladie. Les parents préviennent l'école et donnent le motif. Des vacances ou un voyage ne sont pas acceptés.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6107,7 +6107,7 @@
         "Une école privée payée par les parents"
       ],
       "answer": "Une classe ordinaire et un soutien en français",
-      "explanation": "Des dispositifs appelés UPE2A aident ces élèves à apprendre vite le français.",
+      "explanation": "L'enfant est inscrit dans une classe de son âge, pour ne pas être séparé des autres. Des dispositifs appelés UPE2A lui donnent en plus des cours de français.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6149,7 +6149,7 @@
         "60 jours"
       ],
       "answer": "28 jours",
-      "explanation": "3 jours de congé de naissance et 25 jours de congé de paternité et d'accueil de l'enfant.",
+      "explanation": "Le total compte deux parties : 3 jours de congé de naissance et 25 jours de congé de paternité et d'accueil de l'enfant. Une partie est obligatoire, juste après la naissance.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/vivre-dans-la-societe-fran%C3%A7aise/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6191,7 +6191,7 @@
         "C'est faux, mais il doit prévenir la préfecture"
       ],
       "answer": "C'est faux : chacun est libre de ne pas croire",
-      "explanation": "La liberté de conscience protège autant ceux qui croient que ceux qui ne croient pas.",
+      "explanation": "La liberté de conscience protège autant ceux qui croient que ceux qui ne croient pas. L'athéisme n'est donc ni une faute ni une infraction, et personne ne peut le reprocher au travail.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6212,7 +6212,7 @@
         "C'est permis si la plupart des parents sont d'accord"
       ],
       "answer": "C'est interdit : il ne peut pas chercher à convertir",
-      "explanation": "Le prosélytisme est interdit dans le cadre des activités scolaires de l'école publique.",
+      "explanation": "À l'école, les enfants sont influençables et l'école publique est neutre. Chercher à les convertir (le prosélytisme) est donc interdit pendant les activités scolaires, sorties comprises.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6233,7 +6233,7 @@
         "Oui, tant qu'ils restent calmes"
       ],
       "answer": "Non : le libre exercice des cultes est garanti",
-      "explanation": "La loi de 1905 garantit le libre exercice des cultes et punit ceux qui l'empêchent.",
+      "explanation": "La laïcité protège aussi la pratique religieuse. La loi de 1905 garantit le libre exercice des cultes et punit ceux qui l'empêchent par la menace ou la force.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6317,7 +6317,7 @@
         "La liberté d'entreprendre"
       ],
       "answer": "L'égalité entre les filles et les garçons",
-      "explanation": "Filles et garçons ont les mêmes droits, en particulier devant l'instruction.",
+      "explanation": "Filles et garçons ont les mêmes droits, en particulier à l'école. L'instruction est obligatoire de 3 à 16 ans pour tous, et une fille majeure choisit seule ses études.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/principes-et-valeurs-de-la-republique/",
       "review_status": "draft",
       "written_at": "2026-12-21"
@@ -6632,7 +6632,7 @@
         "Exiger que votre opinion soit seule exprimée"
       ],
       "answer": "Le critiquer, sans empêcher la réunion",
-      "explanation": "La démocratie repose sur le pluralisme : chaque parti légal peut se réunir et s'exprimer.",
+      "explanation": "Une réunion autorisée doit pouvoir se tenir. Tu peux critiquer, écrire, manifester ou organiser ta propre réunion, mais empêcher les autres de parler porte atteinte à leur liberté.",
       "further_reading": "https://formation-civique.interieur.gouv.fr/fiches-par-thematiques/droits-et-devoirs/",
       "review_status": "draft",
       "written_at": "2026-12-21"

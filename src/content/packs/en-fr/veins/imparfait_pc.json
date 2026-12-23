@@ -14,22 +14,24 @@
       "chunk": "nous partions",
       "word": "partions",
       "translation": "we used to go",
-      "example": "Chaque été, nous partions en Bretagne.",
-      "example_translation": "Every summer, we used to go to Brittany.",
-      "cloze": "Chaque été, nous ___ en Bretagne.",
+      "example": "À l'époque, nous partions en Bretagne chaque été.",
+      "example_translation": "Back then, we used to go to Brittany every summer.",
+      "cloze": "À l'époque, nous ___ en Bretagne chaque été.",
       "tiles": [
-        "Chaque",
-        "été",
+        "À",
+        "l'époque",
         "nous",
         "partions",
         "en",
-        "Bretagne"
+        "Bretagne",
+        "chaque",
+        "été"
       ],
       "distractor_tiles": [
         "partons",
         "partis"
       ],
-      "notes": "Repeated habit in the past (chaque été) → imparfait.",
+      "notes": "A repeated habit in the past (à l'époque, chaque été) → imparfait.",
       "tags": [
         "B1"
       ],
@@ -58,16 +60,16 @@
       ],
       "distractor_tiles": [
         "sonnait",
-        "sonne"
+        "est"
       ],
-      "notes": "A sudden, completed event (soudain) → passé composé.",
+      "notes": "A sudden, completed event (soudain) → passé composé. Sonner takes avoir, so no agreement with the subject.",
       "tags": [
         "B1"
       ],
       "wrong": [
         "sonnait",
-        "sonne",
-        "avait sonné"
+        "a sonnée",
+        "est sonné"
       ],
       "strict": true,
       "allowSpot": false
@@ -110,11 +112,15 @@
       "chunk": "a vécu trois ans",
       "word": "a vécu",
       "translation": "lived (for three years)",
-      "example": "Elle a vécu trois ans à Lyon.",
-      "example_translation": "She lived in Lyon for three years.",
-      "cloze": "Elle ___ trois ans à Lyon.",
+      "example": "Avant de venir ici, elle a vécu trois ans à Lyon.",
+      "example_translation": "Before coming here, she lived in Lyon for three years.",
+      "cloze": "Avant de venir ici, elle ___ trois ans à Lyon.",
       "tiles": [
-        "Elle",
+        "Avant",
+        "de",
+        "venir",
+        "ici",
+        "elle",
         "a",
         "vécu",
         "trois",
@@ -143,11 +149,12 @@
       "chunk": "nous sommes allés",
       "word": "sommes allés",
       "translation": "we went",
-      "example": "Il faisait beau, alors nous sommes allés à la plage.",
-      "example_translation": "The weather was nice, so we went to the beach.",
-      "cloze": "Il faisait beau, alors nous ___ à la plage.",
+      "example": "Hier, il faisait beau, alors nous sommes allés à la plage.",
+      "example_translation": "Yesterday the weather was nice, so we went to the beach.",
+      "cloze": "Hier, il faisait beau, alors nous ___ à la plage.",
       "tiles": [
-        "Il",
+        "Hier",
+        "il",
         "faisait",
         "beau",
         "alors",
@@ -262,15 +269,15 @@
         "marché"
       ],
       "distractor_tiles": [
-        "a",
+        "avaient",
         "aura"
       ],
-      "notes": "Describing a scene (il y avait, il faisait) → imparfait.",
+      "notes": "Describing a scene (il y avait, il faisait) → imparfait. «Il y» always takes a singular verb, even before a plural. «Il y a eu» exists too: it reports an event (il y a eu un accident), not a setting.",
       "tags": [
         "B1"
       ],
       "wrong": [
-        "a eu",
+        "avaient",
         "a",
         "aura"
       ],

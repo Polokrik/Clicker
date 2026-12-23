@@ -11,7 +11,7 @@ export function TypeExercise({ item, onAnswer }: ExerciseProps) {
   function submit() {
     if (!value.trim()) return
     const match = matchTyped(value, item.word, item.strict)
-    onAnswer({ correct: match !== 'wrong', fuzzy: match === 'fuzzy' })
+    onAnswer({ correct: match !== 'wrong', fuzzy: match === 'fuzzy', given: value.trim() })
   }
 
   return (

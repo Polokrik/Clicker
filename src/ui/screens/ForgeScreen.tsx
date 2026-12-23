@@ -55,7 +55,7 @@ export function ForgeScreen({
       const elapsedMs = Date.now() - servedAt
       const { grade, sparks } = answerForge({ ...result, elapsedMs })
       if (result.correct) setBurst((b) => b + 1)
-      setFeedback({ grade, sparks, correct: result.correct, item })
+      setFeedback({ grade, sparks, correct: result.correct, item, given: result.given })
     },
     [item, servedAt, answerForge],
   )

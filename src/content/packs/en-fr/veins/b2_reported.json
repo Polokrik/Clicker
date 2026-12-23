@@ -30,13 +30,13 @@
         "viendra",
         "vienne"
       ],
-      "notes": "Future in direct speech → conditionnel after a past verb.",
+      "notes": "Future in direct speech («je viendrai») → conditionnel after a past verb. With il, the ending is -ait. In speech you will also hear «qu'il venait».",
       "tags": [
         "B2"
       ],
       "wrong": [
         "qu'il viendra",
-        "qu'il venait",
+        "qu'il viendrais",
         "qu'il vienne"
       ],
       "strict": true,
@@ -261,7 +261,7 @@
       "wrong": [
         "que partir",
         "partir",
-        "à partir"
+        "pour partir"
       ],
       "strict": true,
       "allowSpot": true

@@ -1,104 +1,45 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useGame } from '../../store/gameStore'
 import { STR, UI_LANG } from '../../i18n/strings'
-import { readingTexts, type ReadingQuestion, type ReadingText } from '../../reading'
+import { readingTexts, type ReadingText } from '../../reading'
 import { buildReadingTest, READING_FORMATS, scoreReading, type ReadingScore, type TestFormat, type TestItem } from '../../engine/reading'
-import { seededOrder } from '../../engine/shuffle'
-import { useTimedRun } from '../useTimedRun'
+import { recentIds, useTimedRun } from '../useTimedRun'
 import { ResumeCard, RunHeader, RUN_LIMIT_MS, UnansweredPrompt } from '../components/RunControls'
+import { Choices } from '../components/Choices'
+import { CorrectionCard } from '../components/CorrectionBody'
+import { ExamResult, ScoreRows } from '../components/ExamResult'
+import { TextCard } from '../components/TextCard'
 
 /** Chaque question avec son texte, pour retrouver une épreuve interrompue. */
 const itemById: Record<string, TestItem> = Object.fromEntries(
   readingTexts.flatMap((text) => text.questions.map((question) => [question.id, { text, question }])),
 )
 
-type View = { kind: 'home' } | { kind: 'practice'; textId: string } | { kind: 'test'; format: TestFormat }
-
-/** Texte avec le passage justificatif surligné (après correction). */
-export function TextCard({ text, highlight }: { text: ReadingText; highlight?: string }) {
-  const parts = highlight && text.body.includes(highlight) ? text.body.split(highlight) : [text.body]
-  return (
-    <article className="reading-text" lang="fr">
-      <div className="reading-kind">
-        {text.kind} · {text.level}
-      </div>
-      <h3>{text.title}</h3>
-      <p>
-        {parts.map((p, i) => (
-          <span key={i}>
-            {p}
-            {i < parts.length - 1 && <mark>{highlight}</mark>}
-          </span>
-        ))}
-      </p>
-    </article>
-  )
-}
-
-export function Choices({
-  q,
-  selected,
-  reveal,
-  onSelect,
-  seed,
-}: {
-  q: ReadingQuestion
-  selected: string | null
-  reveal: boolean
-  onSelect: (c: string) => void
-  /** Ordre des propositions figé (épreuve que l'on peut reprendre). */
-  seed?: number
-}) {
-  const [ownSeed] = useState(() => Math.random())
-  const choices = useMemo(() => seededOrder(q.choices, seed ?? ownSeed), [q, seed, ownSeed])
-  return (
-    <div className="choices civic-question" lang="fr">
-      {choices.map((c) => (
-        <button
-          key={c}
-          disabled={reveal}
-          aria-pressed={selected === c}
-          className={[
-            selected === c ? 'selected' : '',
-            reveal && c === q.answer ? 'is-right' : '',
-            reveal && selected === c && c !== q.answer ? 'is-wrong' : '',
-          ].join(' ')}
-          onClick={() => onSelect(c)}
-        >
-          {c}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-export function Explanation({ q, given }: { q: ReadingQuestion; given: string | null }) {
-  const ok = given === q.answer
-  return (
-    <div className={`feedback ${ok ? 'ok' : 'ko'} civic-correction`} lang="fr">
-      <h3>{ok ? STR.civic.correct : STR.civic.incorrect}</h3>
-      {!ok && <div className="correction">{q.answer}</div>}
-      <p className="civic-explanation">{q.explanation}</p>
-      <p className="muted">
-        {STR.reading.evidence} « {q.evidence} »
-      </p>
-    </div>
-  )
-}
+type View = { kind: 'home' } | { kind: 'practice'; textId: string } | { kind: 'test'; format: TestFormat; preset?: string[]; launch: number }
 
 /** Compréhension écrite : entraînement texte par texte, ou épreuve chronométrée au format TCF / TEF. */
-export function ReadingScreen({ openTest, onClose }: { openTest?: string | null; onClose: () => void }) {
+export function ReadingScreen({ openTest, preset, onClose }: { openTest?: string | null; preset?: string[]; onClose: () => void }) {
   const [view, setView] = useState<View>(() => {
     const format = READING_FORMATS.find((f) => openTest === `reading:${f.id}`)
-    return format ? { kind: 'test', format } : { kind: 'home' }
+    return format ? { kind: 'test', format, preset, launch: 0 } : { kind: 'home' }
   })
   const { player } = useGame()
   const results = player.reading?.results ?? {}
+  const test = (format: TestFormat, ids?: string[]) => setView((v) => ({ kind: 'test', format, preset: ids, launch: v.kind === 'test' ? v.launch + 1 : 0 }))
 
   if (view.kind === 'practice') {
     return <Practice text={readingTexts.find((t) => t.id === view.textId)!} onDone={() => setView({ kind: 'home' })} />
   }
-  if (view.kind === 'test') return <Test format={view.format} onDone={() => setView({ kind: 'home' })} />
+  if (view.kind === 'test')
+    return (
+      <Test
+        key={view.launch}
+        format={view.format}
+        preset={view.preset}
+        onDone={() => setView({ kind: 'home' })}
+        onAgain={(ids) => test(view.format, ids)}
+      />
+    )
 
   const tests = player.reading?.tests ?? []
   return (
@@ -109,13 +50,13 @@ export function ReadingScreen({ openTest, onClose }: { openTest?: string | null;
       <h2 className="civic-title">{STR.reading.title}</h2>
       <p className="civic-disclaimer">{STR.reading.disclaimer}</p>
       {READING_FORMATS.map((f) => player.runs?.[`reading:${f.id}`] ? (
-        <ResumeCard key={f.id} runKey={`reading:${f.id}`} onResume={() => setView({ kind: 'test', format: f })} />
+        <ResumeCard key={f.id} runKey={`reading:${f.id}`} onResume={() => test(f)} />
       ) : (
         <button
           key={f.id}
           className={f.id === 'tcf' ? 'primary-btn' : 'ghost-btn'}
           style={{ marginBottom: 10 }}
-          onClick={() => setView({ kind: 'test', format: f })}
+          onClick={() => test(f)}
         >
           {f.id === 'tcf' ? STR.reading.testTcf : STR.reading.testTef}
         </button>
@@ -196,7 +137,7 @@ export function ReadingBlock({
       />
       {given !== null && (
         <>
-          <Explanation q={q} given={given} />
+          <CorrectionCard id={q.id} given={given} />
           <button
             className="primary-btn"
             style={{ marginTop: 12 }}
@@ -241,14 +182,25 @@ function Practice({ text, onDone }: { text: ReadingText; onDone: () => void }) {
   )
 }
 
-function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
+function Test({
+  format,
+  preset,
+  onDone,
+  onAgain,
+}: {
+  format: TestFormat
+  preset?: string[]
+  onDone: () => void
+  onAgain: (preset?: string[]) => void
+}) {
   const { recordReading, recordReadingTest } = useGame()
   const runKey = `reading:${format.id}` as const
   const { run, update, left, finish: stop } = useTimedRun(
     runKey,
     RUN_LIMIT_MS[runKey],
-    () => buildReadingTest(readingTexts, format.questions).map((it) => it.question.id),
+    () => buildReadingTest(readingTexts, format.questions, Math.random, recentIds(['tcf', 'tef'])).map((it) => it.question.id),
     (id) => id in itemById,
+    preset,
   )
   const items = useMemo(() => run.ids.map((id) => itemById[id]), [run.ids])
   const { answers, index } = run
@@ -266,6 +218,8 @@ function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
       total: s.total,
       durationMs,
       byLevel: s.byLevel,
+      copy: run.ids.map((id, i) => ({ id, given: answers[i] })),
+      ...(run.repeat && { repeat: true }),
     })
     setScore(s)
   }
@@ -276,22 +230,15 @@ function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
   }, [left, score])
 
   if (score) {
-    const rows = (rec: Record<string, { correct: number; total: number }>, label: (k: string) => string) =>
-      Object.entries(rec).map(([k, r]) => (
-        <div key={k} className="rule-row">
-          <div className="rule-head">
-            <span>{label(k)}</span>
-            <span>
-              {r.correct}/{r.total}
-            </span>
-          </div>
-          <div className="civic-bar" aria-hidden>
-            <span style={{ width: `${(100 * r.correct) / r.total}%` }} />
-          </div>
-        </div>
-      ))
+    const rows = (rec: ReadingScore['byLevel'], label: (k: string) => string) =>
+      Object.entries(rec).map(([k, r]) => ({ label: label(k), ...r }))
     return (
-      <div className="screen civic">
+      <ExamResult
+        copy={run.ids.map((id, i) => ({ id, given: answers[i] }))}
+        onNew={() => onAgain()}
+        onSame={() => onAgain(run.ids)}
+        onDone={onDone}
+      >
         <h2 className="civic-title">
           {STR.reading.result} · {format.id.toUpperCase()}
         </h2>
@@ -302,24 +249,10 @@ function Test({ format, onDone }: { format: TestFormat; onDone: () => void }) {
         </p>
         <p className="muted">{STR.reading.trainingOnly}</p>
         <h3 className="civic-subtitle">{STR.reading.byLevel}</h3>
-        {rows(score.byLevel, (k) => k)}
+        <ScoreRows rows={rows(score.byLevel, (k) => k)} />
         <h3 className="civic-subtitle">{STR.reading.bySkill}</h3>
-        {rows(score.bySkill, (k) => STR.reading.skills[k as keyof typeof STR.reading.skills] ?? k)}
-        <h3 className="civic-subtitle">{STR.reading.corrections}</h3>
-        {items.map((it, i) =>
-          answers[i] === it.question.answer ? null : (
-            <div key={it.question.id} style={{ marginBottom: 12 }}>
-              <div className="civic-domain-label" lang="fr">
-                {it.text.title} — {it.question.prompt}
-              </div>
-              <Explanation q={it.question} given={answers[i]} />
-            </div>
-          ),
-        )}
-        <button className="primary-btn" style={{ marginTop: 16 }} onClick={onDone}>
-          {STR.reading.back}
-        </button>
-      </div>
+        <ScoreRows rows={rows(score.bySkill, (k) => STR.reading.skills[k as keyof typeof STR.reading.skills] ?? k)} />
+      </ExamResult>
     )
   }
 

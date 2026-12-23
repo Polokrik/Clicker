@@ -46,14 +46,14 @@
       "chunk": "il y a deux ans",
       "word": "il y a",
       "translation": "two years ago",
-      "example": "Je suis arrivé ici il y a deux ans.",
-      "example_translation": "I arrived here two years ago.",
-      "cloze": "Je suis arrivé ici ___ deux ans.",
+      "example": "J'ai acheté cette voiture il y a deux ans.",
+      "example_translation": "I bought this car two years ago.",
+      "cloze": "J'ai acheté cette voiture ___ deux ans.",
       "tiles": [
-        "Je",
-        "suis",
-        "arrivé",
-        "ici",
+        "J'ai",
+        "acheté",
+        "cette",
+        "voiture",
         "il",
         "y",
         "a",
@@ -103,8 +103,8 @@
       ],
       "wrong": [
         "depuis",
-        "pour",
-        "il y a"
+        "en",
+        "dans"
       ],
       "strict": true,
       "allowSpot": false,
@@ -115,13 +115,13 @@
       "chunk": "dans deux jours",
       "word": "dans",
       "translation": "in two days (from now)",
-      "example": "Le colis arrive dans deux jours.",
-      "example_translation": "The parcel arrives in two days.",
-      "cloze": "Le colis arrive ___ deux jours.",
+      "example": "On se revoit dans deux jours.",
+      "example_translation": "We'll see each other again two days from now.",
+      "cloze": "On se revoit ___ deux jours.",
       "tiles": [
-        "Le",
-        "colis",
-        "arrive",
+        "On",
+        "se",
+        "revoit",
         "dans",
         "deux",
         "jours"
@@ -130,7 +130,7 @@
         "en",
         "depuis"
       ],
-      "notes": "Future point in time → dans. Time to complete something → en.",
+      "notes": "A point in the future, counted from now → dans. The time a task takes → en (il a fini en deux jours).",
       "tags": [
         "B1"
       ],
@@ -171,8 +171,8 @@
       ],
       "wrong": [
         "dans",
-        "pendant",
-        "depuis"
+        "pour",
+        "jusqu'à"
       ],
       "strict": true,
       "allowSpot": false,
@@ -229,15 +229,15 @@
         "français"
       ],
       "distractor_tiles": [
-        "il y a",
+        "c'est",
         "depuis"
       ],
-      "notes": "«Ça fait … que» = same idea as depuis, with the verb in the present.",
+      "notes": "«Ça fait … que» = the same idea as depuis, with the verb in the present. «Il y a deux ans que…» is also correct.",
       "tags": [
         "B1"
       ],
       "wrong": [
-        "il y a",
+        "c'est",
         "depuis",
         "pendant"
       ],

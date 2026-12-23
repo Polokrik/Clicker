@@ -1,0 +1,132 @@
+{
+  "gender_traps": {
+    "why": "Every French noun is masculine or feminine, even objects. There is no logic behind it: it is the history of the word. The gender then changes everything around the noun: un, le, mon, ce, the adjective.",
+    "how": ["Look at the ending: -tion, -té, -ure, -ette are almost always feminine; -age, -ment, -eau, -isme are almost always masculine.", "Learn the word with «un» or «une», never on its own.", "When in doubt, recall a phrase with an adjective: «une belle plage», so plage is feminine."],
+    "watch": ["In -age but feminine: une plage, une page, une image, une cage.", "In -e but masculine: un problème, un système, un musée, un incendie, un silence.", "«Une personne» is always feminine, even when it refers to a man."]
+  },
+  "irregular_present": {
+    "why": "The most used verbs (être, avoir, aller, faire, dire, pouvoir, vouloir, prendre) kept very old forms. No rule lets you guess them: you have to know them.",
+    "how": ["With «vous», the normal ending is -ez. Only three exceptions: vous êtes, vous faites, vous dites.", "With «ils», four verbs end in -ont: ils sont, ils ont, ils font, ils vont.", "In pouvoir, vouloir and prendre, «nous» and «ils» have different stems: nous pouvons, ils peuvent."],
+    "watch": ["«Vous faisez» and «vous disez» do not exist.", "Prédire and interdire follow the normal rule: vous interdisez."]
+  },
+  "cities_countries": {
+    "why": "The preposition depends on the place name: a city has no article, a country has one. «À + le» becomes «au», and «à + les» becomes «aux».",
+    "how": ["Is it a city? → à: à Lyon, à Rome.", "A country ending in -e? It is feminine → en: en France, en Espagne.", "Any other ending? It is masculine → au: au Portugal, au Japon. If it starts with a vowel → en: en Iran.", "Is it plural? → aux: aux États-Unis, aux Pays-Bas."],
+    "watch": ["In -e but masculine: le Mexique, le Cambodge, le Mozambique → au Mexique.", "No article: Cuba, Malte, Chypre, Israël → à Cuba, à Malte, but en Israël.", "To say where you come from: de Lyon, d’Espagne, du Portugal, des États-Unis."]
+  },
+  "negation": {
+    "why": "French negation has two parts: «ne» announces it, the second word gives the exact meaning (pas, plus, jamais, rien, personne, aucun).",
+    "how": ["Put «ne» before the verb and the other word after it.", "In the passé composé, the second word follows avoir or être: je n’ai rien compris. «Personne» goes after the participle: je n’ai vu personne.", "If «personne» or «rien» is the subject, it goes first: personne ne viendra."],
+    "watch": ["Do not add «pas» to rien, personne, jamais or aucun.", "«Ne … que» is not a negation: it means «only».", "In speech, «ne» is often dropped («je sais pas»). In writing and in the exam, keep it."]
+  },
+  "future": {
+    "why": "The future always adds the same endings: -ai, -as, -a, -ons, -ez, -ont. Only the stem changes for very common verbs.",
+    "how": ["Find the stem: aller → ir-, être → ser-, avoir → aur-, faire → fer-, venir → viendr-.", "Add the ending for the person.", "Check there is an «r» right before the ending: it is the mark of the future."],
+    "watch": ["Double «r» in pouvoir, voir and envoyer: je pourrai, je verrai, j’enverrai.", "Je serai (future) and je serais (conditional) sound almost the same. Switch to «nous» to check: nous serons or nous serions?", "After quand and dès que, French uses the future where English uses the present: quand tu arriveras = when you arrive."]
+  },
+  "partitives": {
+    "why": "«Du», «de la», «de l’» mean «some, an unspecified amount of». After a negation or a quantity word, the amount is already given, so only «de» is left.",
+    "how": ["Unspecified amount → du / de la / de l’ / des: je bois de l’eau.", "After «ne … pas» → de: je n’ai pas de pain.", "After a quantity word (beaucoup, trop, un peu, un kilo) → de: beaucoup de monde.", "Before a vowel, «de» becomes «d’»: pas d’argent."],
+    "watch": ["With «être», the article stays: ce n’est pas du pain, c’est un gâteau.", "«La plupart» and «bien» keep des: la plupart des gens.", "After aimer, adorer, détester, keep le, la, les: je n’aime pas le café."]
+  },
+  "perfect_tense": {
+    "why": "Only about fifteen verbs take «être». Many express a passage: going in, coming out, being born, dying. With «être», the participle behaves like an adjective, so it agrees with the subject.",
+    "how": ["Is the verb on the list? aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir → être.", "Is it a verb with «se»? → être: elle s’est levée.", "Otherwise → avoir, even for movement: j’ai marché, j’ai couru, j’ai voyagé.", "With être, add -e for feminine and -s for plural: elles sont parties."],
+    "watch": ["Monter, descendre, sortir, rentrer, passer, retourner take «avoir» when they have a direct object: j’ai monté les valises (I carried them up).", "«Rester» takes être although nobody moves."]
+  },
+  "subjunctive": {
+    "why": "The indicative states something as a fact. The subjunctive appears after certain expressions: wish, necessity, purpose, doubt. The expression before «que» decides, not the general meaning of the sentence.",
+    "how": ["Look for the expression right before «que».", "Il faut que, vouloir que, avant que, pour que, bien que → subjunctive.", "Form: take «ils» in the present, drop -ent, add -e, -es, -e, -ent: ils partent → que je parte. With «nous» and «vous», it is the imparfait form: que nous venions."],
+    "watch": ["Irregular stems: que je sois, aie, aille, fasse, puisse, sache, veuille.", "«Espérer que» takes the indicative: j’espère qu’il viendra.", "«Je pense que» + indicative, but «je ne pense pas que» + subjunctive in general.", "Same subject on both sides → infinitive: je veux partir (not «je veux que je parte»)."]
+  },
+  "adjectives": {
+    "why": "The normal place of a French adjective is after the noun. A few short, very common ones go before it.",
+    "how": ["Beauty, age, goodness, size → before: une belle maison, un vieux pont, un bon repas, un petit jardin.", "Colour, shape, nationality, long adjectives → after: une voiture rouge, un ami espagnol.", "Always agree: -e for feminine, -s for plural.", "Before a masculine noun starting with a vowel or silent h: nouvel, bel, vieil."],
+    "watch": ["Some adjectives change meaning with their place: un grand homme (a great man), un homme grand (a tall man).", "«Tout» agrees too: toute la journée, tous les jours.", "Colours named after an object do not agree: des yeux marron."]
+  },
+  "false_friends": {
+    "why": "French and English share many words with the same origin. Some drifted to different meanings. Your brain recognises the shape and picks the wrong sense.",
+    "how": ["Be suspicious when a word looks too much like English.", "Learn the pair: actuellement = currently; actually = en fait.", "Check with the whole sentence: does the meaning fit?"],
+    "watch": ["Passer un examen = to sit an exam. Réussir un examen = to pass it.", "Assister à = to attend. To assist = aider.", "Éventuellement = possibly. Eventually = finalement.", "Rester = to stay. To rest = se reposer."]
+  },
+  "time_expressions": {
+    "why": "English uses «for» or «in» in several cases. French picks one word according to the position in time: still going on, finished, past, or future.",
+    "how": ["Is it still true now? → depuis + present: j’habite ici depuis deux ans (I have lived here for two years).", "Is it a finished duration? → pendant + passé composé.", "Is it a point in the past? → il y a: il y a deux ans (two years ago).", "Is it a point in the future? → dans: dans deux jours.", "Is it the time needed to finish? → en: en deux jours."],
+    "watch": ["«Il y a deux ans que j’apprends» and «ça fait deux ans que j’apprends» mean the same as «depuis deux ans».", "«Pour» is for a planned duration: je pars pour une semaine.", "In the negative, «depuis» accepts the passé composé: je ne l’ai pas vu depuis un an."]
+  },
+  "verb_prepositions": {
+    "why": "The verb chooses its preposition, and the meaning does not let you guess it. The good news: it also decides the pronoun (y, en, lui) and the relative pronoun (dont, auquel).",
+    "how": ["Learn the verb and its preposition together: penser à, rêver de, compter sur.", "With «à» and «de», remember the contraction: à + le = au, de + le = du.", "With «jouer»: à for a sport or a game, de for an instrument."],
+    "watch": ["Penser à = to have in mind; penser de = to have an opinion: que penses-tu de ce film ?", "Se souvenir de, but se rappeler without a preposition: je me rappelle ce voyage.", "No preposition in French: attendre le bus, écouter la radio, chercher ses clés, regarder un film."]
+  },
+  "pronouns_y_en": {
+    "why": "«Y» and «en» avoid repeating a complement. The choice depends on the little preposition that introduced it: à, or de.",
+    "how": ["Rebuild the full sentence: je vais au marché, j’ai besoin d’aide.", "À / dans / chez / sur + place, or à + thing → y: j’y vais, j’y pense.", "De + thing, or a quantity → en: j’en ai besoin, j’en veux deux.", "Put the pronoun right before the verb: il y en a, je n’en ai pas."],
+    "watch": ["With a quantity, keep the number: j’en veux deux (I want two of them).", "For a person, say «je pense à lui», «je parle d’elle», not «j’y pense».", "In commands, «y» and «en» need a linking -s: vas-y, manges-en."]
+  },
+  "reflexive": {
+    "why": "«Se» shows that the action comes back to the subject: je me lave = I wash (myself). In the past, these verbs always take «être».",
+    "how": ["The pronoun follows the subject: je me, tu te, il se, nous nous, vous vous, ils se.", "Passé composé → être: elle s’est levée.", "For agreement, ask «whom?» or «what?». She washed whom? Herself → lavée.", "If another direct object comes after, no agreement: elle s’est lavé les mains."],
+    "watch": ["Téléphoner, parler, écrire À quelqu’un: «se» is indirect → no agreement: ils se sont téléphoné.", "After another verb, the pronoun still changes: je dois me dépêcher, tu dois te dépêcher."]
+  },
+  "object_pronouns": {
+    "why": "The pronoun depends on the verb. If the verb needs no preposition, the object is direct (le, la, les). If it needs «à» + a person, it is indirect (lui, leur).",
+    "how": ["Recall the construction: voir quelqu’un, parler À quelqu’un.", "No «à» → le, la, les: je la vois.", "«À» + a person → lui, leur: je lui téléphone.", "The pronoun goes before the verb, or before the infinitive: je vais lui demander."],
+    "watch": ["Unlike English: téléphoner À, demander À, répondre À → lui, leur. But attendre, écouter, regarder, aider → le, la, les.", "Lui = to him or to her.", "Exceptions with «à»: penser à, tenir à, s’intéresser à + person → je pense à elle.", "With two pronouns: me / te / nous / vous, then le / la / les, then lui / leur: je le lui donne."]
+  },
+  "imparfait_pc": {
+    "why": "Both tenses talk about the past, from a different angle. The imparfait shows a situation from the inside, with no beginning or end. The passé composé presents a complete event.",
+    "how": ["Is it the setting, a description, a habit («used to», «was …ing»)? → imparfait.", "Does it move the story forward: «and then what happened?» → passé composé.", "Is it a limited, finished period (for three years)? → passé composé.", "An action in progress is interrupted: imparfait for the action in progress, passé composé for the interruption."],
+    "watch": ["Sometimes both are possible, with a different meaning: il y avait du monde (setting), il y a eu un accident (event).", "«Tous les jours» is not enough to decide: with a closed period, you can say «il a plu tous les jours pendant une semaine»."]
+  },
+  "comparisons": {
+    "why": "You can compare a quality (adjective), a manner (adverb), an amount (noun) or an action (verb). The structure changes with what you compare.",
+    "how": ["Adjective or adverb: plus / moins / aussi … que.", "Noun: plus de / moins de / autant de … que.", "Verb: plus que / moins que / autant que.", "Bon → meilleur (describes a noun), bien → mieux (describes a verb). English says «better» for both."],
+    "watch": ["To choose: «il est bon» → il est meilleur; «il parle bien» → il parle mieux.", "Meilleur agrees: la meilleure amie. Mieux never changes.", "After a superlative, use «de»: la plus belle ville de la région (in the region)."]
+  },
+  "admin_vocab": {
+    "why": "In a procedure, each document has an exact name. A similar word may mean another paper, and the application is then incomplete.",
+    "how": ["Ask what the document proves: address (justificatif de domicile), civil status (acte de naissance), income (avis d’imposition, bulletins de salaire).", "Learn the verb too: remplir un formulaire, joindre une pièce, prendre rendez-vous, renouveler un titre."],
+    "watch": ["«Pièce» means «document» here, not a room.", "Avis d’imposition (you receive it from the tax office) ≠ déclaration de revenus (you send it).", "Carte d’identité: for French citizens. Titre de séjour: for foreign nationals."]
+  },
+  "b2_connectors": {
+    "why": "A connector says how two ideas are related. It also imposes a structure: a noun, a clause, or a verb in the subjunctive.",
+    "how": ["First find the link: cause, consequence, opposition, concession or purpose?", "Then look at what follows: a noun (malgré, à cause de) or a clause with a verb (bien que, parce que).", "Bien que, afin que, pour que → subjunctive. Alors que, puisque, parce que → indicative."],
+    "watch": ["Cause and consequence are reversed between «parce que» (because) and «c’est pourquoi» (that is why).", "Parce que gives a new cause; puisque recalls a cause already known (since).", "«Malgré que» is criticised: in the exam, write «bien que»."]
+  },
+  "b2_hypothesis": {
+    "why": "«Si» sets a condition, the other verb gives the result. French marks the hypothesis with the imparfait after «si» and the conditional in the result.",
+    "how": ["Possible: si + present → future (or present): si tu viens, on ira au musée.", "Imaginary now: si + imparfait → conditional: si j’avais le temps, je voyagerais.", "Regret about the past: si + plus-que-parfait → past conditional: si j’avais su, je serais venu.", "With quand, dès que: future, or futur antérieur if the action is finished first."],
+    "watch": ["Never «si j’aurais». The conditional goes in the other half of the sentence.", "Exception: «si» meaning «whether» accepts the future and the conditional: je ne sais pas s’il viendra.", "The conditional is also used to be polite (pourriez-vous) and to report unconfirmed news (il démissionnerait)."]
+  },
+  "b2_reported": {
+    "why": "When you report someone’s words, the point of view changes. If the main verb is in the past (il a dit), the other tenses move one step back, as in English.",
+    "how": ["Present → imparfait: «je suis fatiguée» → elle a dit qu’elle était fatiguée.", "Passé composé → plus-que-parfait. Future → conditional.", "Yes/no question → si. «Qu’est-ce que» → ce que. «Qu’est-ce qui» → ce qui.", "Order → de + infinitive: il nous a demandé de partir."],
+    "watch": ["No «est-ce que» and no inversion in a reported question: elle m’a demandé où j’habitais.", "Time words change too: demain → le lendemain, hier → la veille.", "If the fact is still true, the present is possible: il a dit que la Terre est ronde."]
+  },
+  "b2_relatives": {
+    "why": "A relative pronoun replaces a noun and joins two sentences. Its form depends on the role of that noun in the second sentence, above all on the verb’s preposition.",
+    "how": ["Rebuild the second sentence: j’ai parlé DE ce livre.", "Subject → qui. Direct object → que. «De» → dont. Place or time → où.", "Other preposition + thing → lequel: l’entreprise pour laquelle je travaille.", "À + lequel = auquel; de + lequel = duquel (after «près de», «à côté de»)."],
+    "watch": ["Lequel agrees: laquelle, lesquels, lesquelles.", "For a person, qui is preferred: la collègue à qui j’ai écrit.", "With no noun before it, add «ce»: ce dont j’ai besoin (what I need)."]
+  },
+  "b2_formal": {
+    "why": "A formal letter follows fixed formulas. The examiner checks that the register is right and constant: «vous», full sentences, a closing formula.",
+    "how": ["Start with «Madame, Monsieur,» then the purpose: je me permets de vous écrire au sujet de…", "Ask with the conditional: je vous serais reconnaissant de bien vouloir…", "Announce documents: veuillez trouver ci-joint…", "Close with: je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."],
+    "watch": ["Use the same title in the closing formula as in the opening.", "You «agréez» either «mes salutations» or «l’expression de mes sentiments»: do not mix the two.", "«En effet» explains what you just said; «en fait» corrects it."]
+  },
+  "b2_subjunctive_adv": {
+    "why": "At B2, the subjunctive expresses a reaction to the action or a doubt about it, not the action as a fact. Some conjunctions always require it.",
+    "how": ["Feeling (regretter que, être content que) → subjunctive.", "Doubt or possibility (il est possible que, je ne crois pas que) → subjunctive.", "À moins que, sans que, en attendant que, quoi que → subjunctive.", "Action finished before the other → past subjunctive: je regrette qu’il soit parti."],
+    "watch": ["Il est possible que + subjunctive, but il est probable que + indicative.", "Après que + indicative (the action is done); avant que + subjunctive.", "The «ne» in «à moins qu’il ne pleuve» is not a negation: it is optional.", "Quoi que (whatever) and quoique (although) are spelled differently."]
+  },
+  "passive_gerund": {
+    "why": "The passive highlights what is done, not who does it. The gérondif adds a second action by the same person at the same time.",
+    "how": ["Passive: être in the right tense + participle agreeing with the subject: la loi a été votée.", "The doer is introduced with «par»: par le Parlement.", "Gérondif: take «nous» in the present, drop -ons, add -ant: nous travaillons → en travaillant.", "«Tout en» + gérondif shows a contrast: tout en restant poli (while remaining polite)."],
+    "watch": ["Only a direct object can become the subject. «Voler quelque chose à quelqu’un» → on m’a volé mon portefeuille, never a word-for-word «I was stolen my wallet».", "The gérondif has the same subject as the main verb.", "Irregular: en étant, en ayant, en sachant."]
+  },
+  "participle_agreement": {
+    "why": "With «avoir», the participle agrees with the direct object only if you already know that object when you reach the participle, that is, if it comes before.",
+    "how": ["Find the participle and ask «what?» or «whom?».", "The answer comes after the verb → no agreement: j’ai écrit une lettre.", "The answer comes before (que, la, les, quelles…) → agreement: la lettre que j’ai écrite.", "No answer → no agreement."],
+    "watch": ["The subject never counts with «avoir»: elle a acheté.", "«En» does not trigger agreement: des pommes, j’en ai mangé.", "With an indirect object (lui, leur), no agreement: je leur ai parlé."]
+  }
+}

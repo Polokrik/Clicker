@@ -68,7 +68,7 @@
       ],
       "wrong": [
         "pas plus",
-        "jamais",
+        "rien",
         "encore"
       ],
       "strict": true,
@@ -190,7 +190,7 @@
         "A2"
       ],
       "wrong": [
-        "pas",
+        "seulement",
         "seulement que",
         "juste"
       ],

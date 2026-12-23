@@ -5,21 +5,34 @@ import { buildGroupedTest, LISTENING_TEST, scoreReading, type ReadingScore } fro
 import { seededOrder } from '../../engine/shuffle'
 import { playDoc } from '../../audio/playDoc'
 import { useRecorder } from '../../audio/useRecorder'
-import { useTimedRun } from '../useTimedRun'
+import { recentIds, useTimedRun } from '../useTimedRun'
 import { ResumeCard, RunHeader, RUN_LIMIT_MS } from '../components/RunControls'
+import { CorrectionCard } from '../components/CorrectionBody'
+import { ExamResult, ScoreRows } from '../components/ExamResult'
 import { listeningDocs, speakingPrompts, type ListeningDoc, type SpeakingPrompt } from '../../oral'
 
-type View = { kind: 'home' } | { kind: 'listen'; id: string } | { kind: 'speak'; id: string } | { kind: 'test' }
+type View = { kind: 'home' } | { kind: 'listen'; id: string } | { kind: 'speak'; id: string } | { kind: 'test'; preset?: string[]; launch: number }
 
 /** Oral : compréhension (écoute + QCM, transcription après coup) et expression (sujet, chrono, enregistrement). */
-export function OralScreen({ part, openTest = false, onClose }: { part: 'listening' | 'speaking'; openTest?: boolean; onClose: () => void }) {
+export function OralScreen({
+  part,
+  openTest = false,
+  preset,
+  onClose,
+}: {
+  part: 'listening' | 'speaking'
+  openTest?: boolean
+  preset?: string[]
+  onClose: () => void
+}) {
   const { player } = useGame()
-  const [view, setView] = useState<View>({ kind: openTest ? 'test' : 'home' } as View)
+  const [view, setView] = useState<View>(openTest ? { kind: 'test', preset, launch: 0 } : { kind: 'home' })
   const home = () => setView({ kind: 'home' })
+  const test = (ids?: string[]) => setView((v) => ({ kind: 'test', preset: ids, launch: v.kind === 'test' ? v.launch + 1 : 0 }))
   const results = player.reading?.results ?? {}
   if (view.kind === 'listen') return <Listen doc={listeningDocs.find((d) => d.id === view.id)!} onDone={home} />
   if (view.kind === 'speak') return <Speak p={speakingPrompts.find((p) => p.id === view.id)!} onDone={home} />
-  if (view.kind === 'test') return <ListeningTest onDone={home} />
+  if (view.kind === 'test') return <ListeningTest key={view.launch} preset={view.preset} onDone={home} onAgain={test} />
 
   return (
     <div className="screen civic">
@@ -31,9 +44,9 @@ export function OralScreen({ part, openTest = false, onClose }: { part: 'listeni
       {part === 'listening' && (
       <section className="shop-section">
         {player.runs?.listening ? (
-          <ResumeCard runKey="listening" onResume={() => setView({ kind: 'test' })} />
+          <ResumeCard runKey="listening" onResume={() => test()} />
         ) : (
-          <button className="primary-btn" style={{ marginBottom: 10 }} onClick={() => setView({ kind: 'test' })}>
+          <button className="primary-btn" style={{ marginBottom: 10 }} onClick={() => test()}>
             {STR.oral.testTcf}
           </button>
         )}
@@ -134,7 +147,7 @@ export function ListenBlock({
                 </button>
               ))}
             </div>
-            {given && <p className="civic-explanation" lang="fr">{q.explanation}</p>}
+            {given && <CorrectionCard id={q.id} given={given} />}
           </div>
         )
       })}
@@ -300,16 +313,20 @@ const itemById: Record<string, ListeningItem> = Object.fromEntries(
  * chacun entendu UNE seule fois, aucune correction ni transcription avant la fin.
  * Une écoute interrompue par une pause repart du début : elle n'avait pas été entendue en entier.
  */
-function ListeningTest({ onDone }: { onDone: () => void }) {
+function ListeningTest({ preset, onDone, onAgain }: { preset?: string[]; onDone: () => void; onAgain: (preset?: string[]) => void }) {
   const { recordReadingTest } = useGame()
   const { run, update, left, finish: end } = useTimedRun(
     'listening',
     RUN_LIMIT_MS.listening,
     () =>
-      buildGroupedTest<ListeningDoc, ListeningDoc['questions'][number]>(listeningDocs, LISTENING_TEST.questions).map(
-        (i) => i.question.id,
-      ),
+      buildGroupedTest<ListeningDoc, ListeningDoc['questions'][number]>(
+        listeningDocs,
+        LISTENING_TEST.questions,
+        Math.random,
+        recentIds(['tcf-co']),
+      ).map((i) => i.question.id),
     (id) => id in itemById,
+    preset,
   )
   const items = useMemo(() => run.ids.map((id) => itemById[id]), [run.ids])
   const docs = useMemo(() => items.map((i) => i.text).filter((d, i, all) => all.indexOf(d) === i), [items])
@@ -323,7 +340,7 @@ function ListeningTest({ onDone }: { onDone: () => void }) {
     stop.current()
     const durationMs = end()
     const s = scoreReading(items, run.answers)
-    recordReadingTest({ date: Date.now(), format: 'tcf-co', correct: s.correct, total: s.total, durationMs, byLevel: s.byLevel })
+    recordReadingTest({ date: Date.now(), format: 'tcf-co', correct: s.correct, total: s.total, durationMs, byLevel: s.byLevel, copy: run.ids.map((id, i) => ({ id, given: run.answers[i] })), ...(run.repeat && { repeat: true }) })
     setScore(s)
   }
 
@@ -335,7 +352,12 @@ function ListeningTest({ onDone }: { onDone: () => void }) {
 
   if (score) {
     return (
-      <div className="screen civic">
+      <ExamResult
+        copy={run.ids.map((id, i) => ({ id, given: run.answers[i] }))}
+        onNew={() => onAgain()}
+        onSame={() => onAgain(run.ids)}
+        onDone={onDone}
+      >
         <h2 className="civic-title">{STR.oral.testTitle}</h2>
         <p className="civic-score">
           <strong>
@@ -344,37 +366,8 @@ function ListeningTest({ onDone }: { onDone: () => void }) {
         </p>
         <p className="muted">{STR.reading.trainingOnly}</p>
         <h3 className="civic-subtitle">{STR.reading.byLevel}</h3>
-        {Object.entries(score.byLevel).map(([k, r]) => (
-          <div key={k} className="rule-row">
-            <div className="rule-head">
-              <span>{k}</span>
-              <span>
-                {r.correct}/{r.total}
-              </span>
-            </div>
-            <div className="civic-bar" aria-hidden>
-              <span style={{ width: `${(100 * r.correct) / r.total}%` }} />
-            </div>
-          </div>
-        ))}
-        <h3 className="civic-subtitle">{STR.reading.corrections}</h3>
-        {items.map(({ text: d, question: q }) =>
-          answers[q.id] === q.answer ? null : (
-            <div key={q.id} className={`feedback ko civic-correction`} lang="fr" style={{ marginBottom: 12 }}>
-              <div className="civic-domain-label">{d.title}</div>
-              <h3>{q.prompt}</h3>
-              <div className="correction">{q.answer}</div>
-              <p className="civic-explanation">{q.explanation}</p>
-              <p className="muted">
-                {STR.reading.evidence} « {q.evidence} »
-              </p>
-            </div>
-          ),
-        )}
-        <button className="primary-btn" style={{ marginTop: 16 }} onClick={onDone}>
-          {STR.oral.back}
-        </button>
-      </div>
+        <ScoreRows rows={Object.entries(score.byLevel).map(([label, r]) => ({ label, ...r }))} />
+      </ExamResult>
     )
   }
 

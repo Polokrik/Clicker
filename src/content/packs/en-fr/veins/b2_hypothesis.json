@@ -258,17 +258,17 @@
         "bientôt"
       ],
       "distractor_tiles": [
-        "démissionne",
+        "démissionnerais",
         "démission"
       ],
-      "notes": "The conditional also presents unconfirmed information (press style).",
+      "notes": "The conditional also presents unconfirmed information (press style). «Démissionnera» would be correct French, but it states the resignation as certain.",
       "tags": [
         "B2"
       ],
       "wrong": [
-        "démissionnera",
-        "démissionne",
-        "démissionnait"
+        "démissionnerais",
+        "démissionnait",
+        "démissionnerai"
       ],
       "strict": true,
       "allowSpot": false

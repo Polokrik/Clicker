@@ -96,6 +96,36 @@ const LocaleSchema = z.object({
 })
 const localeModules = import.meta.glob('./packs/*/locale.*.json', { eager: true, import: 'default' })
 
+/** Fiches de règles : `packs/<id>/rules.<langue>.json` — pourquoi, comment choisir, pièges. */
+const RuleSheetSchema = z.object({ why: z.string(), how: z.array(z.string()).min(1), watch: z.array(z.string()).min(1) })
+export type RuleSheetData = z.infer<typeof RuleSheetSchema>
+const ruleModules = import.meta.glob('./packs/*/rules.*.json', { eager: true, import: 'default' })
+
+/** Langues d'explication. Une même explication existe dans une langue, ou dans les deux. */
+export type ExplainLang = 'fr' | 'en'
+export type Explained<T = string> = Partial<Record<ExplainLang, T>>
+
+export function ruleSheets(packId: string): Record<string, Explained<RuleSheetData>> {
+  const out: Record<string, Explained<RuleSheetData>> = {}
+  for (const lang of ['fr', 'en'] as const) {
+    const raw = ruleModules[`./packs/${packId}/rules.${lang}.json`]
+    if (!raw) continue
+    for (const [id, sheet] of Object.entries(z.record(z.string(), RuleSheetSchema).parse(raw))) (out[id] ??= {})[lang] = sheet
+  }
+  return out
+}
+
+/** Note d'un élément dans chaque langue disponible (celle du pack, et ses traductions). */
+export function itemNotes(packId: string, itemId: string): Explained {
+  const pack = packs[packId]
+  const out: Explained = {}
+  for (const lang of ['fr', 'en'] as const) {
+    const note = lang === pack.sourceLang ? pack.items[itemId]?.notes : (localeModules[`./packs/${packId}/locale.${lang}.json`] as { notes?: Record<string, string> } | undefined)?.notes?.[itemId]
+    if (note) out[lang] = note
+  }
+  return out
+}
+
 export function localizePack(pack: Pack, lang: string | null): Pack {
   const raw = lang && localeModules[`./packs/${pack.id}/locale.${lang}.json`]
   if (!raw) return pack

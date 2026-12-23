@@ -15,15 +15,16 @@ import {
   type Domain,
 } from '../../civic'
 import { buildDailySession, buildMock, notionMastery, scoreMock, type MockScore } from '../../engine/civic'
-import { seededOrder } from '../../engine/shuffle'
-import { reportHref } from '../report'
 import { useTimedRun } from '../useTimedRun'
 import { ResumeCard, RunHeader, RUN_LIMIT_MS, UnansweredPrompt } from '../components/RunControls'
+import { CivicQuestion } from '../components/CivicQuestion'
+import { CorrectionCard } from '../components/CorrectionBody'
+import { ExamResult, ScoreRows } from '../components/ExamResult'
 
 type View =
   | { kind: 'home' }
-  | { kind: 'session'; items: CivicExercise[] }
-  | { kind: 'mock' }
+  | { kind: 'session'; items: CivicExercise[]; launch?: number }
+  | { kind: 'mock'; preset?: string[]; launch: number }
   | { kind: 'notion'; id: string }
   | { kind: 'official' }
   | { kind: 'sources' }
@@ -31,8 +32,17 @@ type View =
 const domainLabel = (d: Domain) => STR.civic.domains[d]
 
 /** Module « examen civique » du parcours étude : sobre, sourcé, sans gamification. */
-export function CivicScreen({ onFocus, openMock = false }: { onFocus: (focused: boolean) => void; openMock?: boolean }) {
-  const [view, setView] = useState<View>(openMock ? { kind: 'mock' } : { kind: 'home' })
+export function CivicScreen({
+  onFocus,
+  openMock = false,
+  preset,
+}: {
+  onFocus: (focused: boolean) => void
+  openMock?: boolean
+  /** Questions d'un examen blanc déjà passé, à refaire à l'identique. */
+  preset?: string[]
+}) {
+  const [view, setView] = useState<View>(openMock ? { kind: 'mock', preset, launch: 0 } : { kind: 'home' })
   const { player } = useGame()
   const progress = useMemo(() => player.civic?.items ?? {}, [player.civic])
 
@@ -42,9 +52,11 @@ export function CivicScreen({ onFocus, openMock = false }: { onFocus: (focused: 
   }, [view.kind, onFocus])
 
   const home = () => setView({ kind: 'home' })
+  const mock = (ids?: string[]) => setView((v) => ({ kind: 'mock', preset: ids, launch: v.kind === 'mock' ? v.launch + 1 : 0 }))
 
-  if (view.kind === 'session') return <Session items={view.items} onDone={home} />
-  if (view.kind === 'mock') return <Mock onDone={home} />
+  if (view.kind === 'session')
+    return <Session key={view.launch} items={view.items} onDone={home} onAgain={(items) => setView({ kind: 'session', items, launch: (view.launch ?? 0) + 1 })} />
+  if (view.kind === 'mock') return <Mock key={view.launch} preset={view.preset} onDone={home} onAgain={mock} />
   if (view.kind === 'notion')
     return (
       <NotionDetail
@@ -71,9 +83,9 @@ export function CivicScreen({ onFocus, openMock = false }: { onFocus: (focused: 
         </button>
         <p className="muted">{STR.civic.sessionHint}</p>
         {player.runs?.mock ? (
-          <ResumeCard runKey="mock" onResume={() => setView({ kind: 'mock' })} />
+          <ResumeCard runKey="mock" onResume={() => mock()} />
         ) : (
-          <button className="ghost-btn" style={{ marginTop: 12 }} onClick={() => setView({ kind: 'mock' })}>
+          <button className="ghost-btn" style={{ marginTop: 12 }} onClick={() => mock()}>
             {STR.civic.mock}
           </button>
         )}
@@ -125,88 +137,8 @@ export function CivicScreen({ onFocus, openMock = false }: { onFocus: (focused: 
   )
 }
 
-/** Une question : choix mélangés une fois, badge de provenance toujours visible. */
-export function Question({
-  ex,
-  selected,
-  onSelect,
-  disabled,
-  reveal,
-  seed,
-  examMode,
-}: {
-  ex: CivicExercise
-  selected: string | null
-  onSelect: (choice: string) => void
-  disabled?: boolean
-  /** Après réponse (séance) : bonne réponse en vert, mauvaise en rouge. */
-  reveal?: boolean
-  /** Ordre des propositions figé (épreuve que l'on peut reprendre). */
-  seed?: number
-  /** Conditions d'examen : le thème, qui aide à répondre, n'est pas affiché. */
-  examMode?: boolean
-}) {
-  const [ownSeed] = useState(() => Math.random())
-  const choices = useMemo(() => seededOrder(ex.choices, seed ?? ownSeed), [ex, seed, ownSeed])
-  return (
-    <div className="exercise-card civic-question" lang="fr">
-      <div className="civic-badges">
-        <span className={`civic-badge ${ex.type}`}>
-          {ex.type === 'official_stem' ? STR.civic.typeOfficial : STR.civic.typeSituation}
-        </span>
-        {ex.review_status === 'draft' && <span className="civic-badge draft">{STR.civic.draft}</span>}
-      </div>
-      {!examMode && (
-        <div className="civic-domain-label">
-          {domainLabel(ex.domain)} · {notionById[ex.notion]?.title}
-        </div>
-      )}
-      <div className="exercise-question">{ex.question}</div>
-      <div className="choices">
-        {choices.map((c) => (
-          <button
-            key={c}
-            disabled={disabled}
-            className={[
-              selected === c ? 'selected' : '',
-              reveal && c === ex.answer ? 'is-right' : '',
-              reveal && selected === c && c !== ex.answer ? 'is-wrong' : '',
-            ].join(' ')}
-            aria-pressed={selected === c}
-            onClick={() => onSelect(c)}
-          >
-            {c}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export function Correction({ ex, given }: { ex: CivicExercise; given: string | null }) {
-  const ok = given === ex.answer
-  return (
-    <div className={`feedback ${ok ? 'ok' : 'ko'} civic-correction`} lang="fr">
-      <h3>{ok ? STR.civic.correct : STR.civic.incorrect}</h3>
-      {!ok && (
-        <>
-          <div className="muted">{STR.civic.rightAnswer}</div>
-          <div className="correction">{ex.answer}</div>
-        </>
-      )}
-      <p className="civic-explanation">{ex.explanation}</p>
-      <a href={ex.further_reading} target="_blank" rel="noreferrer" className="civic-link">
-        {STR.civic.furtherReading} ↗
-      </a>
-      <a className="report-link" href={reportHref(ex.id)}>
-        {STR.report.item}
-      </a>
-    </div>
-  )
-}
-
 /** Séance : question → correction expliquée → suivante ; chaque réponse alimente la répétition espacée. */
-function Session({ items, onDone }: { items: CivicExercise[]; onDone: () => void }) {
+function Session({ items, onDone, onAgain }: { items: CivicExercise[]; onDone: () => void; onAgain: (items: CivicExercise[]) => void }) {
   const { answerCivic } = useGame()
   const [index, setIndex] = useState(0)
   const [given, setGiven] = useState<string | null>(null)
@@ -232,7 +164,12 @@ function Session({ items, onDone }: { items: CivicExercise[]; onDone: () => void
             </ul>
           </>
         )}
-        <button className="primary-btn" style={{ marginTop: 16 }} onClick={onDone}>
+        {missed.length > 0 && (
+          <button className="primary-btn" style={{ marginTop: 16 }} onClick={() => onAgain(missed)}>
+            {STR.fix.redo} ({missed.length})
+          </button>
+        )}
+        <button className={missed.length > 0 ? 'ghost-btn' : 'primary-btn'} style={{ marginTop: 10 }} onClick={onDone}>
           {STR.civic.back}
         </button>
       </div>
@@ -250,7 +187,7 @@ function Session({ items, onDone }: { items: CivicExercise[]; onDone: () => void
           ✕ {STR.lesson.quit}
         </button>
       </div>
-      <Question
+      <CivicQuestion
         key={ex.id}
         ex={ex}
         selected={given}
@@ -264,7 +201,7 @@ function Session({ items, onDone }: { items: CivicExercise[]; onDone: () => void
       />
       {given !== null && (
         <>
-          <Correction ex={ex} given={given} />
+          <CorrectionCard id={ex.id} given={given} />
           <button
             className="primary-btn"
             style={{ marginTop: 12 }}
@@ -282,7 +219,7 @@ function Session({ items, onDone }: { items: CivicExercise[]; onDone: () => void
 }
 
 /** Examen blanc : 40 questions, 45 min, pas de correction avant la fin, puis bilan par domaine. */
-function Mock({ onDone }: { onDone: () => void }) {
+function Mock({ preset, onDone, onAgain }: { preset?: string[]; onDone: () => void; onAgain: (preset?: string[]) => void }) {
   const { answerCivic, recordCivicMock } = useGame()
   const recent = () => new Set((useGame.getState().player.civic?.mocks ?? []).slice(-4).flatMap((m) => m.questionIds ?? []))
   const { run, update, left, finish: stop } = useTimedRun(
@@ -290,6 +227,7 @@ function Mock({ onDone }: { onDone: () => void }) {
     RUN_LIMIT_MS.mock,
     () => buildMock(exercises, notions, domains, Math.random, recent()).questions.map((q) => q.id),
     (id) => id in exerciseById,
+    preset,
   )
   const questions = useMemo(() => run.ids.map((id) => exerciseById[id]), [run.ids])
   const { answers, index } = run
@@ -300,7 +238,14 @@ function Mock({ onDone }: { onDone: () => void }) {
     const durationMs = stop()
     const score = scoreMock(questions, answers, exam.pass_mark)
     questions.forEach((q, i) => answerCivic(q.id, answers[i] === q.answer))
-    recordCivicMock({ date: Date.now(), ...score, durationMs, questionIds: run.ids })
+    recordCivicMock({
+      date: Date.now(),
+      ...score,
+      durationMs,
+      questionIds: run.ids,
+      copy: run.ids.map((id, i) => ({ id, given: answers[i] })),
+      ...(run.repeat && { repeat: true }),
+    })
     setResult(score)
   }
 
@@ -325,7 +270,12 @@ function Mock({ onDone }: { onDone: () => void }) {
 
   if (result) {
     return (
-      <div className="screen civic">
+      <ExamResult
+        copy={run.ids.map((id, i) => ({ id, given: answers[i] }))}
+        onNew={() => onAgain()}
+        onSame={() => onAgain(run.ids)}
+        onDone={onDone}
+      >
         <h2 className="civic-title">{STR.civic.mock}</h2>
         <p className="civic-score">
           <strong>
@@ -335,38 +285,8 @@ function Mock({ onDone }: { onDone: () => void }) {
         </p>
         <p className="muted">{STR.civic.trainingOnly}</p>
         <h3 className="civic-subtitle">{STR.civic.byDomain}</h3>
-        {domains.map((d) => {
-          const r = result.byDomain[d.id]
-          if (!r) return null
-          return (
-            <div key={d.id} className="rule-row">
-              <div className="rule-head">
-                <span>{domainLabel(d.id)}</span>
-                <span>
-                  {r.correct}/{r.total}
-                </span>
-              </div>
-              <div className="civic-bar" aria-hidden>
-                <span style={{ width: `${(100 * r.correct) / r.total}%` }} />
-              </div>
-            </div>
-          )
-        })}
-        <h3 className="civic-subtitle">{STR.civic.corrections}</h3>
-        {questions.map((q, i) =>
-          answers[i] === q.answer ? null : (
-            <div key={q.id} style={{ marginBottom: 12 }}>
-              <div className="civic-domain-label" lang="fr">
-                {q.question}
-              </div>
-              <Correction ex={q} given={answers[i]} />
-            </div>
-          ),
-        )}
-        <button className="primary-btn" style={{ marginTop: 16 }} onClick={onDone}>
-          {STR.civic.back}
-        </button>
-      </div>
+        <ScoreRows rows={domains.filter((d) => result.byDomain[d.id]).map((d) => ({ label: domainLabel(d.id), ...result.byDomain[d.id] }))} />
+      </ExamResult>
     )
   }
 
@@ -391,7 +311,7 @@ function Mock({ onDone }: { onDone: () => void }) {
   return (
     <div className="screen civic">
       <RunHeader title={`${STR.civic.mock} · ${index + 1}/${questions.length}`} left={left} onPause={onDone} />
-      <Question
+      <CivicQuestion
         key={q.id}
         ex={q}
         examMode
@@ -545,33 +465,12 @@ function SourcesList({ onBack }: { onBack: () => void }) {
   )
 }
 
-/** Onglet Progrès, partie civique : maîtrise par notion et historique des examens blancs. */
+/** Onglet Progrès, partie civique : maîtrise par notion. */
 export function CivicProgress() {
   const { player } = useGame()
   const progress = player.civic?.items ?? {}
-  const mocks = player.civic?.mocks ?? []
   return (
     <div>
-      <section className="shop-section">
-        <h2>{STR.progress.mocks}</h2>
-        {mocks.length === 0 ? (
-          <p className="muted">{STR.progress.noMock}</p>
-        ) : (
-          [...mocks].reverse().slice(0, 5).map((m) => (
-            <div key={m.date} className="rule-row">
-              <div className="rule-head">
-                <span>{new Date(m.date).toLocaleDateString(UI_LANG)}</span>
-                <span className={m.passed ? '' : 'weak'}>
-                  {m.correct}/{m.total}
-                </span>
-              </div>
-              <div className="civic-bar" aria-hidden>
-                <span style={{ width: `${(100 * m.correct) / m.total}%` }} />
-              </div>
-            </div>
-          ))
-        )}
-      </section>
       <section className="shop-section">
         <h2>{STR.progress.notions}</h2>
         {domains.map((d) => (

@@ -9,11 +9,11 @@ import type { ExerciseProps } from './types'
  * aussi choisir la bonne forme.
  */
 export function SpotExercise({ item, onAnswer }: ExerciseProps) {
-  const { sentence, hasError } = useMemo(() => {
+  const { sentence, hasError, shown } = useMemo(() => {
     const showError = Math.random() < 0.65
-    if (!showError) return { sentence: item.example, hasError: false }
+    if (!showError) return { sentence: item.example, hasError: false, shown: undefined }
     const wrong = item.wrong[Math.floor(Math.random() * item.wrong.length)]
-    return { sentence: item.cloze.replace('___', wrong), hasError: true }
+    return { sentence: item.cloze.replace('___', wrong), hasError: true, shown: wrong }
   }, [item])
   const [step, setStep] = useState<'judge' | 'fix'>('judge')
   const choices = useMemo(
@@ -22,7 +22,7 @@ export function SpotExercise({ item, onAnswer }: ExerciseProps) {
   )
 
   function judge(saysError: boolean) {
-    if (saysError !== hasError) return onAnswer({ correct: false })
+    if (saysError !== hasError) return onAnswer({ correct: false, given: shown })
     if (!hasError) return onAnswer({ correct: true })
     setStep('fix')
   }
@@ -51,7 +51,7 @@ export function SpotExercise({ item, onAnswer }: ExerciseProps) {
           </div>
           <div className="choices">
             {choices.map((c) => (
-              <button key={c} onClick={() => onAnswer({ correct: c === item.word })}>
+              <button key={c} onClick={() => onAnswer({ correct: c === item.word, given: c })}>
                 {c}
               </button>
             ))}

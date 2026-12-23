@@ -21,7 +21,8 @@ const SKILL_READY = 0.75
 const SKILL_CLOSE = 0.6
 
 export function readiness(player: Pick<PlayerState, 'civic' | 'reading' | 'writing' | 'speaking'>): ReadinessRow[] {
-  const mocks = (player.civic?.mocks ?? []).slice(-3)
+  // Refaire le même examen mesure la mémoire : seules les épreuves aux questions nouvelles comptent.
+  const mocks = (player.civic?.mocks ?? []).filter((m) => !m.repeat).slice(-3)
   const lastMock = mocks[mocks.length - 1]
   const civic: ReadinessRow = {
     id: 'civic',
@@ -37,7 +38,7 @@ export function readiness(player: Pick<PlayerState, 'civic' | 'reading' | 'writi
   }
 
   const skill = (id: 'reading' | 'listening'): ReadinessRow => {
-    const tests = (player.reading?.tests ?? []).filter((t) => (t.format === 'tcf-co') === (id === 'listening')).slice(-2)
+    const tests = (player.reading?.tests ?? []).filter((t) => !t.repeat && (t.format === 'tcf-co') === (id === 'listening')).slice(-2)
     const last = tests[tests.length - 1]
     const rate = (t: (typeof tests)[number]) => (t.total === 0 ? 0 : t.correct / t.total)
     // Le niveau visé est B2 : un bon total fait de questions A2 et B1 ne suffit pas.

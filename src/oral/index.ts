@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import coJson from './data/comprehension.json'
 import eoJson from './data/expression.json'
+import explanationsEn from './data/explanations.en.json'
 
 /** Oral : compréhension (scripts à enregistrer) et expression (sujets), contenus originaux. */
 const QuestionSchema = z
@@ -44,4 +45,6 @@ export type ListeningDoc = z.infer<typeof DocSchema>
 export type SpeakingPrompt = z.infer<typeof SpeakingSchema>
 export const listeningDocs: ListeningDoc[] = z.array(DocSchema).parse(coJson.documents)
 export const speakingPrompts: SpeakingPrompt[] = z.array(SpeakingSchema).parse(eoJson.prompts)
+/** Version anglaise des explications, par question. */
+export const listeningExplanationsEn: Record<string, string> = explanationsEn
 export const voiceRoles: Record<string, string> = coJson.voices

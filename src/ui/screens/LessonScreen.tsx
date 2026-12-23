@@ -10,6 +10,8 @@ import { ExerciseView } from '../exercises/ExerciseView'
 import type { ExerciseResult } from '../exercises/types'
 import { FeedbackCard, type Feedback } from '../components/FeedbackCard'
 import { SparkBurst } from '../components/SparkBurst'
+import { RuleSheet, Why } from '../components/Why'
+import { questionById } from '../questions'
 
 /**
  * Une veine en 3 phases (§5.1) : Prospection (input, sans test) →
@@ -32,7 +34,7 @@ export function LessonScreen() {
       const elapsedMs = Date.now() - servedAt
       const { grade, sparks, lessonDone } = answerDrill({ ...result, elapsedMs })
       if (result.correct) setBurst((b) => b + 1)
-      setFeedback({ grade, sparks, correct: result.correct, item })
+      setFeedback({ grade, sparks, correct: result.correct, item, given: result.given })
       if (lessonDone) setDone(true)
     },
     [lesson, vein, servedAt, answerDrill],
@@ -83,6 +85,7 @@ export function LessonScreen() {
           <div className="p-title">{STR.lesson.grammarNote}</div>
           <div className="p-pattern">{vein.pattern}</div>
           <div className="p-note">{vein.pattern_note}</div>
+          <RuleSheet veinId={vein.id} />
         </div>
 
         <div className="prospect-card">
@@ -96,7 +99,7 @@ export function LessonScreen() {
           )}
           <div className="example">{item.example}</div>
           <div className="example-fr">{item.example_translation}</div>
-          {item.notes && <div className="notes">{item.notes}</div>}
+          <Why text={questionById(item.id)?.explanation ?? {}} />
         </div>
 
         <div className="lesson-nav">

@@ -68,7 +68,7 @@
       "wrong": [
         "bien que",
         "pourtant",
-        "grâce à"
+        "quoique"
       ],
       "strict": true,
       "allowSpot": false
@@ -112,15 +112,17 @@
       "chunk": "c'est pourquoi",
       "word": "c'est pourquoi",
       "translation": "that is why",
-      "example": "Le train était en grève, c'est pourquoi je suis arrivé en retard.",
-      "example_translation": "The train was on strike, that is why I arrived late.",
-      "cloze": "Le train était en grève, ___ je suis arrivé en retard.",
+      "example": "Il y avait une grève des trains, c'est pourquoi je suis arrivé en retard.",
+      "example_translation": "There was a train strike, that is why I arrived late.",
+      "cloze": "Il y avait une grève des trains, ___ je suis arrivé en retard.",
       "tiles": [
-        "Le",
-        "train",
-        "était",
-        "en",
+        "Il",
+        "y",
+        "avait",
+        "une",
         "grève",
+        "des",
+        "trains",
         "c'est",
         "pourquoi",
         "je",

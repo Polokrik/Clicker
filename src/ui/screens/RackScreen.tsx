@@ -10,15 +10,29 @@ import { ScreenTip } from '../components/ScreenTip'
 import { Phonetic } from '../components/Phonetic'
 import { CivicProgress } from './CivicScreen'
 import { appGoal } from '../../mode'
-import { reportHref } from '../report'
+import { DoubtButton } from '../components/CorrectionBody'
+import { ExamReview, PastExams, type PastExam } from '../components/PastExams'
+import { RuleSheet, Why } from '../components/Why'
+import { questionById } from '../questions'
+import type { RunKey } from '../components/RunControls'
 import { Readiness } from '../components/Readiness'
 import type { ReadinessId } from '../../engine/readiness'
 
 /** Le Râtelier : la mémoire, règle par règle, avec l'urgence de chaque lingot. */
-export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
+export function RackScreen({
+  onOpen,
+  onOpenRun,
+  onOpenPlacement,
+}: {
+  onOpen: (id: ReadinessId) => void
+  onOpenRun: (key: RunKey, preset?: string[]) => void
+  /** `true` : rouvrir le dernier résultat ; sinon, lancer le test. */
+  onOpenPlacement: (result: boolean) => void
+}) {
   const { player } = useGame()
   const [selected, setSelected] = useState<string | null>(null)
   const [open, setOpen] = useState<Record<string, boolean>>({})
+  const [review, setReview] = useState<PastExam | null>(null)
   const [part, setPart] = useState<'french' | 'civic'>(appGoal === 'civic' ? 'civic' : 'french')
 
   const rules = useMemo(() => {
@@ -60,6 +74,8 @@ export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
     ? (rules.flatMap((r) => r.entries).find((e) => e.id === selected) ?? null)
     : null
 
+  if (review) return <ExamReview exam={review} onOpenRun={onOpenRun} onBack={() => setReview(null)} />
+
   return (
     <div className="screen">
       <ScreenTip id="rack" text={STR.tips.rack} />
@@ -71,6 +87,7 @@ export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
           </button>
         ))}
       </div>
+      <PastExams part={part} onReview={setReview} onOpenRun={onOpenRun} onOpenPlacement={onOpenPlacement} />
       {part === 'civic' ? (
         <CivicProgress />
       ) : (
@@ -124,6 +141,7 @@ export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
                   {mastery.unseen > 0 && <span>{mastery.unseen} {STR.rack.unseen}</span>}
                 </div>
               </button>
+              {isOpen && <RuleSheet veinId={vein.id} />}
               {isOpen && (
                 <div className="rack-grid">
                   {entries.map((e) => (
@@ -164,7 +182,7 @@ export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
             <div className="translation">{sel.item.translation}</div>
             <div className="example">{sel.item.example}</div>
             <div className="example-fr">{sel.item.example_translation}</div>
-            {sel.item.notes && <div className="note">{sel.item.notes}</div>}
+            <Why text={questionById(sel.id)?.explanation ?? {}} />
             <div className="stat-row">
               <span>{STR.rack.stats.tier}</span>
               <span>{STR.tierNames[sel.state.tier]}</span>
@@ -197,9 +215,7 @@ export function RackScreen({ onOpen }: { onOpen: (id: ReadinessId) => void }) {
             <p className="muted" style={{ marginTop: 10 }}>
               {STR.rack.memoryHint}
             </p>
-            <a className="report-link" href={reportHref(sel.item.id)}>
-              {STR.report.item}
-            </a>
+            <DoubtButton id={sel.id} />
           </div>
         </div>
       )}

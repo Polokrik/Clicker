@@ -9,7 +9,7 @@ import { itemStatus } from './mastery'
  * trop difficiles ou ambiguës et à enrichir les banques. Aucune donnée personnelle
  * n'y figure, à part les textes rédigés en expression écrite (inclus seulement si demandé).
  */
-export const REPORT_VERSION = 1
+export const REPORT_VERSION = 2
 
 const rate = (errors: number, attempts: number) => (attempts === 0 ? null : Math.round((100 * errors) / attempts) / 100)
 
@@ -31,6 +31,8 @@ export interface ReportContext {
   civicExercises: CivicExercise[]
   notions: Notion[]
   includeTexts?: boolean
+  /** Question posée et réponse attendue, pour relire un doute sans ouvrir l'app. */
+  describe?: (id: string) => { kind: string; question: string; answer: string } | null
   now?: Date
 }
 
@@ -86,6 +88,13 @@ export function buildStatsReport(player: PlayerState, ctx: ReportContext) {
       speaking_attempts: player.speaking?.length ?? 0,
       days_worked: Object.keys(player.activity ?? {}).length,
     },
+    /** Questions que la personne juge douteuses : à relire en premier. */
+    doubts: Object.entries(player.doubts ?? {}).map(([id, d]) => ({
+      id,
+      ...ctx.describe?.(id),
+      ...(d.given !== undefined && { given: d.given }),
+      at: new Date(d.at).toISOString(),
+    })),
     placement: player.placement ?? null,
     sessions: player.sessions ?? [],
     civic: { by_notion: civicByNotion, mock_exams: player.civic?.mocks ?? [], questions: civicQuestions },

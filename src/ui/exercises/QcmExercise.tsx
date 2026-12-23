@@ -36,7 +36,7 @@ export function QcmExercise({ item, onAnswer }: ExerciseProps) {
       )}
       <div className="choices">
         {choices.map((choice) => (
-          <button key={choice} onClick={() => onAnswer({ correct: choice === item.word })}>
+          <button key={choice} onClick={() => onAnswer({ correct: choice === item.word, given: choice })}>
             {choice}
           </button>
         ))}

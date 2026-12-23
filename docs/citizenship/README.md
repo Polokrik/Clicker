@@ -19,6 +19,8 @@ exigences en fin de document).
 | Séance « Aujourd'hui » : 3 ou 12 minutes, français et civique mélangés, pause et reprise, durée recalée sur le rythme réel de la personne | Fait | `src/engine/today.ts` |
 | Date d'examen, compte à rebours, rappel quotidien par l'agenda du téléphone (l'app n'a pas de serveur, donc pas de notification) | Fait | `src/engine/reminder.ts` |
 | « Où j'en suis » : un repère par épreuve ; seuils propres à l'application, pas une note officielle | Fait | `src/engine/readiness.ts` |
+| Explications « pourquoi » en français et en anglais (bouton FR / EN) : 317 questions civiques, 127 de lecture et d'écoute, 208 cartes ; 26 fiches de règles (pourquoi, comment choisir, pièges) | Fait, **à relire** | `src/civic/data/explanations.en.json`, `src/reading/data/explanations.en.json`, `src/oral/data/explanations.en.json`, `src/content/packs/en-fr/rules.*.json` |
+| Corrigé complet gardé et rouvrable, épreuves à refaire sans limite (autres questions, mêmes questions, erreurs seules) ; une épreuve refaite à l'identique ne compte pas dans « Où j'en suis » | Fait | `src/ui/components/ExamResult.tsx`, `Corrections.tsx`, `Drill.tsx`, `PastExams.tsx` |
 | Interface en français simple ou en anglais (noms et explications des 26 règles traduits ; traductions des phrases toujours en anglais) | Fait, **à relire** | `src/content/packs/en-fr/locale.fr.json` |
 | Français : compréhension écrite, 30 textes originaux A2 → B2 (dont 6 textes longs B2), 89 QCM justifiés par un extrait du texte ; épreuves chronométrées formats TCF (25 q / 35 min) et TEF (20 q / 30 min), textes tirés au hasard par niveau | Fait, **rédigé par l'application, à relire** | `src/reading/data/fr.json` |
 | Français : expression écrite, 12 sujets originaux aux formats TCF IRN (3 tâches), TEF IRN (sections A/B) et DELF B2 (250 mots), simulation chronométrée, vérifications automatiques (longueur, connecteurs, registre, langage SMS, répétitions), auto-évaluation sur les 5 critères publics du DELF, modèle de réponse | Fait, **rédigé par l'application, à relire** ; pas de correction automatique de la langue | `src/writing/data/fr.json` |
@@ -104,4 +106,7 @@ de ne pas les recopier). Seuls leur lien et leur empreinte figurent ici.
 Réglages → « Mes statistiques (fichier) » télécharge (ou partage) un JSON : erreurs par question
 (triées de la plus échouée à la moins échouée), par notion civique et par règle de français, examens
 blancs et épreuves passés. Les textes d'expression écrite n'y figurent que si la case est cochée.
-Les questions à fort taux d'erreur sont à relire en priorité : elles sont souvent ambiguës.
+Les questions marquées « J'ai un doute » (champ `doubts`, avec la réponse donnée) sont à relire en premier,
+puis celles à fort taux d'erreur : elles sont souvent ambiguës.
+
+Chaque réponse ou explication modifiée est notée dans [`corrections.md`](corrections.md).

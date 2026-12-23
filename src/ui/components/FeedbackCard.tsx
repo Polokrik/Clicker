@@ -5,18 +5,21 @@ import type { Item } from '../../content/schema'
 import { STR } from '../../i18n/strings'
 import { Miner } from './Miner'
 import { Phonetic } from './Phonetic'
-import { reportHref } from '../report'
+import { questionById } from '../questions'
+import { DoubtButton } from './CorrectionBody'
+import { RuleSheet, Why } from './Why'
 
 export interface Feedback {
   grade: Rating
   sparks: number
   correct: boolean
-  item: Item
+  item: Item & { vein: string }
+  given?: string
 }
 
 /**
  * Feedback immédiat après une frappe (§2) : réussite → gain + note ;
- * échec → correction affichée, on repart d'un tap (le temps de lire).
+ * échec → la réponse donnée, la bonne, le pourquoi et la règle ; on repart d'un tap.
  */
 export function FeedbackCard({
   feedback,
@@ -25,7 +28,8 @@ export function FeedbackCard({
   feedback: Feedback
   onContinue: () => void
 }) {
-  const { correct, grade, sparks, item } = feedback
+  const { correct, grade, sparks, item, given } = feedback
+  const why = questionById(item.id)?.explanation ?? {}
 
   // On avance tout seul seulement s'il n'y a rien à lire (jeu, bonne réponse sans note) :
   // une explication qui disparaît avant d'être lue n'apprend rien.
@@ -51,11 +55,15 @@ export function FeedbackCard({
         </h3>
         {!isStudy && <div className="gain">+{sparks} ✦</div>}
         {isStudy && <div style={{ fontStyle: 'italic', fontSize: '0.9rem' }}>{item.example}</div>}
-        {item.notes && <div className="note">{item.notes}</div>}
         {!auto && (
-          <button className="primary-btn" onClick={onContinue}>
-            {STR.forge.continue}
-          </button>
+          <>
+            <Why text={why} />
+            <RuleSheet veinId={item.vein} />
+            <button className="primary-btn" onClick={onContinue}>
+              {STR.forge.continue}
+            </button>
+            <DoubtButton id={item.id} given={given} />
+          </>
         )}
       </div>
     )
@@ -67,6 +75,12 @@ export function FeedbackCard({
         <Miner pose="oops" height={110} />
       </div>
       <h3>{STR.forge.wrong}</h3>
+      {given && (
+        <div className="given">
+          {STR.fix.yours}
+          {STR.colon} <s>{given}</s>
+        </div>
+      )}
       <div style={{ fontSize: '0.8rem', color: 'var(--steel-200)' }}>
         {STR.forge.answerWas}
       </div>
@@ -76,13 +90,12 @@ export function FeedbackCard({
       <div style={{ fontSize: '0.8rem', color: 'var(--steel-200)', marginTop: 4 }}>
         {item.example_translation}
       </div>
-      {item.notes && <div className="note">{item.notes}</div>}
+      <Why text={why} />
+      <RuleSheet veinId={item.vein} />
       <button className="primary-btn" onClick={onContinue}>
         {STR.forge.continue}
       </button>
-      <a className="report-link" href={reportHref(item.id)}>
-        {STR.report.item}
-      </a>
+      <DoubtButton id={item.id} given={given} />
     </div>
   )
 }

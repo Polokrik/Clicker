@@ -134,7 +134,7 @@
       "wrong": [
         "pas du pain",
         "pas des pain",
-        "pas le pain"
+        "pas de le pain"
       ],
       "strict": true,
       "phonetic": "pa də pɛ̃"
@@ -263,7 +263,7 @@
       "wrong": [
         "pas de l'argent",
         "pas du argent",
-        "pas l'argent"
+        "pas de argent"
       ],
       "strict": true,
       "phonetic": "pa daʁʒɑ̃"

@@ -1,0 +1,132 @@
+{
+  "gender_traps": {
+    "why": "En français, chaque nom est masculin ou féminin, même pour un objet. Ce n’est pas logique : c’est l’histoire du mot. Le genre change ensuite tout ce qui l’accompagne : un, le, mon, ce, l’adjectif.",
+    "how": ["Regarde la fin du mot : -tion, -té, -ure, -ette sont presque toujours féminins ; -age, -ment, -eau, -isme sont presque toujours masculins.", "Apprends le mot avec « un » ou « une », jamais seul.", "En cas de doute, cherche un adjectif connu : « une belle plage », donc plage est féminin."],
+    "watch": ["En -age, mais féminins : une plage, une page, une image, une cage.", "En -e, mais masculins : un problème, un système, un musée, un incendie, un silence.", "« Une personne » est toujours féminin, même si on parle d’un homme."]
+  },
+  "irregular_present": {
+    "why": "Les verbes les plus utilisés (être, avoir, aller, faire, dire, pouvoir, vouloir, prendre) ont gardé des formes anciennes. Aucune règle ne permet de les deviner : il faut les connaître.",
+    "how": ["Avec « vous », la terminaison normale est -ez. Trois exceptions seulement : vous êtes, vous faites, vous dites.", "Avec « ils », quatre verbes finissent en -ont : ils sont, ils ont, ils font, ils vont.", "Pour pouvoir, vouloir et prendre, « nous » et « ils » n’ont pas le même radical : nous pouvons, ils peuvent."],
+    "watch": ["« vous faisez » et « vous disez » n’existent pas.", "Prédire et interdire suivent la règle normale : vous interdisez."]
+  },
+  "cities_countries": {
+    "why": "La préposition dépend du nom de lieu : une ville n’a pas d’article, un pays en a un. « À + le » devient « au », et « à + les » devient « aux ».",
+    "how": ["C’est une ville ? → à : à Lyon, à Rome.", "C’est un pays qui finit par -e ? Il est féminin → en : en France, en Espagne.", "Il finit autrement ? Il est masculin → au : au Portugal, au Japon. S’il commence par une voyelle → en : en Iran.", "Il est pluriel ? → aux : aux États-Unis, aux Pays-Bas."],
+    "watch": ["En -e, mais masculins : le Mexique, le Cambodge, le Mozambique → au Mexique.", "Sans article : Cuba, Malte, Chypre, Israël → à Cuba, à Malte, mais en Israël.", "Pour dire d’où l’on vient : de Lyon, d’Espagne, du Portugal, des États-Unis."]
+  },
+  "negation": {
+    "why": "La négation française a deux morceaux : « ne » annonce, le second mot donne le sens précis (pas, plus, jamais, rien, personne, aucun).",
+    "how": ["Mets « ne » avant le verbe et l’autre mot après.", "Au passé composé, le second mot se place après avoir ou être : je n’ai rien compris. « Personne » va après le participe : je n’ai vu personne.", "Si « personne » ou « rien » est le sujet, il va devant : personne ne viendra."],
+    "watch": ["On n’ajoute pas « pas » à rien, personne, jamais ou aucun.", "« Ne … que » n’est pas une négation : il veut dire « seulement ».", "À l’oral, on supprime souvent « ne » (« je sais pas »). À l’écrit et à l’examen, garde-le."]
+  },
+  "future": {
+    "why": "Le futur ajoute toujours les mêmes terminaisons : -ai, -as, -a, -ons, -ez, -ont. Seul le radical change pour les verbes très fréquents.",
+    "how": ["Trouve le radical : aller → ir-, être → ser-, avoir → aur-, faire → fer-, venir → viendr-.", "Ajoute la terminaison de la personne.", "Vérifie qu’il y a un « r » juste avant la terminaison : c’est la marque du futur."],
+    "watch": ["Deux « r » pour pouvoir, voir et envoyer : je pourrai, je verrai, j’enverrai.", "Je serai (futur) et je serais (conditionnel) se prononcent presque pareil. Remplace par « nous » : nous serons ou nous serions ?", "Après quand et dès que, on met le futur si l’action est à venir : quand tu arriveras."]
+  },
+  "partitives": {
+    "why": "« Du », « de la », « de l’ » veulent dire « une certaine quantité de ». Après une négation ou un mot de quantité, la quantité est déjà donnée : il ne reste que « de ».",
+    "how": ["Quantité non précisée → du / de la / de l’ / des : je bois de l’eau.", "Après « ne … pas » → de : je n’ai pas de pain.", "Après un mot de quantité (beaucoup, trop, un peu, un kilo) → de : beaucoup de monde.", "Devant une voyelle, « de » devient « d’ » : pas d’argent."],
+    "watch": ["Avec « être », l’article reste : ce n’est pas du pain, c’est un gâteau.", "« La plupart » et « bien » gardent des : la plupart des gens.", "Après aimer, adorer, détester, on garde le, la, les : je n’aime pas le café."]
+  },
+  "perfect_tense": {
+    "why": "Une quinzaine de verbes seulement se conjuguent avec « être ». Beaucoup expriment un passage : entrer, sortir, naître, mourir. Avec « être », le participe se comporte comme un adjectif : il s’accorde avec le sujet.",
+    "how": ["Le verbe est-il dans la liste ? aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir → être.", "Est-ce un verbe avec « se » ? → être : elle s’est levée.", "Sinon → avoir, même pour bouger : j’ai marché, j’ai couru, j’ai voyagé.", "Avec être, ajoute -e au féminin et -s au pluriel : elles sont parties."],
+    "watch": ["Monter, descendre, sortir, rentrer, passer, retourner prennent « avoir » s’ils ont un complément direct : j’ai monté les valises.", "« Rester » prend être, même si on ne bouge pas."]
+  },
+  "subjunctive": {
+    "why": "L’indicatif dit ce qui est présenté comme un fait. Le subjonctif apparaît après certaines expressions : volonté, nécessité, but, doute. C’est l’expression avant « que » qui décide, pas le sens général de la phrase.",
+    "how": ["Cherche l’expression juste avant « que ».", "Il faut que, vouloir que, avant que, pour que, bien que → subjonctif.", "Forme : prends « ils » au présent, enlève -ent, ajoute -e, -es, -e, -ent : ils partent → que je parte. Avec « nous » et « vous », c’est la forme de l’imparfait : que nous venions."],
+    "watch": ["Radicaux irréguliers : que je sois, aie, aille, fasse, puisse, sache, veuille.", "« Espérer que » prend l’indicatif : j’espère qu’il viendra.", "« Je pense que » + indicatif, mais « je ne pense pas que » + subjonctif en général.", "Si le sujet est le même, on met l’infinitif : je veux partir (et non « je veux que je parte »)."]
+  },
+  "adjectives": {
+    "why": "La place normale de l’adjectif est après le nom. Quelques adjectifs très courts et très fréquents se placent avant.",
+    "how": ["Beauté, âge, bonté, taille → avant : une belle maison, un vieux pont, un bon repas, un petit jardin.", "Couleur, forme, nationalité, longs adjectifs → après : une voiture rouge, un ami espagnol.", "Accorde toujours : -e au féminin, -s au pluriel.", "Devant un nom masculin qui commence par une voyelle ou un h muet : nouvel, bel, vieil."],
+    "watch": ["Certains adjectifs changent de sens selon la place : un grand homme (célèbre), un homme grand (de haute taille).", "« Tout » s’accorde aussi : toute la journée, tous les jours.", "Les couleurs qui viennent d’un objet ne s’accordent pas : des yeux marron."]
+  },
+  "false_friends": {
+    "why": "Le français et l’anglais ont beaucoup de mots d’origine commune. Certains ont pris des sens différents. Ton cerveau reconnaît la forme et choisit le mauvais sens.",
+    "how": ["Méfie-toi quand un mot ressemble trop à l’anglais.", "Apprends la paire : actuellement = en ce moment ; « actually » = en fait.", "Vérifie avec la phrase entière : est-ce que le sens va ?"],
+    "watch": ["Passer un examen = se présenter à l’examen. Réussir un examen = l’obtenir.", "Assister à = être présent. Aider = « to assist ».", "Éventuellement = peut-être. Finalement = « eventually ».", "Rester = ne pas partir. Se reposer = « to rest »."]
+  },
+  "time_expressions": {
+    "why": "L’anglais dit « for » ou « in » dans plusieurs cas. Le français choisit un mot selon la situation dans le temps : ça continue, c’est fini, c’est passé ou c’est à venir.",
+    "how": ["Est-ce encore vrai maintenant ? → depuis + présent : j’habite ici depuis deux ans.", "Est-ce une durée terminée ? → pendant + passé composé.", "Est-ce un moment du passé ? → il y a : il y a deux ans.", "Est-ce un moment du futur ? → dans : dans deux jours.", "Est-ce le temps nécessaire pour finir ? → en : en deux jours."],
+    "watch": ["« Il y a deux ans que j’apprends » et « ça fait deux ans que j’apprends » veulent dire la même chose que « depuis deux ans ».", "« Pour » sert à une durée prévue : je pars pour une semaine.", "À la forme négative, « depuis » accepte le passé composé : je ne l’ai pas vu depuis un an."]
+  },
+  "verb_prepositions": {
+    "why": "Le verbe choisit sa préposition, et le sens ne permet pas de la deviner. L’avantage : elle décide aussi du pronom (y, en, lui) et du relatif (dont, auquel).",
+    "how": ["Apprends le verbe et sa préposition ensemble : penser à, rêver de, compter sur.", "Avec « à » et « de », pense à la contraction : à + le = au, de + le = du.", "Avec « jouer » : à pour un sport ou un jeu, de pour un instrument."],
+    "watch": ["Penser à = avoir en tête ; penser de = avoir une opinion : que penses-tu de ce film ?", "Se souvenir de, mais se rappeler sans préposition : je me rappelle ce voyage.", "Sans préposition en français : attendre le bus, écouter la radio, chercher ses clés, regarder un film."]
+  },
+  "pronouns_y_en": {
+    "why": "« Y » et « en » évitent de répéter un complément. Le choix dépend de la petite préposition qui l’introduisait : à, ou de.",
+    "how": ["Retrouve la phrase complète : je vais au marché, j’ai besoin d’aide.", "À / dans / chez / sur + lieu, ou à + chose → y : j’y vais, j’y pense.", "De + chose, ou une quantité → en : j’en ai besoin, j’en veux deux.", "Place le pronom juste avant le verbe : il y en a, je n’en ai pas."],
+    "watch": ["Avec une quantité, garde le nombre : j’en veux deux.", "Pour une personne, on dit « je pense à lui », « je parle d’elle », pas « j’y pense ».", "À l’impératif, « y » et « en » demandent un -s de liaison : vas-y, manges-en."]
+  },
+  "reflexive": {
+    "why": "« Se » indique que l’action revient sur le sujet : je me lave. Au passé, ces verbes prennent toujours « être ».",
+    "how": ["Le pronom suit le sujet : je me, tu te, il se, nous nous, vous vous, ils se.", "Passé composé → être : elle s’est levée.", "Pour l’accord, demande « qui ? » ou « quoi ? ». Elle a lavé qui ? Elle-même → lavée.", "Si un autre complément direct vient après, pas d’accord : elle s’est lavé les mains."],
+    "watch": ["Téléphoner, parler, écrire À quelqu’un : « se » est indirect → pas d’accord : ils se sont téléphoné.", "Après un autre verbe, le pronom change aussi : je dois me dépêcher, tu dois te dépêcher."]
+  },
+  "object_pronouns": {
+    "why": "Le pronom dépend du verbe. Si le verbe se construit sans préposition, le complément est direct (le, la, les). S’il se construit avec « à » + une personne, il est indirect (lui, leur).",
+    "how": ["Retrouve la construction : voir quelqu’un, parler À quelqu’un.", "Sans « à » → le, la, les : je la vois.", "Avec « à » + une personne → lui, leur : je lui téléphone.", "Le pronom va avant le verbe, ou avant l’infinitif : je vais lui demander."],
+    "watch": ["Contrairement à l’anglais : téléphoner À, demander À, répondre À → lui, leur. Mais attendre, écouter, regarder, aider → le, la, les.", "Lui = à lui ou à elle.", "Exceptions avec « à » : penser à, tenir à, s’intéresser à + personne → je pense à elle.", "Avec deux pronoms : me / te / nous / vous, puis le / la / les, puis lui / leur : je le lui donne."]
+  },
+  "imparfait_pc": {
+    "why": "Les deux temps parlent du passé, avec un regard différent. L’imparfait montre une situation de l’intérieur, sans début ni fin. Le passé composé présente un évènement complet.",
+    "how": ["Est-ce le décor, une description, une habitude ? → imparfait.", "Est-ce que ça fait avancer l’histoire : « et alors, que s’est-il passé ? » → passé composé.", "Est-ce une durée limitée et terminée (pendant trois ans) ? → passé composé.", "Une action en cours est interrompue : imparfait pour l’action en cours, passé composé pour l’interruption."],
+    "watch": ["Parfois les deux sont possibles, avec un sens différent : il y avait du monde (décor), il y a eu un accident (évènement).", "« Tous les jours » ne suffit pas : avec une durée fermée, on peut dire « il a plu tous les jours pendant une semaine »."]
+  },
+  "comparisons": {
+    "why": "On compare une qualité (adjectif), une manière (adverbe), une quantité (nom) ou une action (verbe). La construction change selon ce qu’on compare.",
+    "how": ["Adjectif ou adverbe : plus / moins / aussi … que.", "Nom : plus de / moins de / autant de … que.", "Verbe : plus que / moins que / autant que.", "Bon → meilleur (décrit un nom), bien → mieux (décrit un verbe)."],
+    "watch": ["Pour choisir : « il est bon » → il est meilleur ; « il parle bien » → il parle mieux.", "Meilleur s’accorde : la meilleure amie. Mieux ne change jamais.", "Après un superlatif, on dit « de » : la plus belle ville de la région."]
+  },
+  "admin_vocab": {
+    "why": "Dans une démarche, chaque document a un nom précis. Un mot proche peut désigner un autre papier, et le dossier est alors incomplet.",
+    "how": ["Repère ce que le document prouve : l’adresse (justificatif de domicile), l’état civil (acte de naissance), les revenus (avis d’imposition, bulletins de salaire).", "Apprends aussi le verbe : remplir un formulaire, joindre une pièce, prendre rendez-vous, renouveler un titre."],
+    "watch": ["« Pièce » veut dire ici « document », pas une pièce de la maison.", "Avis d’imposition (reçu des impôts) ≠ déclaration de revenus (que tu envoies).", "Carte d’identité : pour les Français. Titre de séjour : pour les étrangers."]
+  },
+  "b2_connectors": {
+    "why": "Un mot de liaison dit quel lien existe entre deux idées. Il impose aussi une construction : un nom, une phrase, ou un verbe au subjonctif.",
+    "how": ["Trouve d’abord le lien : cause, conséquence, opposition, concession ou but ?", "Regarde ensuite ce qui suit : un nom (malgré, à cause de) ou une phrase avec un verbe (bien que, parce que).", "Bien que, afin que, pour que → subjonctif. Alors que, puisque, parce que → indicatif."],
+    "watch": ["Cause et conséquence sont inversées entre « parce que » et « c’est pourquoi ».", "Parce que donne une cause nouvelle ; puisque rappelle une cause déjà connue.", "« Malgré que » est critiqué : à l’examen, écris « bien que »."]
+  },
+  "b2_hypothesis": {
+    "why": "« Si » pose une condition, l’autre verbe donne le résultat. Le français marque l’hypothèse avec l’imparfait après « si » et le conditionnel dans le résultat.",
+    "how": ["Possible : si + présent → futur (ou présent) : si tu viens, on ira au musée.", "Imaginaire maintenant : si + imparfait → conditionnel : si j’avais le temps, je voyagerais.", "Regret du passé : si + plus-que-parfait → conditionnel passé : si j’avais su, je serais venu.", "Avec quand, dès que : futur, ou futur antérieur si l’action est finie avant."],
+    "watch": ["Jamais « si j’aurais ». Le conditionnel va dans l’autre partie de la phrase.", "Exception : « si » qui veut dire « oui ou non » accepte le futur et le conditionnel : je ne sais pas s’il viendra.", "Le conditionnel sert aussi à être poli (pourriez-vous) et à rapporter une information non confirmée (il démissionnerait)."]
+  },
+  "b2_reported": {
+    "why": "Quand on rapporte des paroles, on change de point de vue. Si le verbe principal est au passé (il a dit), les autres temps reculent d’un pas.",
+    "how": ["Présent → imparfait : « je suis fatiguée » → elle a dit qu’elle était fatiguée.", "Passé composé → plus-que-parfait. Futur → conditionnel.", "Question oui / non → si. « Qu’est-ce que » → ce que. « Qu’est-ce qui » → ce qui.", "Ordre → de + infinitif : il nous a demandé de partir."],
+    "watch": ["Pas de « est-ce que » ni d’inversion dans la question rapportée : elle m’a demandé où j’habitais.", "Les mots de temps changent aussi : demain → le lendemain, hier → la veille.", "Si le fait est toujours vrai, on peut garder le présent : il a dit que la Terre est ronde."]
+  },
+  "b2_relatives": {
+    "why": "Le pronom relatif remplace un nom et relie deux phrases. Sa forme dépend du rôle de ce nom dans la deuxième phrase, surtout de la préposition du verbe.",
+    "how": ["Refais la deuxième phrase : j’ai parlé DE ce livre.", "Sujet → qui. Complément direct → que. « De » → dont. Lieu ou moment → où.", "Autre préposition + chose → lequel : l’entreprise pour laquelle je travaille.", "À + lequel = auquel ; de + lequel = duquel (après « près de », « à côté de »)."],
+    "watch": ["Lequel s’accorde : laquelle, lesquels, lesquelles.", "Pour une personne, on préfère qui : la collègue à qui j’ai écrit.", "Sans nom avant, ajoute « ce » : ce dont j’ai besoin."]
+  },
+  "b2_formal": {
+    "why": "Une lettre formelle suit des formules fixes. Le correcteur regarde si le registre est adapté et constant : « vous », phrases complètes, formule finale.",
+    "how": ["Commence par « Madame, Monsieur, » puis l’objet de la lettre : je me permets de vous écrire au sujet de…", "Demande avec le conditionnel : je vous serais reconnaissant de bien vouloir…", "Annonce les documents : veuillez trouver ci-joint…", "Termine par : je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées."],
+    "watch": ["Reprends dans la formule finale le même titre qu’au début.", "On agrée « mes salutations » ou « l’expression de mes sentiments » : ne mélange pas les deux.", "« En effet » explique ce qui précède ; « en fait » le corrige."]
+  },
+  "b2_subjunctive_adv": {
+    "why": "Au B2, le subjonctif exprime une réaction ou un doute sur l’action, pas l’action comme un fait. Certaines conjonctions l’imposent toujours.",
+    "how": ["Sentiment (regretter que, être content que) → subjonctif.", "Doute ou possibilité (il est possible que, je ne crois pas que) → subjonctif.", "À moins que, sans que, en attendant que, quoi que → subjonctif.", "Action finie avant l’autre → subjonctif passé : je regrette qu’il soit parti."],
+    "watch": ["Il est possible que + subjonctif, mais il est probable que + indicatif.", "Après que + indicatif (l’action est faite) ; avant que + subjonctif.", "Le « ne » dans « à moins qu’il ne pleuve » n’est pas une négation : il est facultatif.", "Quoi que (tout ce que) et quoique (bien que) ne s’écrivent pas pareil."]
+  },
+  "passive_gerund": {
+    "why": "Le passif met en avant ce qui est fait, pas la personne qui agit. Le gérondif ajoute une deuxième action faite par la même personne, au même moment.",
+    "how": ["Passif : être, au temps voulu, + participe accordé avec le sujet : la loi a été votée.", "L’auteur de l’action s’introduit avec « par » : par le Parlement.", "Gérondif : prends « nous » au présent, enlève -ons, ajoute -ant : nous travaillons → en travaillant.", "« Tout en » + gérondif marque une opposition : tout en restant poli."],
+    "watch": ["Seul le complément direct peut devenir sujet. « Voler quelque chose à quelqu’un » → on m’a volé mon portefeuille, jamais « j’ai été volé mon portefeuille ».", "Le gérondif a le même sujet que le verbe principal.", "Irréguliers : en étant, en ayant, en sachant."]
+  },
+  "participle_agreement": {
+    "why": "Avec « avoir », le participe s’accorde avec le complément direct seulement si on le connaît déjà quand on arrive au participe, donc s’il est placé avant.",
+    "how": ["Trouve le participe et pose la question « quoi ? » ou « qui ? ».", "La réponse est après le verbe → pas d’accord : j’ai écrit une lettre.", "La réponse est avant (que, la, les, quelles…) → accord : la lettre que j’ai écrite.", "Pas de réponse → pas d’accord."],
+    "watch": ["Le sujet ne compte jamais avec « avoir » : elle a acheté.", "« En » ne demande pas d’accord : des pommes, j’en ai mangé.", "Avec un complément indirect (lui, leur), pas d’accord : je leur ai parlé."]
+  }
+}

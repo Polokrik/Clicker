@@ -31,7 +31,7 @@ export function ClozeExercise({ item, onAnswer }: ExerciseProps) {
       <div className="exercise-hint">{item.example_translation}</div>
       <div className="choices">
         {choices.map((choice) => (
-          <button key={choice} onClick={() => onAnswer({ correct: choice === item.word })}>
+          <button key={choice} onClick={() => onAnswer({ correct: choice === item.word, given: choice })}>
             {choice}
           </button>
         ))}

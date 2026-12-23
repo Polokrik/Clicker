@@ -8,7 +8,7 @@ export function playDoc(doc: ListeningDoc, onEnd: () => void): () => void {
   if (doc.audio) {
     const a = new Audio(`${import.meta.env.BASE_URL}${doc.audio}`)
     a.onended = onEnd
-    void a.play()
+    void a.play().catch(() => undefined)
     return () => a.pause()
   }
   if (typeof speechSynthesis === 'undefined') {

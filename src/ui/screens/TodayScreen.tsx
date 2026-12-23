@@ -13,7 +13,10 @@ import { ExerciseView } from '../exercises/ExerciseView'
 import { FeedbackCard, type Feedback } from '../components/FeedbackCard'
 import { Phonetic } from '../components/Phonetic'
 import { ResumeCard, type RunKey } from '../components/RunControls'
-import { Correction, Question } from './CivicScreen'
+import { CivicQuestion } from '../components/CivicQuestion'
+import { CorrectionCard } from '../components/CorrectionBody'
+import { RuleSheet, Why } from '../components/Why'
+import { questionById } from '../questions'
 import { ReadingBlock } from './ReadingScreen'
 import { ListenBlock } from './OralScreen'
 
@@ -315,7 +318,7 @@ function TodaySession({ start, onDone, onMore }: { start: TodayRun; onDone: () =
             item={activePack.items[step.id]}
             onAnswer={(result) => {
               const { grade, sparks } = answerItem(step.id, { ...result, elapsedMs: Date.now() - since.current }, step.exercise)
-              setFeedback({ grade, sparks, correct: result.correct, item: activePack.items[step.id] })
+              setFeedback({ grade, sparks, correct: result.correct, item: activePack.items[step.id], given: result.given })
               record({ correct: result.correct ? 1 : 0, total: 1 })
             }}
           />
@@ -323,7 +326,7 @@ function TodaySession({ start, onDone, onMore }: { start: TodayRun; onDone: () =
 
       {step.kind === 'civic' && (
         <>
-          <Question
+          <CivicQuestion
             key={at}
             ex={exerciseById[step.id]}
             selected={given}
@@ -338,7 +341,7 @@ function TodaySession({ start, onDone, onMore }: { start: TodayRun; onDone: () =
           />
           {given !== null && (
             <>
-              <Correction ex={exerciseById[step.id]} given={given} />
+              <CorrectionCard id={step.id} given={given} />
               <button className="primary-btn" style={{ marginTop: 12 }} onClick={advance}>
                 {STR.today.next}
               </button>
@@ -383,6 +386,7 @@ function NewItem({ id, onReady }: { id: string; onReady: () => void }) {
         </div>
         <div className="p-pattern">{vein.pattern}</div>
         <div className="p-note">{vein.pattern_note}</div>
+        <RuleSheet veinId={vein.id} />
       </div>
       <div className="prospect-card">
         <div className="chunk">{item.chunk}</div>
@@ -390,7 +394,7 @@ function NewItem({ id, onReady }: { id: string; onReady: () => void }) {
         <div className="translation">{item.translation}</div>
         <div className="example">{item.example}</div>
         <div className="example-fr">{item.example_translation}</div>
-        {item.notes && <div className="notes">{item.notes}</div>}
+        <Why text={questionById(id)?.explanation ?? {}} />
       </div>
       <button className="primary-btn" onClick={onReady}>
         {STR.today.ready}
